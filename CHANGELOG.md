@@ -20,8 +20,8 @@ What's in it:
 | Store | Version | Live | Source |
 |---|---|---|---|
 | Google Play | 1.1.4 (versionCode 34) | 2026-11-28 | tag `v1.1.4-android34` |
-| App Store (iPhone and iPad) | 1.1.4 (build 50) | in review | tag `v1.1.4-build50` (on its live day) |
-| Mac App Store | 1.1.4 (build 50) | in review | tag `v1.1.4-build50` (on its live day) |
+| App Store (iPhone and iPad) | 1.1.4 (build 50) | 2026-11-28 | tag `v1.1.4-build50` |
+| Mac App Store | 1.1.4 (build 50) | in review | tag `v1.1.4-build50` |
 
 ## 1.1.3
 
