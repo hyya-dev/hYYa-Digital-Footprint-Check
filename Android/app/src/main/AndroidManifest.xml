@@ -44,7 +44,7 @@
         <package android:name="com.tinder" />
         <package android:name="com.bumble.app" />
         <package android:name="co.hinge.app" />
-        <package android:name="com.soft.blued" />
+        <package android:name="com.blued.international" />
         <package android:name="com.okcupid.okcupid" />
         <package android:name="com.bitsmedia.android.muslimpro" />
         <package android:name="com.sirma.mobile.bible.android" />
@@ -55,8 +55,8 @@
         <package android:name="com.getsomeheadspace.android" />
         <package android:name="com.calm.android" />
         <package android:name="com.betterhelp" />
-        <package android:name="com.thehappyhealthinc.iamsober" />
-        <package android:name="com.weightloss.quitzilla" />
+        <package android:name="com.thehungrywasp.iamsober" />
+        <package android:name="com.despdev.quitzilla" />
         <package android:name="com.psiphon3" />
         <package android:name="org.torproject.torbrowser" />
         <package android:name="org.torproject.android" />
