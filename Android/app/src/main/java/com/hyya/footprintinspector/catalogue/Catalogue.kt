@@ -122,6 +122,12 @@ object Catalogue {
             Fix.leaveIt("These settings are there for you. Keep the ones you need; we're only pointing out that apps can see them.")),
 
         // Sound and accessories
+        Definition("sound-names", Section.AUDIO, "Ringtone and alarm names",
+            "The names of your ringtone, alarm and notification sounds. A sound you added yourself keeps its file name, such as \"Sarah calling\".",
+            "So apps can play the sound you chose.", UNTIL_YOU_CHANGE_IT, MEDIUM,
+            Fix.guided("Use a built-in sound, or rename your own sound file so its name says nothing about you.",
+                "Open Settings › Sounds and vibration › Ringtone (and Alarm in your clock app).",
+                "Choose a built-in sound, or rename your file and pick it again.")),
         Definition("audio-route", Section.AUDIO, "Connected headphones and speakers",
             "What's playing your audio, by name. Earbuds are often named after their owner, such as \"Sam's Buds\", which hands over a first name.",
             "So apps can play sound on the right device.", CHANGES_OFTEN, MEDIUM,

@@ -52,6 +52,8 @@ enum class ScanReminder(val title: String, val days: Long) {
         fun canNotify(c: Context) =
             c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
+        // canNotify() checks POST_NOTIFICATIONS on the line below; lint can't follow the helper.
+        @android.annotation.SuppressLint("MissingPermission")
         fun post(c: Context) {
             if (!canNotify(c)) return
             val nm = c.getSystemService(NotificationManager::class.java)

@@ -50,6 +50,7 @@ object PlainWords {
         "carrier" to Words("Apps can see your mobile carrier and country", "It points to where you live, even with a VPN."),
         "screen-lock" to Words("Apps can see if you use a screen lock", "Never the lock itself, only whether one is set.", "Set a screen lock"),
         // Apps and reinstall
+        "sound-names" to Words("Apps can read your ringtone's name", "A sound you added yourself shows its file name.", "Use a ringtone whose name says nothing about you"),
         "default-browser" to Words("Apps can see your default browser", "A less common browser makes you a little easier to tell apart."),
         "android-id" to Words("Apps can recognise you after you delete them", "Each app's code for this device survives deleting and reinstalling it. Only a factory reset clears it."),
         // Once you allow it

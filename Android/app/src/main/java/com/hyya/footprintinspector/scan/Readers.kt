@@ -138,7 +138,7 @@ private fun display(c: Context): List<Reading> {
 
 private fun audio(c: Context): List<Reading> {
     val am = c.getSystemService(AudioManager::class.java)
-    val names = if (Sample.on) listOf("Alex's Buds") else am.getDevices(AudioManager.GET_DEVICES_ALL)
+    val names = if (Sample.on) listOf("Alex's Buds") else am.getDevices(AudioManager.GET_DEVICES_OUTPUTS or AudioManager.GET_DEVICES_INPUTS)
         .filter { it.type in setOf(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET,
             AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_HEARING_AID) }
         .map { it.productName.toString() }.filter { it.isNotBlank() }.distinct()
@@ -147,8 +147,30 @@ private fun audio(c: Context): List<Reading> {
         Reading("audio-route", if (names.isEmpty()) "Nothing connected" else names.joinToString(", "), names,
             severityOverride = when { first != null -> Severity.HIGH; names.isEmpty() -> Severity.LOW; else -> null },
             note = first?.let { "This name suggests the owner is called $it. Any app can read it." }),
+        sounds(c),
     )
 }
+
+/**
+ * Ringtone, alarm and notification sound names (CBC follow-up, owner 8 Dec). Measured 9 Dec on Android 16: with no
+ * permission at all, an app reads a custom ringtone's title ("Sarah calling"). Built-in sounds say little; a sound
+ * of your own can carry a name. A failure shows "Couldn't check", never a dropped line.
+ */
+private fun sounds(c: Context): Reading = runCatching {
+    val kinds = listOf("Ringtone" to android.media.RingtoneManager.TYPE_RINGTONE, "Alarm" to android.media.RingtoneManager.TYPE_ALARM,
+        "Notification" to android.media.RingtoneManager.TYPE_NOTIFICATION)
+    val read = kinds.mapNotNull { (label, type) ->
+        val uri = android.media.RingtoneManager.getActualDefaultRingtoneUri(c, type) ?: return@mapNotNull null
+        val title = if (Sample.on) (if (type == android.media.RingtoneManager.TYPE_RINGTONE) "Sam calling" else "Pixie Dust")
+            else runCatching { android.media.RingtoneManager.getRingtone(c, uri)?.getTitle(c) }.getOrNull()
+        title?.takeIf { it.isNotBlank() }?.let { Triple(label, it, Sample.on && type == android.media.RingtoneManager.TYPE_RINGTONE || uri.toString().contains("/external/")) }
+    }
+    val own = read.filter { it.third }
+    Reading("sound-names", if (read.isEmpty()) "Silent or none set" else read.joinToString(" · ") { "${it.first}: ${it.second}" },
+        read.map { "${it.first}: ${it.second}${if (it.third) " (your own sound)" else ""}" },
+        severityOverride = if (own.isEmpty()) Severity.LOW else null,
+        note = if (own.isEmpty()) null else "A sound of your own shows its name to any app. Names like \"${own.first().second}\" can say who matters to you.")
+}.getOrElse { Reading("sound-names", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
 
 // MARK: Language, region and time
 

@@ -204,9 +204,22 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
         Text(listOfNotNull(c.tells, c.risk).joinToString(" "), color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         val context = LocalContext.current
         val precise = remember(app.pkg) { Sensitive.hasPreciseLocation(context, app.pkg) }
-        if (precise) Text(Sensitive.PRECISE_LINE, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
+        val beyond = remember(app.pkg) { Sensitive.beyondNeeds(context, c.id, app.pkg) }
+        val ads = remember(app.pkg) { Sensitive.readsAdsId(context, app.pkg) }
+        val reported = app.pkg in Sensitive.reported2020
+        val flag: @Composable (String) -> Unit = { Text(it, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp) }
+        if (reported) flag(Sensitive.REPORTED_LINE)
+        if (precise) flag(Sensitive.PRECISE_LINE)
+        if (beyond.isNotEmpty()) flag(Sensitive.beyondLine(beyond))
+        if (ads) flag(Sensitive.ADS_LINE)
+        if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         Eyebrow("What to do")
-        StepList((if (precise) listOf(Sensitive.preciseStep(app.name)) else emptyList()) + c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+        StepList(listOfNotNull(
+            Sensitive.REPORTED_STEP.takeIf { reported },
+            Sensitive.preciseStep(app.name).takeIf { precise && !reported },
+            Sensitive.beyondStep(app.name).takeIf { beyond.isNotEmpty() },
+            Sensitive.ADS_STEP.takeIf { ads },
+        ) + c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
     }
 }
 

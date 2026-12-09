@@ -135,7 +135,7 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
     var showWhatsNew by rememberSaveable { mutableStateOf(!com.hyya.footprintinspector.scan.Sample.on && com.hyya.footprintinspector.remind.WhatsNew.shouldShow(appContext)) }
     WhatsNewHost.open = { showWhatsNew = true }
     // The rating prompt, after a saved scan, when RatingMoment says the moment is right.
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    val activity = androidx.activity.compose.LocalActivity.current
     val ratingLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current
     androidx.compose.runtime.LaunchedEffect(scanner.comparison) {
         val comparison = scanner.comparison ?: return@LaunchedEffect

@@ -61,6 +61,7 @@ object WhatsNew {
     fun setNotify(c: Context, on: Boolean) = c.getSharedPreferences("app", Context.MODE_PRIVATE).edit().putBoolean(NOTIFY, on).apply()
 
     /** R5: only if turned on, only for someone who has checked before, only when this version adds something. */
+    @android.annotation.SuppressLint("MissingPermission") // checked below with canNotify()
     fun postIfDue(c: Context) {
         if (!notifyOn(c) || !usedBefore(c)) return
         val line = headline[version] ?: return

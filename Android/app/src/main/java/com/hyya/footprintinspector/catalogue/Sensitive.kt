@@ -102,6 +102,68 @@ object Sensitive {
     const val PRECISE_LINE = "It also has your precise location: your street, not just your town. Unless it needs your exact spot, turn that off."
     fun preciseStep(name: String) = "Open Settings › Apps › $name › Permissions › Location, and turn off Use precise location."
 
+    /** Access an app can hold, as people know it from Settings. Precise location has its own line above. */
+    enum class Access(val label: String, val permissions: List<String>) {
+        LOCATION("Location", listOf(android.Manifest.permission.ACCESS_COARSE_LOCATION)),
+        CONTACTS("Contacts", listOf(android.Manifest.permission.READ_CONTACTS)),
+        MICROPHONE("Microphone", listOf(android.Manifest.permission.RECORD_AUDIO)),
+        CAMERA("Camera", listOf(android.Manifest.permission.CAMERA)),
+        PHOTOS("Photos and videos", listOf(android.Manifest.permission.READ_MEDIA_IMAGES, android.Manifest.permission.READ_MEDIA_VIDEO)),
+        CALENDAR("Calendar", listOf(android.Manifest.permission.READ_CALENDAR)),
+        CALLS("Phone and call logs", listOf(android.Manifest.permission.READ_CALL_LOG, android.Manifest.permission.READ_PHONE_NUMBERS)),
+        SMS("Text messages", listOf(android.Manifest.permission.READ_SMS)),
+        NEARBY("Nearby devices", listOf(android.Manifest.permission.BLUETOOTH_SCAN, android.Manifest.permission.NEARBY_WIFI_DEVICES)),
+        BODY("Body sensors and activity", listOf(android.Manifest.permission.BODY_SENSORS, android.Manifest.permission.ACTIVITY_RECOGNITION)),
+    }
+
+    /**
+     * What each kind of app reasonably needs for its job (item 6, owner 8 Dec): anything it holds beyond this
+     * is flagged "more than it needs". Generous on purpose: only clear over-reach is flagged.
+     */
+    val needs: Map<String, Set<Access>> = mapOf(
+        "dating" to setOf(Access.LOCATION, Access.CAMERA, Access.PHOTOS, Access.MICROPHONE),
+        "faith" to setOf(Access.LOCATION),
+        "health" to setOf(Access.CAMERA, Access.MICROPHONE, Access.PHOTOS, Access.BODY, Access.CALENDAR),
+        "recovery" to setOf(Access.PHOTOS),
+        "circumvention" to setOf(Access.CAMERA),
+        "messaging" to setOf(Access.LOCATION, Access.CONTACTS, Access.MICROPHONE, Access.CAMERA, Access.PHOTOS, Access.CALLS, Access.SMS, Access.NEARBY),
+        "money" to setOf(Access.CAMERA, Access.PHOTOS),
+        "work" to setOf(Access.CAMERA, Access.PHOTOS),
+        "politics" to setOf(Access.LOCATION),
+    )
+
+    /** Access this app holds now that its kind doesn't need. Read in memory, never kept. */
+    fun beyondNeeds(context: Context, categoryId: String, pkg: String): List<Access> {
+        val pm = context.packageManager
+        val need = needs[categoryId] ?: return emptyList()
+        return Access.entries.filter { a -> a !in need && a.permissions.any { p ->
+            runCatching { pm.checkPermission(p, pkg) == PackageManager.PERMISSION_GRANTED }.getOrDefault(false) } }
+    }
+
+    /** Whether the app declares Google's advertising ID permission, so it can read the code that follows you across apps. */
+    fun readsAdsId(context: Context, pkg: String): Boolean = runCatching {
+        context.packageManager.getPackageInfo(pkg, PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong()))
+            .requestedPermissions?.contains("com.google.android.gms.permission.AD_ID") == true
+    }.getOrDefault(false)
+
+    fun beyondLine(list: List<Access>): String {
+        val names = list.map { it.label }
+        val joined = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " and " + names.last()
+        return "It has access its job doesn't need: $joined."
+    }
+    fun beyondStep(name: String) = "Open Settings › Apps › $name › Permissions, and turn off what it doesn't need."
+    const val ADS_LINE = "It can read your advertising ID, a code ad companies use to follow you from app to app."
+    const val ADS_STEP = "Delete your advertising ID: Check-up › Advertising ID shows where."
+
+    /**
+     * Faith flags (owner, 8 Dec). Named only for an app the reports named: of our list, Muslim Pro (Vice/Motherboard,
+     * Nov 2020; company denial and end of data partnerships per Al Jazeera, 18 Nov 2020). Checked 9 Dec 2026.
+     */
+    val reported2020: Set<String> = setOf("com.bitsmedia.android.muslimpro")
+    const val REPORTED_LINE = "In 2020, Vice/Motherboard reported that this app sent location data to a data broker that sold location data to US military customers through contractors. The company called the reports untrue and said it ended all its data partnerships."
+    const val REPORTED_STEP = "Give it only a rough area, and only while you're using it: Settings › Apps › Muslim Pro › Permissions › Location."
+    const val STREAMING_LINE = "Streamed recitations and readings come from a server each time, so it sees what you play, when, and your IP address. Downloading them for offline use, where the app offers it, keeps that on your device."
+
     fun scan(context: Context, ids: Set<String>): Map<String, List<SensitiveApp>> {
         val pm = context.packageManager
         return categories.filter { it.id in ids }.associate { c ->
