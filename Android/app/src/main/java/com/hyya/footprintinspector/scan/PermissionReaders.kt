@@ -54,7 +54,7 @@ object PermissionReaders {
                 severityOverride = if (fine) null else Severity.LOW),
         )
         if (fix == null) {
-            out += Reading("loc-where", "No position yet", listOf("Open a map app once, then scan again."))
+            out += Reading("loc-where", "No position yet", listOf("Open a map app once, then check again."))
         } else {
             val where = if (Sample.on) "51.50, -0.12" else rough(fix.latitude, fix.longitude)
             out += Reading("loc-where", where, listOf("Accurate to within ${fix.accuracy.roundToInt()} m"))

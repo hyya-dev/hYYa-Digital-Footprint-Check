@@ -133,7 +133,7 @@ fun ScanScreen(scanner: Scanner, nav: Nav) {
             Eyebrow("Check 1 · Footprint")
             AccentRule()
             Text("What can any app read about this device?", color = Brand.ink, fontSize = 28.sp, fontWeight = FontWeight.Bold, lineHeight = 32.sp)
-            Text("A quick scan reads only what any app could, without asking you. Then I'll help you fix what you can.",
+            Text("A quick check reads only what any app could, without asking you. Then I'll help you fix what you can.",
                 color = Brand.textMuted, fontSize = 15.sp, lineHeight = 21.sp)
             PrimaryButton("Start with check 1") { scanner.scan() }
             Text("Nothing leaves your device · Open source", color = Brand.textSubtle, fontSize = 12.sp,
@@ -155,7 +155,8 @@ fun ScanScreen(scanner: Scanner, nav: Nav) {
 @Composable
 private fun Results(scanner: Scanner, nav: Nav) {
     val score = scanner.score
-    val concerning = scanner.concerning
+    // Special access is the Tracker's to show and score (9 Dec), so Footprint leaves it out.
+    val concerning = scanner.concerning.filter { it.definition.section.group != Group.WATCH }
     Page {
         // Simple by default (1.1.0, tester feedback): what you can fix comes first, in plain words;
         // everything an app can read is one tap away.
@@ -165,8 +166,8 @@ private fun Results(scanner: Scanner, nav: Nav) {
         Eyebrow("Check 1 · Footprint")
         Text(when (fixes.size) { 0 -> "Nothing here for you to fix"; 1 -> "1 thing you can fix"; else -> "${fixes.size} things you can fix" },
             color = Brand.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
-        Text(if (fixes.isEmpty()) "Your Footprint score is ${score.value} out of 100. What's left, only Google or the device maker can change."
-             else "Your Footprint score is ${score.value} out of 100. Fixing ${if (fixes.size == 1) "it" else "these"} takes a few minutes.",
+        Text("Footprint: ${score.value} out of 100 (${score.level.title.lowercase()}), one part of your privacy score." +
+             if (fixes.isEmpty()) "" else " Fixing ${if (fixes.size == 1) "it" else "these"} takes a few minutes.",
             color = Brand.textMuted, fontSize = 15.sp, lineHeight = 21.sp)
         if (fixes.isNotEmpty()) {
             Panel {
@@ -180,9 +181,9 @@ private fun Results(scanner: Scanner, nav: Nav) {
             }
             PrimaryButton("Fix them with me") { nav.push(Route.FixRoute) }
         }
-        GhostButton("Scan again") { scanner.scan() }
+        GhostButton("Check again") { scanner.scan() }
         scanner.comparison?.let { cmp ->
-            InfoCard("Since your last scan", Tone.CONTEXT, Icons.Outlined.History) {
+            InfoCard("Since your last check", Tone.CONTEXT, Icons.Outlined.History) {
                 Text("${cmp.previous.score} → ${cmp.current.score}", color = Brand.ink, fontSize = 18.sp)
                 val changed = cmp.changedIds.mapNotNull { Catalogue.byId[it]?.title }
                 Text(if (changed.isEmpty()) "No other changes found." else "${changed.size} changed, such as ${changed.take(3).joinToString(", ")}.",
@@ -191,6 +192,18 @@ private fun Results(scanner: Scanner, nav: Nav) {
             }
         }
 
+        // U3 (9 Dec): what only Google or the maker can fix is never folded away, only its detail is.
+        val makerOnly = concerning.count { c -> fixes.none { it.id == c.id } }
+        if (makerOnly > 0 && !showAll) Row(Modifier.fillMaxWidth().clickableNoRipple { showAll = true }
+                .semantics { role = androidx.compose.ui.semantics.Role.Button }.padding(vertical = 2.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            Icon(Icons.Outlined.Lock, null, tint = Brand.concern, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(8.dp))
+            Text(if (makerOnly == 1) "1 more thing worth a look that only Google or the device maker can fix"
+                 else "$makerOnly more things worth a look that only Google or the device maker can fix",
+                color = Brand.concern, fontSize = 14.sp, lineHeight = 19.sp, modifier = Modifier.weight(1f))
+            Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = Brand.textSubtle)
+        }
         // Everything any app can read, for anyone who wants it.
         FoldButton(if (showAll) "Hide the full list" else "See everything apps can read (${scanner.findings.size})", showAll) { showAll = !showAll }
         if (showAll) {
@@ -310,10 +323,10 @@ fun FindingScreen(scanner: Scanner, id: String, nav: Nav) {
     val f = scanner.findings.firstOrNull { it.id == id } ?: return
     val d = f.definition
     val head = if (f.isConcerning) Tone.ALERT else Tone.CONTEXT
-    var showDetails by remember { mutableStateOf(false) }
+    var showDetails by rememberSaveable { mutableStateOf(false) }
     Page {
         BackBar(d.title, nav)
-        var showMore by remember { mutableStateOf(false) }
+        var showMore by rememberSaveable { mutableStateOf(false) }
         // The clue itself.
         ToneCard(head) {
             val advisory = f.advisory
@@ -433,9 +446,9 @@ private fun ScoreGuide(scanner: Scanner, nav: Nav, showFixButton: Boolean = true
             Box(Modifier.weight(25f).fillMaxHeight().clip(CircleShape).background(Tone.FIX.tint.copy(alpha = if (score.value >= 75) 0.9f else 0.35f)))
         }
         Row(Modifier.fillMaxWidth()) {
-            Text("Heavy · 0–49", color = Tone.ALERT.tint, fontSize = 11.sp, modifier = Modifier.weight(1f))
-            Text("Moderate · 50–74", color = Brand.sand, fontSize = 11.sp, modifier = Modifier.weight(1f))
-            Text("Light · 75+", color = Tone.FIX.tint, fontSize = 11.sp)
+            Text("Easy to track · 0–49", color = Tone.ALERT.tint, fontSize = 11.sp, modifier = Modifier.weight(1f))
+            Text("Partly protected · 50–74", color = Brand.sand, fontSize = 11.sp, modifier = Modifier.weight(1f))
+            Text("Well protected · 75+", color = Tone.FIX.tint, fontSize = 11.sp)
         }
         if (fixes.isEmpty()) {
             Text("Nothing left that you can fix. What remains is up to Google or the device maker.", color = Tone.FIX.tint, fontSize = 14.sp, lineHeight = 19.sp)
@@ -477,14 +490,21 @@ fun FixScreen(scanner: Scanner, nav: Nav) {
                 Text(f.definition.fix.summary, color = Brand.ink, fontSize = 15.sp, lineHeight = 21.sp)
                 if (f.definition.fix.steps.isNotEmpty()) StepList(f.definition.fix.steps, Tone.FIX.tint)
                 if (f.id == "boot-time") WeeklyReminderSwitch()
-                else GhostButton("Open Settings") { openSettings(context, f.definition.fix.settingsAction) }
+                else PrimaryButton("Open Settings") { openSettings(context, f.definition.fix.settingsAction) }
             }
-            PrimaryButton("Done, next") { done++; doneIds = doneIds + f.id; index++ }
+            GhostButton("Done, next") { done++; doneIds = doneIds + f.id; index++ }
             GhostButton("Skip this one") { index++ }
         } else {
-            MascotNote(if (done == 0) "No changes this time. You can come back whenever you like."
-                else "Nice work: you changed $done setting${if (done == 1) "" else "s"}. I'll check again as you close this, and your score updates by itself.", Tone.FIX)
-            PrimaryButton("See my new score") { nav.pop(); scanner.scan(quietly = true) }
+            // W4 (9 Dec): count what the re-read shows fixed, not taps. Coming back from Settings re-reads by itself.
+            val stillOpen = scanner.concerning.map { it.id }.toSet()
+            val fixedNow = ids.count { it !in stillOpen }
+            MascotNote(when {
+                fixedNow > 0 -> "Nice work: ${if (fixedNow == 1) "1 thing is" else "$fixedNow things are"} fixed. Your Footprint is now ${scanner.score.value} out of 100."
+                done > 0 -> "I don't see a change yet. If you changed a setting, I'll pick it up when I check again."
+                else -> "No changes this time. You can come back whenever you like."
+            }, Tone.FIX)
+            val goHome = LocalGoTo.current
+            PrimaryButton("See my privacy score") { scanner.scan(quietly = true); goHome(Tab.HOME) }
         }
     }
 }
@@ -499,6 +519,16 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
     val context = LocalContext.current
     val go = LocalGoTo.current
     val overall = scanner.overall(context)
+    // W6 (9 Dec): starting over clears the Sensitive apps result (owner, 2026-11-16), so say so first.
+    var confirmRound by remember { mutableStateOf(false) }
+    if (confirmRound) androidx.compose.material3.AlertDialog(
+        onDismissRequest = { confirmRound = false },
+        title = { Text("Check everything again?") },
+        text = { Text("Footprint and Tracker run again now. Sensitive apps starts over, so run it again to count it in your score.") },
+        confirmButton = { androidx.compose.material3.TextButton(onClick = { confirmRound = false; scanner.startNewRound(); go(Tab.SCAN) }) { Text("Check again", color = Brand.sand) } },
+        dismissButton = { androidx.compose.material3.TextButton(onClick = { confirmRound = false }) { Text("Cancel", color = Brand.ink) } },
+        containerColor = Brand.surface, titleContentColor = Brand.ink, textContentColor = Brand.textMuted,
+    )
     Page {
         val value = overall.value
         if (value == null) {
@@ -534,7 +564,7 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
             }
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (overall.doneCount > 0) Text("↻  Check everything again", color = Brand.sand, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
-                    modifier = Modifier.clickableNoRipple { scanner.startNewRound(); go(Tab.SCAN) }
+                    modifier = Modifier.clickableNoRipple { if (scanner.sensitiveFound != null) confirmRound = true else { scanner.startNewRound(); go(Tab.SCAN) } }
                         .semantics { role = androidx.compose.ui.semantics.Role.Button; contentDescription = "Check everything again" }
                         .padding(vertical = 6.dp))
                 Text("How the score works", color = Brand.textSubtle, fontSize = 13.sp, modifier = Modifier.clickableNoRipple { nav.push(Route.ScoreRoute) })
@@ -580,7 +610,7 @@ private fun WidgetOfferCard() {
     InfoCard("Your score on your home screen", Tone.CONTEXT, Icons.Outlined.Widgets) {
         Text("Add the widget to see your privacy score and your last check at a glance.",
             color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
-        PrimaryButton("Add the widget") { if (com.hyya.footprintinspector.widget.WidgetOffer.pin(context)) show = false }
+        GhostButton("Add the widget") { if (com.hyya.footprintinspector.widget.WidgetOffer.pin(context)) show = false }
         GhostButton("Not now") { com.hyya.footprintinspector.widget.WidgetOffer.dismiss(context); show = false }
     }
 }

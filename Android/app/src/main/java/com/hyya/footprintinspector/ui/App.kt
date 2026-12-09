@@ -132,6 +132,7 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
     BackHandler(enabled = nav.stack.isNotEmpty()) { nav.pop() }
     // The rating prompt, after a saved scan, when RatingMoment says the moment is right.
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    val ratingLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current
     androidx.compose.runtime.LaunchedEffect(scanner.comparison) {
         val comparison = scanner.comparison ?: return@LaunchedEffect
         if (activity == null || com.hyya.footprintinspector.scan.Sample.on || !com.hyya.footprintinspector.rate.RatingPrompt.AVAILABLE) return@LaunchedEffect
@@ -142,6 +143,8 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
         // Let the new score settle on screen first.
         kotlinx.coroutines.delay(2000)
         if (scanner.phase != com.hyya.footprintinspector.scan.Phase.DONE) return@LaunchedEffect
+        // W5 (9 Dec): never in the middle of something: a finding or the walk-through open, or the app not in front.
+        if (nav.stack.isNotEmpty() || !ratingLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@LaunchedEffect
         prefs.edit().putString(com.hyya.footprintinspector.rate.RatingMoment.ASKED_KEY, version)
             .putLong(com.hyya.footprintinspector.rate.RatingMoment.ASKED_SCAN_KEY, comparison.current.date).apply()
         com.hyya.footprintinspector.rate.RatingPrompt.ask(activity)

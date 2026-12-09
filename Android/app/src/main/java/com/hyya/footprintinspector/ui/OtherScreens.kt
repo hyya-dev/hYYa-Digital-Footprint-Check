@@ -149,6 +149,15 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
             GhostButton("Check different kinds") { results = null; revealed = false }
             NextStepCard(Tab.TRACKER)
         } else {
+            // U4 (9 Dec): the names are never kept, but the person sees what the score is based on.
+            scanner.sensitiveFound?.let { n ->
+                InfoCard(if (n == 0) "Last check: no app could be spotted" else if (n == 1) "Last check: 1 app could reveal you" else "Last check: $n apps could reveal you",
+                    if (n == 0) Tone.FIX else Tone.ALERT, Icons.Outlined.History) {
+                    Text(if (n == 0) "That's what your score counts. Check again whenever you add apps."
+                         else "Which ones isn't kept, for your privacy. Check again to see them and what to do.",
+                        color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+                }
+            }
             SectionTitle("Kinds of apps", "${chosen.size} on")
             val all = chosen.size == allIds.size
             Text(if (all) "Clear all" else "Select all", color = Brand.sand, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
@@ -227,7 +236,7 @@ private fun ReminderRow() {
         pending = null
     }
     // Title and line on top, the choice centred underneath.
-    RowCard(Icons.Outlined.NotificationsNone, "Re-scan reminder",
+    RowCard(Icons.Outlined.NotificationsNone, "Check reminder",
         if (declined) "Notifications are off. Allow them for this app in Settings, then choose again." else "A reminder on this device to check again.",
         showDivider = false)
     Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
@@ -260,9 +269,10 @@ fun TrackerScreen(scanner: com.hyya.footprintinspector.scan.Scanner, nav: Nav) {
         HeroCard("Tracker", "See what has special access",
             "Some apps hold access that lets them read your screen, every notification, or lock your device. Here's who, and Android's own record of what apps used.", 96)
         if (watch.isEmpty()) {
-            InfoCard("Run a scan first", Tone.EXPLAIN, Icons.Outlined.Search) {
-                Text("The Footprint scan checks who holds this access.", color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
-                PrimaryButton("Start scan") { scanner.scan() }
+            InfoCard("Not checked yet", Tone.EXPLAIN, Icons.Outlined.Search) {
+                Text("Check 1 also looks at who holds this access, so this fills in once it has run.", color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+                val scanning = scanner.phase == com.hyya.footprintinspector.scan.Phase.SCANNING
+                PrimaryButton(if (scanning) "Checking…" else "Check now") { scanner.scan() }
             }
         } else {
             SummaryRing(listOf(
@@ -315,13 +325,14 @@ fun CheckUpScreen(nav: Nav) {
     val total = essentials.size
     Page {
         HeroCard("Check-up", if (essentialsDone == total) "Essentials done!" else "$essentialsDone of $total essentials done",
-            "Start with five simple steps. Then, if you like, see which apps can reach your location, contacts or notifications.")
+            "Start with five simple steps. Once all five are done, Check-up counts in your privacy score. Then, if you like, see which apps can reach your location, contacts or notifications.")
         LinearProgressIndicator(progress = { essentialsDone.toFloat() / total }, color = Tone.FIX.tint, trackColor = Brand.tile,
             modifier = Modifier.fillMaxWidth())
         SectionTitle("The essentials", "$essentialsDone of $total")
         StepPanel(essentials, done, nav)
         FoldButton(if (showMore) "Hide the other areas" else "More areas (${others.size})", showMore) { showMore = !showMore }
         if (showMore) StepPanel(others, done, nav)
+        BackToScoreCard()
     }
 }
 
@@ -369,12 +380,17 @@ fun CheckUpStepScreen(index: Int, nav: Nav) {
             "google-account" -> GhostButton("Open Google Account") { openUrl(context, "https://myaccount.google.com/security") }
             else -> GhostButton("Open Settings") { openSettings(context, step.action) }
         }
-        PrimaryButton(if (done) "Checked ✓" else "I've checked this", fill = if (done) Brand.green else Brand.cta) {
-            done = !done
+        // W7 (9 Dec): ticking is one tap; unticking is a separate, quieter button, so it can't happen by accident.
+        fun save(on: Boolean) {
+            done = on
             val set = prefs(context).getStringSet("checkUpDone", emptySet())!!.toMutableSet()
-            if (done) set.add(step.id) else set.remove(step.id)
+            if (on) set.add(step.id) else set.remove(step.id)
             prefs(context).edit().putStringSet("checkUpDone", set).apply()
-            if (done) nav.pop()
+        }
+        if (!done) PrimaryButton("I've checked this") { save(true); nav.pop() }
+        else {
+            PrimaryButton("Checked ✓", fill = Brand.green) { nav.pop() }
+            GhostButton("Mark as not done") { save(false) }
         }
     }
 }
@@ -406,7 +422,7 @@ fun SettingsScreen(scanner: Scanner, nav: Nav) {
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     if (confirmingClear) androidx.compose.material3.AlertDialog(
         onDismissRequest = { confirmingClear = false },
-        title = { Text("Clear all saved scans?") },
+        title = { Text("Clear all saved checks?") },
         text = { Text("Your score history, saved check results and before/after comparisons start over.") },
         confirmButton = {
             androidx.compose.material3.TextButton(onClick = {
@@ -421,9 +437,9 @@ fun SettingsScreen(scanner: Scanner, nav: Nav) {
     Page {
         if (nav.stack.isNotEmpty()) BackBar("Settings", nav)
         HeroCard("Settings", "hYYa Digital Footprint Check", "Everything here stays on this device.")
-        SectionTitle("Your scans")
+        SectionTitle("Your checks")
         Panel {
-            RowCard(Icons.Outlined.History, "Scan history") { Text("$count", color = Brand.textSubtle) }
+            RowCard(Icons.Outlined.History, "Check history") { Text("$count", color = Brand.textSubtle) }
             ReminderRow()
             // As on iOS: ask first, then say it's done, and grey the row out while nothing is saved.
             val nothingSaved = count == 0 && scanner.sensitiveFound == null && checkUpDoneCount(context) == 0 && scanner.history.latest == null
