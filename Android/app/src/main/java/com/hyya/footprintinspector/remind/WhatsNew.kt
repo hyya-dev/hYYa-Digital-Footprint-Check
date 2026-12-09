@@ -26,7 +26,8 @@ object WhatsNew {
     /** Per version, in plain words. A version with no entry shows nothing and sends nothing. */
     val notes: Map<String, List<String>> = mapOf(
         "1.1.5" to listOf(
-            "Sensitive apps now tells you if a found app has your precise location, and how to turn it off.",
+            "Sensitive apps now gives advice checked for each app it finds, including access it doesn't need and your precise location.",
+            "Footprint now shows that apps can read your ringtone and alarm names.",
             "The VPN line now says what apps can't see, like VPNs built into a browser.",
             "This app now asks only for your rough area, never your exact spot.",
             "Clearer pages: one main button, a way back to your score, and what changed since your last check.",
