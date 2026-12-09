@@ -120,6 +120,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- R5: an opt-in note after an update that adds checks. Android sends this to the updated app only. -->
+        <receiver android:name=".remind.UpdateReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
         <receiver
             android:name=".widget.ScoreWidget"
             android:exported="false"

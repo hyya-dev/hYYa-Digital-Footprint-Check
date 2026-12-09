@@ -586,6 +586,7 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
                 PrimaryButton("Share my result") { shareResult(context, overall) }
             }
         }
+        if (value != null) SinceLastCheckCard(scanner)
         SectionTitle("Your checks", "${overall.doneCount} of ${overall.total}")
         ChecksPanel(overall, scanner, checkUpDoneCount(context))
         if (value != null) {

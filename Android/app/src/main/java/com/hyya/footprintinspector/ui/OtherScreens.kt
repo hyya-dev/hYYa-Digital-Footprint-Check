@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Settings
@@ -444,6 +445,12 @@ fun SettingsScreen(scanner: Scanner, nav: Nav) {
         Panel {
             RowCard(Icons.Outlined.History, "Check history") { Text("$count", color = Brand.textSubtle) }
             ReminderRow()
+            // R4 and R5 (owner, 9 Dec): what's new in this version, and the opt-in for a note after updates.
+            com.hyya.footprintinspector.remind.WhatsNew.current?.let {
+                RowCard(Icons.Outlined.NewReleases, "What's new in ${com.hyya.footprintinspector.remind.WhatsNew.version}",
+                    onClick = { WhatsNewHost.open() }) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = Brand.textSubtle) }
+            }
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) { NewChecksSwitch() }
             // As on iOS: ask first, then say it's done, and grey the row out while nothing is saved.
             val nothingSaved = count == 0 && scanner.sensitiveFound == null && checkUpDoneCount(context) == 0 && scanner.history.latest == null
             RowCard(Icons.Outlined.Delete, "Clear history", subtitle = if (cleared) "History cleared" else null,

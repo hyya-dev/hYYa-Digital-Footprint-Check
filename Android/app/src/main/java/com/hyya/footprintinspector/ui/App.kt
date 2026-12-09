@@ -130,6 +130,10 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
     if (com.hyya.footprintinspector.scan.Sample.on && scanner.sensitiveFound == null) scanner.recordSensitive(0)
 
     BackHandler(enabled = nav.stack.isNotEmpty()) { nav.pop() }
+    // R4: what's new, once after an update, for people who have checked before.
+    val appContext = androidx.compose.ui.platform.LocalContext.current
+    var showWhatsNew by rememberSaveable { mutableStateOf(!com.hyya.footprintinspector.scan.Sample.on && com.hyya.footprintinspector.remind.WhatsNew.shouldShow(appContext)) }
+    WhatsNewHost.open = { showWhatsNew = true }
     // The rating prompt, after a saved scan, when RatingMoment says the moment is right.
     val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
     val ratingLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current
@@ -211,6 +215,7 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
         }
         Box(Modifier.weight(1f).fillMaxSize()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalGoTo provides goTo) {
+                if (showWhatsNew) WhatsNewSheet(scanner) { showWhatsNew = false; com.hyya.footprintinspector.remind.WhatsNew.markSeen(appContext) }
                 // Pushing a page slides it in from the side; switching tabs cross-fades with a slight
                 // lift. Android scales both by the system's animation setting (off when Remove
                 // animations is on).
