@@ -91,6 +91,17 @@ object Sensitive {
 
     val allPackages: List<String> get() = categories.flatMap { c -> c.apps.map { it.pkg } }
 
+    /**
+     * Precise-location check (owner, 4 Dec): whether a found app holds precise location. No new permission:
+     * the app is already visible through its named query. Read in memory with the Sensitive result, never kept.
+     */
+    fun hasPreciseLocation(context: Context, pkg: String): Boolean = runCatching {
+        context.packageManager.checkPermission(android.Manifest.permission.ACCESS_FINE_LOCATION, pkg) == PackageManager.PERMISSION_GRANTED
+    }.getOrDefault(false)
+
+    const val PRECISE_LINE = "It also has your precise location: your street, not just your town. Unless it needs your exact spot, turn that off."
+    fun preciseStep(name: String) = "Open Settings › Apps › $name › Permissions › Location, and turn off Use precise location."
+
     fun scan(context: Context, ids: Set<String>): Map<String, List<SensitiveApp>> {
         val pm = context.packageManager
         return categories.filter { it.id in ids }.associate { c ->

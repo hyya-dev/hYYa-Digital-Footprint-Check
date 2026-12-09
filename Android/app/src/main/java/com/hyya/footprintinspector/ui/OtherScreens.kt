@@ -201,8 +201,11 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
     InfoCard("Any app can see you have ${app.name}", Tone.ALERT, Icons.Outlined.ErrorOutline) {
         Pill("Worth a look", Brand.concern, Brand.concernSoft)
         Text(listOfNotNull(c.tells, c.risk).joinToString(" "), color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        val context = LocalContext.current
+        val precise = remember(app.pkg) { Sensitive.hasPreciseLocation(context, app.pkg) }
+        if (precise) Text(Sensitive.PRECISE_LINE, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
         Eyebrow("What to do")
-        StepList(c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+        StepList((if (precise) listOf(Sensitive.preciseStep(app.name)) else emptyList()) + c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
     }
 }
 

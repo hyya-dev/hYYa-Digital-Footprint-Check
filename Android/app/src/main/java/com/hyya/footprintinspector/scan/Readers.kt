@@ -43,7 +43,7 @@ import java.util.TimeZone
 object Readers {
     val all: List<Reader> = listOf(
         ::identity, ::system, ::storage, ::display, ::audio, ::language, ::accessibility, ::sensors,
-        ::network, ::security, ::apps, ::reinstall,
+        ::network, ::vpnReading, ::security, ::apps, ::reinstall,
     ).map { f -> Reader { f(it) } } + Reader { WatchReaders.read(it) } + PermissionReaders.all
 }
 
@@ -206,28 +206,56 @@ private fun sensors(c: Context): List<Reading> {
 
 // MARK: Network and mobile
 
+/** A line that couldn't be read says so, instead of disappearing (owner's VPN report, 1 Dec). */
+internal const val COULD_NOT_CHECK = "Couldn't check"
+
 @SuppressLint("MissingPermission")
 private fun network(c: Context): List<Reading> {
     val cm = c.getSystemService(ConnectivityManager::class.java)
-    val caps = cm.getNetworkCapabilities(cm.activeNetwork)
-    val kind = when {
-        caps == null -> "Offline"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile data"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
-        else -> "Other"
-    }
-    val vpn = cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
-    val tm = c.getSystemService(TelephonyManager::class.java)
-    val carrier = if (Sample.on) "Carrier" else tm.simOperatorName.orEmpty()
-    val country = tm.simCountryIso.orEmpty().uppercase()
-    return listOf(
-        Reading("connection", kind, listOf("Data saver treats it as costly: ${if (cm.isActiveNetworkMetered) "yes" else "no"}")),
-        Reading("vpn", if (vpn) "VPN detected" else "No VPN detected", severityOverride = if (!vpn) Severity.LOW else null),
-        Reading("carrier", if (carrier.isBlank()) "No SIM" else "$carrier${if (country.isNotBlank()) " · $country" else ""}",
-            severityOverride = if (carrier.isBlank()) Severity.LOW else null),
+    // Each line on its own: one failing (an odd device, say) must not take the others with it.
+    val connection = runCatching {
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+        val kind = when {
+            caps == null -> "Offline"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile data"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+            else -> "Other"
+        }
+        Reading("connection", kind, listOf("Data saver treats it as costly: ${if (cm.isActiveNetworkMetered) "yes" else "no"}"))
+    }.getOrElse { Reading("connection", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
+    val carrier = runCatching {
+        val tm = c.getSystemService(TelephonyManager::class.java)
+        val name = if (Sample.on) "Carrier" else tm.simOperatorName.orEmpty()
+        val country = tm.simCountryIso.orEmpty().uppercase()
+        Reading("carrier", if (name.isBlank()) "No SIM" else "$name${if (country.isNotBlank()) " · $country" else ""}",
+            severityOverride = if (name.isBlank()) Severity.LOW else null)
+    }.getOrElse { Reading("carrier", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
+    return listOf(connection, carrier)
+}
+
+/** Whether a VPN is on, from what any app can read. Pure, so it can be tested without a device. */
+internal object VpnRule {
+    /** A VPN is on if any network is a VPN, or the active network lacks "not a VPN" (some makers' VPNs, 1 Dec). */
+    fun isOn(anyVpnTransport: Boolean, activeHasNotVpn: Boolean?): Boolean = anyVpnTransport || activeHasNotVpn == false
+
+    const val UNSEEN_LINE = "A VPN built into a browser, a proxy or Private DNS doesn't show up to apps, so it isn't counted here."
+
+    /** The reading, whatever happens while reading: a failure shows "Couldn't check", never "No VPN". */
+    fun reading(read: () -> Boolean): Reading = runCatching(read).fold(
+        onSuccess = { on -> if (on) Reading("vpn", "VPN detected") else Reading("vpn", "No VPN detected", severityOverride = Severity.LOW, note = UNSEEN_LINE) },
+        onFailure = { Reading("vpn", COULD_NOT_CHECK, severityOverride = Severity.LOW, note = UNSEEN_LINE) },
     )
 }
+
+/** The VPN line, read on its own so nothing else in the network reader can drop it (1 Dec). */
+@SuppressLint("MissingPermission")
+private fun vpnReading(c: Context): List<Reading> = listOf(VpnRule.reading {
+    val cm = c.getSystemService(ConnectivityManager::class.java)
+    val any = cm.allNetworks.any { runCatching { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }.getOrDefault(false) }
+    val active = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+    VpnRule.isOn(any, active)
+})
 
 // MARK: Security set-up
 
