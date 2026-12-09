@@ -135,7 +135,9 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
                 Text(if (found.size == 1) "1 app could reveal you" else "${found.size} apps could reveal you",
                     color = Brand.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
                 // The names stay hidden until asked for, but the way to see them is always in view.
-                if (revealed) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { found.forEach { (c, app) -> FoundAppCard(c, app) } }
+                if (revealed) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { found.forEach { (c, app) ->
+                    if (app.pkg in Sensitive.reported2020) ReportedAppCard(app)
+                    FoundAppCard(c, app) } }
                 else InfoCard("Hidden for your privacy", Tone.ALERT, Icons.Outlined.VisibilityOff) {
                     Text("The names stay hidden in case someone is looking over your shoulder. Show them when you're ready.",
                         color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
@@ -206,20 +208,31 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
         val precise = remember(app.pkg) { Sensitive.hasPreciseLocation(context, app.pkg) }
         val beyond = remember(app.pkg) { Sensitive.beyondNeeds(context, c.id, app.pkg) }
         val ads = remember(app.pkg) { Sensitive.readsAdsId(context, app.pkg) }
-        val reported = app.pkg in Sensitive.reported2020
         val flag: @Composable (String) -> Unit = { Text(it, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp) }
-        if (reported) flag(Sensitive.REPORTED_LINE)
         if (precise) flag(Sensitive.PRECISE_LINE)
         if (beyond.isNotEmpty()) flag(Sensitive.beyondLine(beyond))
         if (ads) flag(Sensitive.ADS_LINE)
         if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         Eyebrow("What to do")
         StepList(listOfNotNull(
-            Sensitive.REPORTED_STEP.takeIf { reported },
-            Sensitive.preciseStep(app.name).takeIf { precise && !reported },
+            Sensitive.preciseStep(app.name).takeIf { precise },
             Sensitive.beyondStep(app.name).takeIf { beyond.isNotEmpty() },
             Sensitive.ADS_STEP.takeIf { ads },
         ) + c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+    }
+}
+
+/**
+ * A concern about the app itself (owner, 9 Dec: its own alert, apart from "other apps can see it"). Only for apps
+ * named in a dated, sourced report; see Sensitive.reported2020.
+ */
+@Composable
+private fun ReportedAppCard(app: SensitiveApp) {
+    InfoCard("${app.name} was named in a news report", Tone.ALERT, Icons.Outlined.ErrorOutline) {
+        Pill("Worth a look", Brand.concern, Brand.concernSoft)
+        Text(Sensitive.REPORTED_LINE, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
+        Eyebrow("What to do")
+        StepList(listOf(Sensitive.REPORTED_STEP, Sensitive.REPORTED_STEP_2))
     }
 }
 

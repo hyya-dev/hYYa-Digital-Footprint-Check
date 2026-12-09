@@ -162,6 +162,7 @@ object Sensitive {
     val reported2020: Set<String> = setOf("com.bitsmedia.android.muslimpro")
     const val REPORTED_LINE = "In 2020, Vice/Motherboard reported that this app sent location data to a data broker that sold location data to US military customers through contractors. The company called the reports untrue and said it ended all its data partnerships."
     const val REPORTED_STEP = "Give it only a rough area, and only while you're using it: Settings › Apps › Muslim Pro › Permissions › Location."
+    const val REPORTED_STEP_2 = "Prefer an app that works without your location: many let you choose your city by hand for prayer times."
     const val STREAMING_LINE = "Streamed recitations and readings come from a server each time, so it sees what you play, when, and your IP address. Downloading them for offline use, where the app offers it, keeps that on your device."
 
     fun scan(context: Context, ids: Set<String>): Map<String, List<SensitiveApp>> {
