@@ -188,8 +188,13 @@ class Scanner(app: Application) : AndroidViewModel(app) {
      * screen and after the fix walk-through, so a fix shows in the score straight away. A quiet
      * scan is saved to history only when something changed.
      */
+    /** Whether the latest scan was a quiet re-read (launch, return, fix). The rating prompt never follows one. */
+    var lastScanQuiet = false
+        private set
+
     fun scan(quietly: Boolean = false) {
         if (phase == Phase.SCANNING) return
+        lastScanQuiet = quietly
         val run = generation
         val before = history.latest
         if (!quietly) phase = Phase.SCANNING
