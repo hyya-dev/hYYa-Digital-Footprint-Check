@@ -4,6 +4,29 @@ Each store release, with the store's What's New and the date it went live on eac
 Every release has a matching tag and a [GitHub Release](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check/releases).
 Website: [hyya.com/hyya-digital-footprint-check.html](https://hyya.com/hyya-digital-footprint-check.html)
 
+## 1.1.5
+
+What's New (Google Play):
+> • Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.
+> This release contains general bug fixes and stability improvements.
+
+What's in it (Google Play edition and F-Droid edition):
+- Clearer results: each check's result comes first, with its state shown in colour, an icon and words. The privacy
+  score on the Score page has its own ring; Footprint shows its part as a number and a bar.
+- Sensitive apps: the advice for each app it finds was reviewed app by app, including access an app doesn't need and
+  precise location; prayer apps are never told to give up precise location, which prayer times and Qibla use.
+- Footprint: a new check for ringtone, alarm and notification sound names, which any app can read.
+- The VPN line now says what apps can't see, such as VPNs built into a browser.
+- The app now asks only for a rough area, never your exact location.
+- "Since your last check" on the Score page; a "What's new" sheet once after an update (also in Settings); an optional,
+  off-by-default notification when an update adds checks; a quiet reminder under the score to check again after each
+  update or weekly.
+- Smaller download: the hyya.com image in Settings is now the size it is shown at.
+
+| Store | Version | Live | Source |
+|---|---|---|---|
+| Google Play | 1.1.5 (versionCode 35) | 2026-12-10 | tag `v1.1.5-android35` |
+
 ## 1.1.4
 
 What's New (every store):
