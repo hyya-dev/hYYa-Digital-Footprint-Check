@@ -575,8 +575,8 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
                     android.text.format.DateUtils.MINUTE_IN_MILLIS).toString().replaceFirstChar { it.lowercase() }
                 val days = ((now - last) / 86_400_000L).toInt()
                 val (due, text) = when {
-                    updated > last -> true to "The app was updated since your last check. Check again to see what's new."
-                    days >= 7 -> true to "Last checked $ago. A weekly check catches new concerns."
+                    updated > last -> true to "The app was updated since your last check. Check again for new concerns and alerts."
+                    days >= 7 -> true to "Last checked $ago. Check again for new concerns and alerts."
                     else -> false to "Checked $ago. Check again after each update, or weekly: new checks and alerts keep coming."
                 }
                 nudgeDue = due
