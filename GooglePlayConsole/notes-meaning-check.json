@@ -1,0 +1,604 @@
+[
+  {
+    "code": "af",
+    "line": "• Duideliker tellings, advies hersien vir elke sensitiewe program, 'n nuwe luitoonnaam-kontrole, en 'n herinnering om weer na elke opdatering na te gaan.",
+    "backTranslation": "• Clearer scores, advice revised for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'advies hersien vir elke sensitiewe program' directly links the past participle 'hersien' (revised/reviewed) to 'advies' (advice), clearly referring to an editorial update to the guidance provided per sensitive app rather than device scanning."
+  },
+  {
+    "code": "am",
+    "line": "• ይበልጥ ግልጽ ውጤቶች፣ ለእያንዳንዱ ጥንቃቄ የሚሻ መተግበሪያ የተገመገመ ምክር፣ አዲስ የስልክ ጥሪ ድምፅ ስም ፍተሻ እና ከእያንዳንዱ ዝማኔ በኋላ እንደገና ለመፈተሽ ማስታወሻ።",
+    "backTranslation": "• Clearer results, reviewed advice for each sensitive app, new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'ለእያንዳንዱ ጥንቃቄ የሚሻ መተግበሪያ የተገመገመ ምክር' directly pairs 'የተገመገመ' (reviewed/evaluated) with 'ምክር' (advice) targeted for ('ለ...') each sensitive app, clearly indicating that the advice itself has been reviewed rather than the device being scanned for apps."
+  },
+  {
+    "code": "ar",
+    "line": "• درجات أكثر وضوحاً، ونصائح تمت مراجعتها لكل نوع من التطبيقات الحساسة، وفحص جديد لاسم نغمة الرنين، وتذكير بإجراء الفحص مجدداً بعد كل تحديث.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive apps, a new check for ringtone name, and a reminder to run the scan again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'نصائح تمت مراجعتها لكل نوع من التطبيقات الحساسة' explicitly modifies 'tips/advice' (نصائح) with the passive participle 'reviewed/revised' (تمت مراجعتها), clearly denoting that the guidance content itself was updated, not that apps on the device are being scanned."
+  },
+  {
+    "code": "az-AZ",
+    "line": "• Daha aydın xallar, hər bir həssas tətbiq növü üçün nəzərdən keçirilmiş məsləhətlər, zəng melodiyası adının yeni yoxlanışı və hər yeniləmədən sonra təkrar yoxlamaq üçün xatırlatma.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive app, a new check of the ringtone name, and a reminder to re-check after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'hər bir həssas tətbiq növü üçün nəzərdən keçirilmiş məsləhətlər' literally means 'revised/reviewed advice for each sensitive app type'. The action 'nəzərdən keçirilmiş' modifies 'məsləhətlər' (advice), clearly referring to advice that has been reviewed, not active detection or scanning of apps on the device."
+  },
+  {
+    "code": "be",
+    "line": "• Больш зразумелыя ацэнкі, правераныя парады для кожнага канфідэнцыйнага дадатку, новая праверка назвы рынгтона і напамін праверыць усё зноў пасля кожнага абнаўлення.",
+    "backTranslation": "• Clearer ratings, verified advice for each confidential app, a new ringtone name check, and a reminder to check everything again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'правераныя парады для кожнага канфідэнцыйнага дадатку' directly modifies 'advice' (verified/tested tips) for each sensitive app category rather than describing scanning or detecting installed apps."
+  },
+  {
+    "code": "bg",
+    "line": "• По-ясни оценки, прегледани съвети за всеки вид чувствително приложение, нова проверка за име на мелодия и напомняне за повторна проверка след всяка актуализация.",
+    "backTranslation": "• Clearer ratings, reviewed advice for each type of sensitive app, a new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'прегледани съвети за всеки вид чувствително приложение' explicitly modifies 'съвети' (advice/tips) with the passive participle 'прегледани' (reviewed/checked), naturally meaning the recommendations themselves have been reviewed rather than the app performing scans."
+  },
+  {
+    "code": "bn-BD",
+    "line": "• আরও স্পষ্ট স্কোর, সংবেদনশীল প্রতিটি অ্যাপের ক্ষেত্রে পর্যালোচনা করা পরামর্শ, রিংটোনের নাম সংক্রান্ত নতুন যাচাইকরণ এবং প্রতিটি আপডেটের পর পুনরায় যাচাই করার স্মারক।",
+    "backTranslation": "• Clearer score, reviewed advice for each sensitive app, new verification regarding ringtone names, and a reminder to verify again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'সংবেদনশীল প্রতিটি অ্যাপের ক্ষেত্রে পর্যালোচনা করা পরামর্শ' explicitly attaches 'পর্যালোচনা করা' (reviewed) to 'পরামর্শ' (advice), with 'সংবেদনশীল প্রতিটি অ্যাপের ক্ষেত্রে' modifying the context of that advice ('in the case of / for each sensitive app') rather than describing an action of scanning or detecting apps."
+  },
+  {
+    "code": "ca",
+    "line": "• Puntuacions més clares, consells revisats per a cada tipus d'aplicació sensible, una nova comprovació del nom del to de trucada i un recordatori per tornar-ho a comprovar després de cada actualització.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive app, a new check of the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'consells revisats per a cada tipus d'aplicació sensible' directly modifies 'consells' (advice) with 'revisats' (revised/reviewed), indicating that the advice itself has been updated per app category, with no implication of active device scanning or app detection."
+  },
+  {
+    "code": "cs-CZ",
+    "line": "• Přehlednější skóre, zkontrolovaná doporučení pro jednotlivé citlivé aplikace, nová kontrola názvu vyzvánění a připomenutí provést kontrolu znovu po každé aktualizaci.",
+    "backTranslation": "• Clearer score, reviewed/checked recommendations for individual sensitive applications, new ringtone name check, and a reminder to run the check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'zkontrolovaná doporučení pro jednotlivé citlivé aplikace' explicitly uses 'zkontrolovaná doporučení' (reviewed/checked recommendations) as the noun phrase, making it clear that the recommendations themselves were verified or updated, rather than the device being scanned for installed sensitive apps."
+  },
+  {
+    "code": "da-DK",
+    "line": "• Tydeligere bedømmelser, råd gennemgået for hver følsom app, et nyt tjek af ringetonenavn og en påmindelse om at tjekke igen efter hver opdatering.",
+    "backTranslation": "• Clearer ratings, advice reviewed for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'råd gennemgået for hver følsom app' explicitly places 'råd' (advice) as the subject of 'gennemgået' (reviewed/went through), indicating that the advice itself has been audited/updated per app category, rather than scanning the user's device for apps."
+  },
+  {
+    "code": "de-DE",
+    "line": "• Klarere Bewertungen, überprüfte Empfehlungen für jede sensible App, eine neue Prüfung des Klingeltonnamens und eine Erinnerung, nach jedem Update erneut zu prüfen.",
+    "backTranslation": "• Clearer ratings, reviewed recommendations for each sensitive app, a new check of the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'überprüfte Empfehlungen für jede sensible App' attaches the participle 'überprüfte' directly to 'Empfehlungen' (recommendations/advice), naturally meaning the recommendations themselves have been checked/vetted, rather than referring to an on-device detection or scan of apps."
+  },
+  {
+    "code": "el-GR",
+    "line": "• Πιο ξεκάθαρες βαθμολογίες, συμβουλές που έχουν ελεγχθεί για κάθε ευαίσθητη εφαρμογή, ένας νέος έλεγχος ονόματος ήχου κλήσης και μια υπενθύμιση για επανέλεγχο μετά από κάθε ενημέρωση.",
+    "backTranslation": "• Clearer ratings, advice that has been checked for each sensitive app, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'συμβουλές που έχουν ελεγχθεί για κάθε ευαίσθητη εφαρμογή' explicitly modifies 'συμβουλές' (advice) with 'που έχουν ελεγχθεί' (that have been checked/verified), making it clear that it is the advice itself that was reviewed per sensitive app category rather than a dynamic scan of installed apps."
+  },
+  {
+    "code": "en-AU",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'advice checked for each sensitive app' treats 'advice' as the noun modified by the past participle 'checked', indicating the guidance was reviewed or verified per sensitive app type rather than the app performing a scan or detection on installed software."
+  },
+  {
+    "code": "en-CA",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'advice checked for each sensitive app' clearly puts 'advice' as the noun modified by 'checked', meaning the guidance itself was reviewed or verified per sensitive app type, rather than suggesting an active scan of the device's installed apps."
+  },
+  {
+    "code": "en-GB",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'advice checked for each sensitive app' naturally positions 'advice' as the noun modified by the past participle 'checked', clearly indicating that the advice itself underwent review for each category of sensitive app rather than the app performing real-time detection on the user's device."
+  },
+  {
+    "code": "en-IN",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'advice checked for each sensitive app' directly specifies that the 'advice' is the object being checked/reviewed in relation to each sensitive app, rather than the app scanning or checking installed sensitive applications."
+  },
+  {
+    "code": "en-SG",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'advice checked for each sensitive app' directly positions 'advice' as the head noun being checked or verified against sensitive app categories, rather than implying device-level scanning or detection of installed apps."
+  },
+  {
+    "code": "en-ZA",
+    "line": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "backTranslation": "• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'advice checked for each sensitive app' clearly positions 'advice' as the noun modified by the past participle 'checked', meaning the guidance itself was reviewed or verified per sensitive application rather than the device being scanned."
+  },
+  {
+    "code": "es-419",
+    "line": "• Puntuaciones más claras, recomendaciones revisadas para cada app sensible, una nueva verificación del nombre del tono de llamada y un recordatorio para revisar nuevamente después de cada actualización.",
+    "backTranslation": "• Clearer scores, revised recommendations for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'recomendaciones revisadas para cada app sensible' clearly attaches the review ('revisadas') to the recommendations/advice provided, rather than implying an active scan or detection of the installed apps themselves."
+  },
+  {
+    "code": "es-ES",
+    "line": "• Puntuaciones más claras, consejos revisados para cada app sensible, una nueva comprobación del nombre del tono de llamada y un recordatorio para volver a comprobar después de cada actualización.",
+    "backTranslation": "• Clearer scores, revised advice for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'consejos revisados para cada app sensible' unambiguously modifies 'consejos' (tips/advice) as having been reviewed/updated, rather than describing an active scan or detection of installed apps."
+  },
+  {
+    "code": "es-US",
+    "line": "• Puntuaciones más claras, recomendaciones revisadas para cada app sensible, una nueva verificación del nombre del tono de llamada y un recordatorio para revisar nuevamente después de cada actualización.",
+    "backTranslation": "• Clearer scores, revised recommendations for each sensitive app, a new verification of the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "\"Recomendaciones revisadas\" clearly refers to advice/guidance that has been reviewed or revised, rather than the app performing scans or checks on installed software."
+  },
+  {
+    "code": "et",
+    "line": "• Selgemad hinded, iga tundliku rakenduse jaoks üle vaadatud nõuanded, uus helinanime kontroll ja meeldetuletus pärast iga värskendust uuesti kontrollida.",
+    "backTranslation": "• Clearer grades, revised advice for each sensitive app, new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'iga tundliku rakenduse jaoks üle vaadatud nõuanded' directly modifies 'nõuanded' (advice/tips), making it clearly mean that the advice itself has been reviewed or updated for each sensitive app, rather than the device scanning or detecting installed apps."
+  },
+  {
+    "code": "eu-ES",
+    "line": "• Puntuazio argiagoak, aplikazio sentikor mota bakoitzarentzat berrikusitako aholkuak, dei-tonuaren izena egiaztatzeko aukera berria, eta eguneratze bakoitzaren ondoren berriro egiaztatzeko abisua.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive app, a new option to check the ringtone name, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'aplikazio sentikor mota bakoitzarentzat berrikusitako aholkuak' directly translates to 'advice revised for each type of sensitive app', where 'berrikusitako' (reviewed/revised) modifies 'aholkuak' (advice), with no implication of scanning or detecting apps on the device."
+  },
+  {
+    "code": "fa-AE",
+    "line": "• امتیازهای شفاف‌تر، توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس، بررسی جدید نام آهنگ زنگ، و یادآوری برای بررسی مجدد پس از هر به‌روزرسانی.",
+    "backTranslation": "• Clearer scores, revised recommendations tailored to each type of sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس' directly attaches the revision ('بازبینی‌شده' - reviewed/revised) to the advice/recommendations ('توصیه‌ها') tailored per app category, rather than implying detection or scanning of apps."
+  },
+  {
+    "code": "fa-AF",
+    "line": "• امتیازهای شفاف‌تر، توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس، بررسی جدید نام آهنگ زنگ، و یادآوری برای بررسی مجدد پس از هر به‌روزرسانی.",
+    "backTranslation": "• Clearer scores, revised recommendations tailored to each type of sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس' directly means 'revised recommendations tailored/customized to each type of sensitive app', which unequivocally describes the advice content rather than scanning or detection."
+  },
+  {
+    "code": "fa-IR",
+    "line": "• امتیازهای شفاف‌تر، توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس، بررسی جدید نام آهنگ زنگ، و یادآوری برای بررسی مجدد پس از هر به‌روزرسانی.",
+    "backTranslation": "• Clearer scores, revised recommendations tailored to each type of sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس' directly attaches 'revised' (بازبینی‌شده) to 'recommendations' (توصیه‌ها) tailored to sensitive app categories, clearly referring to the guidance being updated rather than the scanning or detection of apps on the device."
+  },
+  {
+    "code": "fa",
+    "line": "• امتیازهای شفاف‌تر، توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس، بررسی جدید نام آهنگ زنگ، و یادآوری برای بررسی مجدد پس از هر به‌روزرسانی.",
+    "backTranslation": "• Clearer scores, revised recommendations tailored to each type of sensitive app, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'توصیه‌های بازبینی‌شده متناسب با هر نوع برنامه حساس' directly attaches the adjective 'revised' (بازبینی‌شده) to 'recommendations/advice' (توصیه‌ها), clearly conveying that the advice provided was updated/reviewed for each app category rather than describing an app scanning action."
+  },
+  {
+    "code": "fi-FI",
+    "line": "• Selkeämmät pisteet, kunkin arkaluonteisen sovelluksen osalta tarkistetut ohjeet, uusi soittoäänen nimen tarkistus sekä muistutus tarkistaa tilanne uudelleen kunkin päivityksen jälkeen.",
+    "backTranslation": "• Clearer scores, revised instructions for each sensitive app, a new ringtone name check, and a reminder to recheck the situation after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'kunkin arkaluonteisen sovelluksen osalta tarkistetut ohjeet' clearly pairs the past passive participle 'tarkistetut' (revised/checked) with the head noun 'ohjeet' (instructions/guidelines), meaning the advice/instructions themselves were updated or reviewed on a per-app basis, not that the device is being scanned or detected."
+  },
+  {
+    "code": "fil",
+    "line": "• Mas malilinaw na marka, payong sinuri para sa bawat sensitibong app, bagong pagsusuri sa pangalan ng ringtone, at paalalang suriin muli pagkatapos ng bawat update.",
+    "backTranslation": "• Clearer marks, advice reviewed for each sensitive app, new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'payong sinuri' clearly links 'payo' (advice) with the modifier 'sinuri' (reviewed/checked), making 'advice that was reviewed' the head noun rather than any scanning or detection of apps on the device."
+  },
+  {
+    "code": "fr-CA",
+    "line": "• Des scores plus clairs, des conseils revus pour chaque type d'application sensible, une nouvelle vérification du nom de la sonnerie et un rappel pour vérifier à nouveau après chaque mise à jour.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive app, a new check on the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'des conseils revus pour chaque type d'application sensible' clearly attaches the participle 'revus' (revised/reviewed) to 'conseils' (advice/tips), directly meaning that the guidance provided for each category of sensitive application has been updated, rather than implying app scanning."
+  },
+  {
+    "code": "fr-FR",
+    "line": "• Des scores plus clairs, des conseils revus pour chaque application sensible, une nouvelle vérification du nom de sonnerie et un rappel pour vérifier à nouveau après chaque mise à jour.",
+    "backTranslation": "• Clearer scores, revised advice for each sensitive application, a new check of the ringtone name and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'conseils revus pour chaque application sensible' explicitly links the past participle 'revus' (revised/reviewed) to 'conseils' (advice/tips), naturally meaning the recommendations provided for sensitive apps were updated, not that apps themselves are being scanned or detected."
+  },
+  {
+    "code": "gl-ES",
+    "line": "• Puntuacións máis claras, consellos revisados para cada tipo de aplicación confidencial, unha nova comprobación para o nome do ton de chamada e un recordatorio para revisar o dispositivo de novo tras cada actualización.",
+    "backTranslation": "• Clearer scores, revised advice for each type of sensitive app, a new check for the ringtone name, and a reminder to check the device again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'consellos revisados para cada tipo de aplicación confidencial' clearly modifies the noun 'consellos' (advice/tips) with the adjective 'revisados' (revised/reviewed), indicating that the tips themselves were updated, not that apps are being detected or scanned."
+  },
+  {
+    "code": "gu",
+    "line": "• વધુ સ્પષ્ટ સ્કોર, દરેક સંવેદનશીલ ઍપ માટે સમીક્ષા કરેલી સલાહ, નવું રિંગટોન-નામ તપાસવાનું ફીચર અને દરેક અપડેટ પછી ફરી તપાસ કરવાનું રિમાઇન્ડર.",
+    "backTranslation": "• Clearer score, reviewed advice for each sensitive app, a new ringtone-name checking feature, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'દરેક સંવેદનશીલ ઍપ માટે સમીક્ષા કરેલી સલાહ' explicitly pairs 'સમીક્ષા કરેલી' (reviewed) directly with 'સલાહ' (advice) applied 'માટે' (for) each sensitive app, naturally denoting curated recommendations rather than app scanning/detection."
+  },
+  {
+    "code": "hi-IN",
+    "line": "• अधिक स्पष्ट स्कोर, हर संवेदनशील ऐप के लिए जांची गई सलाह, रिंगटोन के नाम की नई जांच, और हर अपडेट के बाद दोबारा जांच करने का रिमाइंडर।",
+    "backTranslation": "• More clear score, checked advice for every sensitive app, new check of ringtone name, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'जांची गई सलाह' unambiguously attaches the modifier 'checked/reviewed' to 'सलाह' (advice) rather than the apps, clearly meaning advice that has been checked/reviewed for each sensitive app."
+  },
+  {
+    "code": "hr",
+    "line": "• Jasniji rezultati, pregledani savjeti za svaku osjetljivu aplikaciju, nova provjera naziva melodije zvona i podsjetnik za ponovnu provjeru nakon svakog ažuriranja.",
+    "backTranslation": "• Clearer results, reviewed advice for each sensitive app, new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'pregledani savjeti za svaku osjetljivu aplikaciju' explicitly qualifies the noun 'savjeti' (advice/tips) with the passive participle 'pregledani' (reviewed/checked), making it clear that the advice itself has been reviewed for each sensitive application, rather than the device being scanned for apps."
+  },
+  {
+    "code": "hu-HU",
+    "line": "• Világosabb pontszámok, minden érzékeny alkalmazástípushoz átfésült tanácsok, új csengőhangnév-ellenőrzés, valamint emlékeztető az egyes frissítések utáni újbóli ellenőrzésre.",
+    "backTranslation": "• Clearer scores, combed-through advice for every sensitive app type, new ringtone name verification, and a reminder to re-check after each update.",
+    "reading": "ADVICE",
+    "why": "In Hungarian, the participle 'átfésült' directly modifies 'tanácsok' (advice that has been combed through/reviewed), and 'minden érzékeny alkalmazástípushoz' indicates the target category for which the advice applies, not a scanning action performed on installed apps."
+  },
+  {
+    "code": "hy-AM",
+    "line": "• Ավելի հստակ միավորներ, յուրաքանչյուր զգայուն հավելվածի համար վերանայված խորհուրդներ, զանգի ազդանշանի անվան նոր ստուգում և յուրաքանչյուր թարմացումից հետո կրկին ստուգելու հիշեցում:",
+    "backTranslation": "• Clearer scores, revised advice for each sensitive app, new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'յուրաքանչյուր զգայուն հավելվածի համար վերանայված խորհուրդներ' literally means 'revised advice for each sensitive app', clearly referring to updated recommendations/advice rather than scanning or detecting apps on the device."
+  },
+  {
+    "code": "id",
+    "line": "• Skor yang lebih jelas, saran yang ditinjau untuk setiap aplikasi sensitif, pemeriksaan nama nada dering baru, dan pengingat untuk memeriksa lagi setelah setiap pembaruan.",
+    "backTranslation": "• Clearer scores, reviewed advice for each sensitive app, checks for new ringtone names, and reminders to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'saran yang ditinjau' ('reviewed advice') directly qualifies the noun 'saran' with the passive participle 'ditinjau', meaning the advice itself was reviewed/updated for each sensitive app, not that the device is being scanned or audited for apps."
+  },
+  {
+    "code": "is-IS",
+    "line": "• Skýrari einkunnir, yfirfarin ráðlegging fyrir hvert viðkvæmt forrit, ný athugun á hringitónsheiti og áminning um að athuga aftur eftir hverja uppfærslu.",
+    "backTranslation": "• Clearer ratings, reviewed recommendation for each sensitive app, new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'yfirfarin ráðlegging' literally means 'reviewed recommendation/advice' (a passive participle qualifying the noun), naturally indicating that the guidance provided for sensitive apps has been reviewed/updated rather than referring to runtime app scanning."
+  },
+  {
+    "code": "it-IT",
+    "line": "• Punteggi più chiari, consigli rivisti per ciascuna app sensibile, un nuovo controllo per il nome della suoneria e un promemoria per ricontrollare dopo ogni aggiornamento.",
+    "backTranslation": "• Clearer scores, revised advice for each sensitive app, a new check for the ringtone name, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'consigli rivisti per ciascuna app sensibile' explicitly pairs 'consigli' (advice/recommendations) with 'rivisti' (revised/reviewed), unambiguously referring to the advice given rather than any scanning or detection of apps."
+  },
+  {
+    "code": "iw-IL",
+    "line": "• ציונים ברורים יותר, עצות שנבדקו עבור כל אפליקציה רגישה, בדיקה חדשה לשמות רינגטונים, ותזכורת לבדוק שוב לאחר כל עדכון.",
+    "backTranslation": "• Clearer scores, advice that was checked/tested for each sensitive app, a new check for ringtone names, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'עצות שנבדקו עבור כל אפליקציה רגישה' clearly uses the passive participle 'שנבדקו' (that were tested/reviewed) to modify 'עצות' (advice), meaning the advice itself was vetted for each sensitive app, rather than the app performing real-time scanning or detection."
+  },
+  {
+    "code": "ja-JP",
+    "line": "• スコアのわかりやすさの向上、慎重な取り扱いが必要なアプリごとのアドバイス内容の見直し、着信音名の新たなチェック項目、更新ごとの再確認のリマインダーを追加しました。",
+    "backTranslation": "• Added improvements to score clarity, a review of advice content for each app requiring careful handling, new check items for ringtone names, and reminders to recheck upon each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'アプリごとのアドバイス内容の見直し' explicitly modifies 'advice content' (アドバイス内容) with 'review/revision' (見直し), indicating that the advice provided per sensitive app category was updated rather than installed apps being detected."
+  },
+  {
+    "code": "ka-GE",
+    "line": "• უფრო გასაგები ქულები, თითოეული მგრძნობიარე აპლიკაციისთვის გადამოწმებული რჩევები, ზარის მელოდიის სახელის ახალი შემოწმება და ყოველი განახლების შემდეგ ხელახლა გადამოწმების შეხსენება.",
+    "backTranslation": "• Clearer scores, verified advice for each sensitive application, a new check of the ringtone name, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'თითოეული მგრძნობიარე აპლიკაციისთვის გადამოწმებული რჩევები' clearly modifies 'რჩევები' (advice) with the participle 'გადამოწმებული' (verified/reviewed) designated for ('-თვის') sensitive apps, denoting pre-verified advice rather than runtime scanning or detection of apps."
+  },
+  {
+    "code": "kk",
+    "line": "• Неғұрлым түсінікті бағалар, әрбір құпия қолданбаға арналған қайта қаралған кеңестер, қоңырау үнінің атауын жаңа тексеру және әрбір жаңартудан кейін қайта тексеру туралы еске салғыш.",
+    "backTranslation": "• Clearer ratings, revised advice for each sensitive app, a new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'әрбір құпия қолданбаға арналған қайта қаралған кеңестер' straightforwardly translates to 'revised/reviewed advice intended for each sensitive app', clearly referring to curated tips/advice rather than scanning or detecting apps."
+  },
+  {
+    "code": "km-KH",
+    "line": "• ពិន្ទុកាន់តែច្បាស់ ការផ្ទៀងផ្ទាត់ឡើងវិញនូវការផ្ដល់ដំបូន្មានសម្រាប់កម្មវិធីងាយរងគ្រោះនីមួយៗ ការពិនិត្យមើលឈ្មោះសំឡេងរោទ៍ថ្មី និងការរំលឹកឱ្យពិនិត្យមើលម្ដងទៀតបន្ទាប់ពីការអាប់ដេតនីមួយៗ។",
+    "backTranslation": "• Clearer score, reverification of advice provision for each vulnerable application, check for new ringtone names, and reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'ការផ្ទៀងផ្ទាត់ឡើងវិញនូវការផ្ដល់ដំបូន្មានសម្រាប់កម្មវិធី...' explicitly places the verification action on 'ការផ្ដល់ដំបូន្មាន' (the provision of advice/giving advice) rather than scanning or checking the apps themselves."
+  },
+  {
+    "code": "kn-IN",
+    "line": "• ಇನ್ನಷ್ಟು ಸ್ಪಷ್ಟವಾದ ಸ್ಕೋರ್‌ಗಳು, ಪ್ರತಿಯೊಂದು ಸೂಕ್ಷ್ಮ ಆ್ಯಪ್‌ಗೆ ಪರಿಶೀಲಿಸಲಾದ ಸಲಹೆಗಳು, ಹೊಸ ರಿಂಗ್‌ಟೋನ್ ಹೆಸರಿನ ತಪಾಸಣೆ ಮತ್ತು ಪ್ರತಿ ಅಪ್‌ಡೇಟ್ ನಂತರ ಮತ್ತೊಮ್ಮೆ ಪರಿಶೀಲಿಸಲು ಜ್ಞಾಪನೆ.",
+    "backTranslation": "• More clear scores, verified advice for every sensitive app, new ringtone name check, and a reminder to review again after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'ಪ್ರತಿಯೊಂದು ಸೂಕ್ಷ್ಮ ಆ್ಯಪ್‌ಗೆ ಪರಿಶೀಲಿಸಲಾದ ಸಲಹೆಗಳು' literally attaches 'ಪರಿಶೀಲಿಸಲಾದ' (verified/checked) directly to 'ಸಲಹೆಗಳು' (advice/tips) as a modifier for each sensitive app ('ಪ್ರತಿಯೊಂದು ಸೂಕ್ಷ್ಮ ಆ್ಯಪ್‌ಗೆ'), making it clearly about checked recommendations rather than scanning installed apps."
+  },
+  {
+    "code": "ko-KR",
+    "line": "• 더 명확해진 점수, 민감한 앱 유형별로 검토된 조언, 새로운 벨소리 이름 확인 기능, 그리고 각 업데이트 후 다시 확인하라는 알림이 추가되었습니다.",
+    "backTranslation": "• Clearer scores, advice reviewed by sensitive app type, a new feature to check ringtone names, and a reminder to check again after each update have been added.",
+    "reading": "ADVICE",
+    "why": "The phrase '민감한 앱 유형별로 검토된 조언' explicitly places '검토된' (reviewed/examined) as a modifier modifying '조언' (advice), categorized by ('~별로') sensitive app types, clearly meaning the advice itself was reviewed per app type rather than the device scanning for apps."
+  },
+  {
+    "code": "ky-KG",
+    "line": "• Түшүнүктүүрөөк упайлар, купуя колдонмолордун ар бир түрү үчүн текшерилген кеңештер, коңгуроо үнүнүн атын текшерүүчү жаңы функция жана ар бир жаңыртуудан кийин кайра текшерип туруу эскертмеси.",
+    "backTranslation": "• Clearer scores, verified advice for each type of confidential apps, a new feature checking the ringtone name, and a reminder to recheck after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'текшерилген кеңештер' clearly means 'verified/checked tips/advice', and 'купуя колдонмолордун ар бир түрү үчүн' serves as a postpositional modifier ('for each type of sensitive apps'), meaning the advice itself has been checked for each app type, rather than indicating an active scan or detection of installed apps."
+  },
+  {
+    "code": "lo-LA",
+    "line": "• ຄະແນນທີ່ຊັດເຈນຂຶ້ນ, ຄຳແນະນຳທີ່ຜ່ານການກວດສອບສຳລັບແຕ່ລະແອັບທີ່ມີຄວາມລະອຽດອ່ອນ, ການກວດສອບຊື່ສຽງເອີ້ນເຂົ້າແບບໃໝ່, ແລະ ການແຈ້ງເຕືອນໃຫ້ກວດສອບອີກຄັ້ງຫຼັງຈາກການອັບເດດແຕ່ລະຄັ້ງ.",
+    "backTranslation": "• Clearer score, verified recommendations for each sensitive app, new ringtone reputation check, and notifications to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'ຄຳແນະນຳທີ່ຜ່ານການກວດສອບສຳລັບແຕ່ລະແອັບ' explicitly attaches the passive participle 'ຜ່ານການກວດສອບ' (verified/checked) directly to 'ຄຳແນະນຳ' (advice/recommendations), clearly conveying that the advice itself has been verified for each sensitive app, rather than the device being scanned for apps."
+  },
+  {
+    "code": "lt",
+    "line": "• Aiškesni įvertinimai, peržiūrėti patarimai kiekvienai jautriai programai, nauja skambėjimo tono pavadinimo patikra ir priminimas patikrinti iš naujo po kiekvieno atnaujinimo.",
+    "backTranslation": "• Clearer ratings, reviewed tips for each sensitive app, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'peržiūrėti patarimai kiekvienai jautriai programai' clearly uses 'patarimai' (tips/advice) as the head noun modified by 'peržiūrėti' (reviewed/revised), clearly indicating that advice/tips were updated for each category/app rather than scanning or detecting user apps."
+  },
+  {
+    "code": "lv",
+    "line": "• Skaidrāki vērtējumi, katram sensitīvo lietotņu veidam pārskatīti padomi, jauna zvana signāla nosaukuma pārbaude un atgādinājums veikt atkārtotu pārbaudi pēc katra atjauninājuma.",
+    "backTranslation": "• Clearer ratings, reviewed advice for each type of sensitive apps, a new ringtone name check, and a reminder to run a re-check after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'katram sensitīvo lietotņu veidam pārskatīti padomi' grammatically pairs the participle 'pārskatīti' (reviewed/revised) directly with the noun 'padomi' (advice/tips), clearly meaning the advice itself was reviewed, with no implication of device-scanning."
+  },
+  {
+    "code": "mk-MK",
+    "line": "• Појасни резултати, прегледани совети за секоја чувствителна апликација, нова проверка на името на тонот на ѕвонење и потсетник за повторна проверка по секое ажурирање.",
+    "backTranslation": "• Clearer results, reviewed advice for each sensitive application, a new check of the ringtone name, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'прегледани совети за секоја чувствителна апликација' directly attaches 'reviewed/inspected' to 'advice' ('совети'), clearly stating that it is the advice for sensitive apps that was reviewed, rather than the device being scanned for apps."
+  },
+  {
+    "code": "ml-IN",
+    "line": "• കൂടുതൽ വ്യക്തമായ സ്‌കോറുകൾ, ഓരോ സെൻസിറ്റീവ് ആപ്പിനുമുള്ള നിർദ്ദേശങ്ങളുടെ പുനരവലോകനം, പുതിയ റിംഗ്‌ടോൺ പേര് പരിശോധന, കൂടാതെ ഓരോ അപ്‌ഡേറ്റിനും ശേഷം വീണ്ടും പരിശോധിക്കാനുള്ള ഓർമ്മപ്പെടുത്തൽ.",
+    "backTranslation": "• Clearer scores, revision/review of recommendations for each sensitive app, new ringtone name verification, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'നിർദ്ദേശങ്ങളുടെ പുനരവലോകനം' specifically means 'review/revision of recommendations/suggestions', indicating that the guidance provided for sensitive apps was reviewed, rather than apps being scanned or detected."
+  },
+  {
+    "code": "mn-MN",
+    "line": "• Илүү ойлгомжтой оноо, эмзэг апп тус бүрд зориулж хянасан зөвлөгөө, хонхны дууны нэрийг шалгах шинэ боломж болон шинэчлэлт бүрийн дараа дахин шалгахыг сануулах сануулга.",
+    "backTranslation": "• Clearer score, reviewed advice dedicated for each sensitive app, new feature to check ringtone names, and a reminder to recheck after every update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'эмзэг апп тус бүрд зориулж хянасан зөвлөгөө' clearly marks 'зөвлөгөө' (advice) as the head noun modified by 'зориулж хянасан' (reviewed specifically for/tailored to), referring to the advice having been reviewed rather than scanning or detecting user apps."
+  },
+  {
+    "code": "mr-IN",
+    "line": "• अधिक स्पष्ट स्कोअर, प्रत्येक संवेदनशील ॲपसाठी तपासलेला सल्ला, एक नवीन रिंगटोन-नाव तपासणी, आणि प्रत्येक अपडेटनंतर पुन्हा तपासणी करण्याची आठवण.",
+    "backTranslation": "• A clearer score, checked/verified advice for each sensitive app, a new ringtone-name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'तपासलेला सल्ला' clearly modifies 'सल्ला' (advice) with the past participle adjective 'तपासलेला' (checked/reviewed), meaning 'verified advice' tailored for each sensitive app, rather than the scanning or detecting of sensitive apps."
+  },
+  {
+    "code": "ms-MY",
+    "line": "• Skor yang lebih jelas, nasihat disemak untuk setiap aplikasi sensitif, semakan nama nada dering baharu, dan peringatan untuk menyemak semula selepas setiap kemas kini.",
+    "backTranslation": "• Clearer score, reviewed advice for each sensitive app, new ringtone name check, and a reminder to review after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'nasihat disemak untuk setiap aplikasi sensitif' clearly modifies 'nasihat' (advice) with the passive verb 'disemak' (reviewed/revised), indicating that the advice itself has been reviewed per sensitive app, rather than the device being scanned for apps."
+  },
+  {
+    "code": "ms",
+    "line": "• Skor yang lebih jelas, nasihat disemak untuk setiap aplikasi sensitif, semakan nama nada dering baharu, dan peringatan untuk menyemak semula selepas setiap kemas kini.",
+    "backTranslation": "• Clearer score, advice reviewed for each sensitive application, review of new ringtone names, and reminder to review again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'nasihat disemak untuk setiap aplikasi sensitif' clearly establishes 'nasihat' (advice) as the head noun receiving the action 'disemak' (reviewed/checked), meaning the advice itself was revised rather than the device scanning or detecting installed sensitive apps."
+  },
+  {
+    "code": "my-MM",
+    "line": "• ပိုမိုရှင်းလင်းသော ရမှတ်များ၊ အရေးကြီးသည့် အက်ပ်အမျိုးအစားတစ်ခုစီအတွက် ပြန်လည်သုံးသပ်ထားသော အကြံပြုချက်များ၊ ဖုန်းမြည်သံအမည်ကို စစ်ဆေးပေးသည့် စနစ်အသစ်နှင့် အပ်ဒိတ်တစ်ခုစီပြီးတိုင်း ထပ်မံစစ်ဆေးရန် သတိပေးချက်။",
+    "backTranslation": "• Clearer scores, reviewed recommendations for each sensitive app category, a new system that checks the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'ပြန်လည်သုံးသပ်ထားသော အကြံပြုချက်များ' explicitly means 'reviewed recommendations/advice', and 'အရေးကြီးသည့် အက်ပ်အမျိုးအစားတစ်ခုစီအတွက်' clearly modifies it as 'for each sensitive app category', indicating the advice itself was reviewed rather than the app detecting or scanning user apps."
+  },
+  {
+    "code": "ne-NP",
+    "line": "• अझ स्पष्ट स्कोरहरू, प्रत्येक संवेदनशील एपका लागि समीक्षा गरिएका सल्लाहहरू, नयाँ रिङ्टोन-नाम जाँच, र प्रत्येक अपडेटपछि फेरि जाँच गर्नका लागि रिमाइन्डर।",
+    "backTranslation": "• Clearer scores, reviewed advice for each sensitive app, a new ringtone-name check, and a reminder to recheck after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'समीक्षा गरिएका सल्लाहहरू' explicitly modifies 'सल्लाहहरू' (advice) with 'समीक्षा गरिएका' (reviewed), and 'प्रत्येक संवेदनशील एपका लागि' denotes 'for each sensitive app', making it unambiguous that the advice has been reviewed rather than apps being scanned."
+  },
+  {
+    "code": "nl-NL",
+    "line": "• Duidelijkere scores, advies gecontroleerd voor elk type gevoelige app, een nieuwe controle op beltoonnaam en een herinnering om na elke update opnieuw te controleren.",
+    "backTranslation": "Clearer scores, advice checked for each type of sensitive app, a new ringtone name check, and a reminder to recheck after every update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'advies gecontroleerd voor' directly attaches the past participle 'gecontroleerd' (checked/reviewed) to 'advies' (advice), naturally denoting that the advice itself underwent review for each category of app rather than the app performing real-time scanning."
+  },
+  {
+    "code": "no-NO",
+    "line": "• Tydeligere poengsummer, gjennomgåtte råd for hver sensitive app, en ny sjekk av ringetonenavn og en påminnelse om å sjekke igjen etter hver oppdatering.",
+    "backTranslation": "• Clearer scores, reviewed advice for each sensitive app, a new check of ringtone names, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'gjennomgåtte råd for hver sensitive app' directly attaches the past participle 'gjennomgåtte' (reviewed/revised) to 'råd' (advice), making it unambiguous that the advice itself has undergone a review, rather than sensitive apps being actively scanned or detected on the device."
+  },
+  {
+    "code": "pa",
+    "line": "• ਵਧੇਰੇ ਸਪਸ਼ਟ ਸਕੋਰ, ਹਰੇਕ ਸੰਵੇਦਨਸ਼ੀਲ ਐਪ ਲਈ ਸਮੀਖਿਆ ਕੀਤੀ ਗਈ ਸਲਾਹ, ਰਿੰਗਟੋਨ ਦੇ ਨਾਮ ਦੀ ਇੱਕ ਨਵੀਂ ਜਾਂਚ, ਅਤੇ ਹਰੇਕ ਅੱਪਡੇਟ ਤੋਂ ਬਾਅਦ ਦੁਬਾਰਾ ਜਾਂਚ ਕਰਨ ਲਈ ਇੱਕ ਰੀਮਾਈਂਡਰ।",
+    "backTranslation": "• Clearer score, reviewed advice for each sensitive app, a new check of ringtone names, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'ਸਮੀਖਿਆ ਕੀਤੀ ਗਈ ਸਲਾਹ' directly modifies 'ਸਲਾਹ' (advice) as being 'reviewed/checked', rather than describing an action of scanning or detecting apps on the device."
+  },
+  {
+    "code": "pl-PL",
+    "line": "• Bardziej czytelne wyniki, zweryfikowane porady dla każdego rodzaju wrażliwej aplikacji, nowe sprawdzanie nazwy dzwonka oraz przypomnienie o ponownym sprawdzeniu po każdej aktualizacji.",
+    "backTranslation": "• More readable results, verified advice for each type of sensitive app, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'zweryfikowane porady dla każdego rodzaju wrażliwej aplikacji' clearly modifies 'porady' (advice) with the passive participle 'zweryfikowane' (verified/checked), meaning the tips/advice themselves have been verified for each category of app, not that the apps are being scanned."
+  },
+  {
+    "code": "pt-BR",
+    "line": "• Pontuações mais claras, orientações revisadas para cada tipo de app sensível, uma nova verificação de nomes de toques e um lembrete para verificar novamente após cada atualização.",
+    "backTranslation": "• Clearer scores, revised guidelines/guidance for each type of sensitive app, a new verification of ringtone names, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "\"Orientações revisadas para cada tipo de app sensível\" explicitly uses \"orientações\" (guidelines, advice, directions) and \"revisadas\" (revised, reviewed), which clearly refers to instructional advice or recommendations provided to the user rather than automated scanning or detection."
+  },
+  {
+    "code": "pt-PT",
+    "line": "• Pontuações mais claras, conselhos revistos para cada aplicação sensível, uma nova verificação do nome do toque e um lembrete para verificar novamente após cada atualização.",
+    "backTranslation": "Clearer scores, revised advice for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'conselhos revistos para cada aplicação sensível' unambiguously attaches 'revistos' (revised/reviewed) to 'conselhos' (advice/tips), clearly meaning that the advice itself has been updated or revised for each sensitive app."
+  },
+  {
+    "code": "rm",
+    "line": "• Punctaziuns pli cleras, cussegliada revedida per mintga applicaziun sensibla, ina nova controlla dal num dal tun d'appel ed in提醒 da controllar puspè suenter mintga actualisaziun.",
+    "backTranslation": "• Clearer ratings, revised advice for each sensitive application, a new check of the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'cussegliada revedida per mintga applicaziun sensibla' explicitly uses 'cussegliada' (counsel/advice) followed by 'revedida' (revised), clearly framing the advice content itself as having been revised rather than implying device-level scanning or detection."
+  },
+  {
+    "code": "ro",
+    "line": "• Scoruri mai clare, recomandări revizuite pentru fiecare aplicație sensibilă, o nouă verificare a numelui tonului de apel și un memento pentru a verifica din nou după fiecare actualizare.",
+    "backTranslation": "• Clearer scores, revised recommendations for each sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'recomandări revizuite pentru fiecare aplicație sensibilă' explicitly refers to updated advice/recommendations provided for sensitive apps, rather than scanning or detecting installed sensitive apps on the device."
+  },
+  {
+    "code": "ru-RU",
+    "line": "• Более понятные оценки, проверенные рекомендации для каждого конфиденциального приложения, новая проверка названия рингтона и напоминание о повторной проверке после каждого обновления.",
+    "backTranslation": "• Clearer ratings, verified recommendations for each sensitive app, a new ringtone name check, and a reminder to re-check after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'проверенные рекомендации для каждого конфиденциального приложения' directly qualifies the recommendations ('verified/tested advice') rather than describing an action of scanning or identifying sensitive apps."
+  },
+  {
+    "code": "si-LK",
+    "line": "• වඩාත් පැහැදිලි ලකුණු, එක් එක් සංවේදී යෙදුම සඳහා සමාලෝචනය කළ උපදෙස්, නව රින්ග්ටෝන් නාම පරීක්ෂාවක්, සහ සෑම යාවත්කාලීනයකටම පසුව නැවත පරීක්ෂා කිරීමට සිහිකැඳවීමක්.",
+    "backTranslation": "• Clearer scores, reviewed advice for each sensitive app, a new ringtone name check, and a reminder to recheck after every update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'එක් එක් සංවේදී යෙදුම සඳහා සමාලෝචනය කළ උපදෙස්' literally means 'reviewed advice for each sensitive app', explicitly modifying 'advice' (උපදෙස්) rather than suggesting detection or scanning of apps."
+  },
+  {
+    "code": "sk",
+    "line": "• Prehľadnejšie hodnotenia, skontrolované odporúčania pre jednotlivé citlivé aplikácie, nová kontrola názvu zvonenia a pripomienka opätovnej kontroly po každej aktualizácii.",
+    "backTranslation": "• Clearer ratings, reviewed recommendations for individual sensitive applications, a new ringtone name check and a reminder to re-check after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'skontrolované odporúčania pre jednotlivé citlivé aplikácie' specifically modifies 'odporúčania' (recommendations/advice) with the passive participle 'skontrolované' (reviewed/checked), making it clear that the recommendations themselves were verified rather than the user's apps being scanned."
+  },
+  {
+    "code": "sl",
+    "line": "• Jasnejše ocene, pregledani nasveti za vsako vrsto občutljivih aplikacij, novo preverjanje imena melodije zvonjenja ter opomnik za ponovno preverjanje po vsaki posodobitvi.",
+    "backTranslation": "• Clearer ratings, reviewed advice for each type of sensitive apps, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "\"Pregledani nasveti\" clearly functions as a noun phrase meaning 'reviewed advice/tips', which directly attributes the review to the advice itself rather than implying an active scanning or detection of installed apps."
+  },
+  {
+    "code": "sq",
+    "line": "• Rezultate më të qarta, këshilla të rishikuara për çdo aplikacion të ndjeshëm, një kontroll i ri për emrin e ziles së telefonatës dhe një kujtues për të kontrolluar sërish pas çdo përditësimi.",
+    "backTranslation": "• Clearer results, revised advice for each sensitive app, a new check for the ringtone name, and a reminder to check again after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'këshilla të rishikuara për çdo aplikacion të ndjeshëm' directly refers to 'revised/reviewed advice for each sensitive app', pointing clearly to the guidance provided rather than scanning or detecting apps on the device."
+  },
+  {
+    "code": "sr",
+    "line": "• Јаснији резултати, прегледани савети за сваку осетљиву апликацију, нова провера назива мелодије звона и подсетник за поновну проверу након сваког ажурирања.",
+    "backTranslation": "• Clearer results, reviewed advice for each sensitive app, new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'прегледани савети за сваку осетљиву апликацију' directly attributes the past participle 'прегледани' (reviewed/inspected) to 'савети' (advice/tips), clearly meaning the advice itself was reviewed/updated for sensitive apps rather than the device being scanned for apps."
+  },
+  {
+    "code": "sv-SE",
+    "line": "• Tydligare poäng, råd granskade för varje känslig apptyp, en ny kontroll av ringsignalsnamn och en påminnelse om att kontrollera igen efter varje uppdatering.",
+    "backTranslation": "• Clearer scores, advice reviewed for each sensitive app type, a new check of ringtone names, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'råd granskade för...' directly connects 'reviewed' (granskade) to 'advice' (råd) rather than describing an automated scanning or detection action performed on the user's device."
+  },
+  {
+    "code": "sw",
+    "line": "• Matokeo yaliyo wazi zaidi, ushauri uliokaguliwa kwa kila aina ya programu nyeti, ukaguzi mpya wa jina la mlio, na kikumbusho cha kukagua tena baada ya kila sasisho.",
+    "backTranslation": "• Clearer results, reviewed advice for each type of sensitive app, a new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'ushauri uliokaguliwa kwa kila aina ya programu nyeti' grammatically attaches 'uliokaguliwa' (reviewed/inspected) directly to 'ushauri' (advice), clearly indicating that the advice itself has been reviewed rather than the device's installed apps being scanned."
+  },
+  {
+    "code": "ta-IN",
+    "line": "• மேலும் தெளிவான மதிப்பெண்கள், உணர்திறன் வாய்ந்த ஒவ்வொரு ஆப் வகைக்குமான சரிபார்க்கப்பட்ட ஆலோசனைகள், புதிய ரிங்டோன் பெயர் சரிபார்ப்பு மற்றும் ஒவ்வொரு புதுப்பித்தலுக்குப் பிறகும் மீண்டும் சரிபார்க்க நினைவூட்டல்.",
+    "backTranslation": "• More clear scores, verified advice for each sensitive app type, new ringtone name verification, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing 'உணர்திறன் வாய்ந்த ஒவ்வொரு ஆப் வகைக்குமான சரிபார்க்கப்பட்ட ஆலோசனைகள்' directly modifies 'advice' (ஆலோசனைகள்) with 'verified/checked' (சரிபார்க்கப்பட்ட), indicating that the advice itself has been checked/reviewed for each app category rather than the device being scanned for apps."
+  },
+  {
+    "code": "te-IN",
+    "line": "• మరింత స్పష్టమైన స్కోర్‌లు, సున్నితమైన సమాచారాన్ని ఉపయోగించే ప్రతి యాప్ రకం కోసం సమీక్షించిన సలహాలు, రింగ్‌టోన్ పేరును పరిశీలించే కొత్త ఫీచర్ మరియు ప్రతి అప్‌డేట్ తర్వాత మళ్లీ తనిఖీ చేసుకోవాలని గుర్తుచేసే రిమైండర్.",
+    "backTranslation": "• Clearer scores, reviewed advice for each app type that uses sensitive information, a new feature to examine the ringtone name, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'సమీక్షించిన సలహాలు' (reviewed advice) directly qualifies 'ప్రతి యాప్ రకం కోసం' (for each app type), indicating that the advice itself has been reviewed rather than the app performing scans or detections."
+  },
+  {
+    "code": "th",
+    "line": "• คะแนนที่ชัดเจนขึ้น คำแนะนำที่ผ่านการตรวจสอบสำหรับแอปแต่ละประเภทที่มีความละเอียดอ่อน การตรวจสอบแบบใหม่สำหรับชื่อของเสียงเรียกเข้า และการแจ้งเตือนให้ตรวจสอบซ้ำอีกครั้งหลังการอัปเดตแต่ละครั้ง",
+    "backTranslation": "• Clearer scores, verified advice for each type of sensitive app, a new check for ringtone names, and a reminder to recheck after each update",
+    "reading": "ADVICE",
+    "why": "The phrase 'คำแนะนำที่ผ่านการตรวจสอบสำหรับแอปแต่ละประเภทที่มีความละเอียดอ่อน' directly specifies that the advice (คำแนะนำ) has been reviewed/verified (ที่ผ่านการตรวจสอบ) tailored for sensitive app categories, rather than implying an active scanning or detection of apps on the device."
+  },
+  {
+    "code": "tr-TR",
+    "line": "• Daha net puanlar, her hassas uygulama türü için gözden geçirilmiş öneriler, yeni bir zil sesi adı kontrolü ve her güncellemeden sonra tekrar kontrol etme hatırlatıcısı.",
+    "backTranslation": "• Clearer scores, revised recommendations for each sensitive app type, a new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'gözden geçirilmiş öneriler' specifically means 'revised recommendations/suggestions'. It clearly modifies the guidance or advice provided by the app rather than referring to scanning, checking, or detecting installed applications."
+  },
+  {
+    "code": "uk",
+    "line": "• Зрозуміліші оцінки, перевірені поради для кожного чутливого додатка, нова перевірка назви мелодії виклику та нагадування про повторну перевірку після кожного оновлення.",
+    "backTranslation": "• Clearer ratings, verified advice for every sensitive app, a new ringtone name check, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'перевірені поради для кожного чутливого додатка' directly modifies 'поради' (advice) with the passive participle/adjective 'перевірені' (verified/tested), indicating the advice itself has been checked/verified for each sensitive app, rather than the device being scanned for apps."
+  },
+  {
+    "code": "ur",
+    "line": "• مزید واضح اسکورز، ہر حساس ایپ کے لیے جانچی گئی تجاویز، رنگ ٹون کے نام کی ایک نئی جانچ، اور ہر اپ ڈیٹ کے بعد دوبارہ جانچنے کی یاد دہانی۔",
+    "backTranslation": "• Clearer scores, tested/verified recommendations for each sensitive app, a new check for ringtone names, and a reminder to re-check after every update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'جانچی گئی تجاویز' explicitly modifies 'تجاویز' (suggestions/recommendations/advice) as being 'tested/checked/reviewed', clearly conveying that the advice itself has been verified for sensitive apps rather than the app detecting or scanning installed applications."
+  },
+  {
+    "code": "vi",
+    "line": "• Điểm số rõ ràng hơn, lời khuyên đã được rà soát cho từng ứng dụng nhạy cảm, bước kiểm tra tên nhạc chuông mới và lời nhắc kiểm tra lại sau mỗi lần cập nhật.",
+    "backTranslation": "• Clearer score, advice has been reviewed for each sensitive app, new ringtone name check step, and reminders to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase 'lời khuyên đã được rà soát cho từng ứng dụng nhạy cảm' clearly places 'lời khuyên' (advice) as the subject being reviewed/vetted ('được rà soát') per sensitive app, rather than the device being scanned for apps."
+  },
+  {
+    "code": "zh-CN",
+    "line": "• 评分更清晰，更新了针对各类敏感应用的建议，新增铃声名称检查，并提醒在每次更新后再次检查。",
+    "backTranslation": "• Ratings are clearer, updated recommendations/advice targeting various types of sensitive apps, added ringtone name checking, and added reminders to check again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrase '更新了针对各类敏感应用的建议' explicitly pairs '更新' (updated) with '建议' (recommendations/advice) targeted at ('针对') categories of sensitive apps, pointing directly to updated advisory content rather than scanning or detecting installed apps."
+  },
+  {
+    "code": "zh-HK",
+    "line": "• 評分顯示更清晰，針對各類敏感應用程式更新了建議，新增鈴聲名稱檢查，並在每次更新後提醒你再次檢查裝置。",
+    "backTranslation": "• Ratings display is clearer, recommendations have been updated for various sensitive applications, ringtone name checking has been added, and you are reminded to check your device again after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing '針對各類敏感應用程式更新了建議' explicitly states that advice/recommendations (建議) were updated regarding/for various categories of sensitive apps, pointing to content improvement rather than device scanning or detection."
+  },
+  {
+    "code": "zh-TW",
+    "line": "• 更清晰的評分、已針對各類敏感應用程式完成審視的建議、全新的鈴聲名稱檢查，以及每次更新後再次檢查的提醒。",
+    "backTranslation": "• Clearer ratings, recommendations that have been reviewed for various types of sensitive apps, a brand-new ringtone name check, and a reminder to recheck after each update.",
+    "reading": "ADVICE",
+    "why": "The phrasing '已針對各類敏感應用程式完成審視的建議' clearly attaches '完成審視' (finished review/examined) to '建議' (recommendations/advice) via '的', meaning 'advice that has been reviewed with respect to various sensitive apps', rather than describing an active detection or scanning function."
+  },
+  {
+    "code": "zu",
+    "line": "• Amaphuzu acacile, izeluleko ezibuyekeziwe zohlelo lokusebenza ngalunye olubucayi, ukuhlola okusha kwegama lethoni yokukhala kocingo, kanye nesikhumbuzi sokuhlola futhi ngemva kwesibuyekezo ngasinye.",
+    "backTranslation": "• Clear points, updated advice for each sensitive app, new ringtone name check, and a reminder to check again after each update.",
+    "reading": "ADVICE",
+    "why": "\"Izeluleko ezibuyekeziwe zohlelo lokusebenza ngalunye olubucayi\" explicitly refers to \"updated advice/recommendations for each sensitive app\", describing content/guidance provided rather than automated scanning or detection of apps."
+  }
+]
