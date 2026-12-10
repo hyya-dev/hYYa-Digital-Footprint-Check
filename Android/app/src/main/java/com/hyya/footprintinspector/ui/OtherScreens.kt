@@ -134,7 +134,6 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
                 line = if (found.isEmpty()) "None of these apps answered. Any app asking the same would find nothing."
                     else "Any app can spot ${if (found.size == 1) "it" else "them"}. See what that says about you, and what to do.",
                 caption = "$checked apps checked.",
-                mascot = false,
             )
             if (found.isNotEmpty()) {
                 // The names stay hidden until asked for, but the way to see them is always in view.
@@ -318,7 +317,6 @@ fun TrackerScreen(scanner: com.hyya.footprintinspector.scan.Scanner, nav: Nav) {
                 line = if (look > 0) "Something holds access that could read your screen, your notifications or lock your device. Check it below."
                     else "No app holds this kind of access in a way that needs your attention.",
                 caption = "${watch.size} checks" + (if (knowing > 0) " · $knowing worth knowing" else "") + " · ${watch.size - look - knowing} all clear.",
-                mascot = false,
             )
             SectionTitle("What has special access", watch.count { it.isConcerning }.takeIf { it > 0 }?.toString())
             Panel { watch.forEachIndexed { i, f -> TrackerRow(f, nav, i < watch.lastIndex) } }

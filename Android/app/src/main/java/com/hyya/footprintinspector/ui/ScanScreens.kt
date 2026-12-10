@@ -173,7 +173,7 @@ private fun Results(scanner: Scanner, nav: Nav) {
             line = when (fixes.size) { 0 -> "Nothing here for you to fix."; 1 -> "1 thing you can fix, in a few minutes."
                 else -> "${fixes.size} things you can fix, in a few minutes." },
             value = score.value,
-            caption = "Your Footprint score, one part of your privacy score.",
+            caption = "Footprint is one of the four parts of your privacy score.",
         )
         if (fixes.isNotEmpty()) {
             SectionTitle("What you can fix", "${fixes.size}")
@@ -189,13 +189,15 @@ private fun Results(scanner: Scanner, nav: Nav) {
             PrimaryButton("Fix them with me") { nav.push(Route.FixRoute) }
         }
         GhostButton("Check again") { scanner.scan() }
-        scanner.comparison?.let { cmp ->
-            InfoCard("Since your last check", Tone.CONTEXT, Icons.Outlined.History) {
-                Text("${cmp.previous.score} → ${cmp.current.score}", color = Brand.ink, fontSize = 18.sp)
-                val changed = cmp.changedIds.mapNotNull { Catalogue.byId[it]?.title }
-                Text(if (changed.isEmpty()) "No other changes found." else "${changed.size} changed, such as ${changed.take(3).joinToString(", ")}.",
-                    color = Brand.textMuted, fontSize = 13.sp)
-                if (cmp.current.score > cmp.previous.score) ProgressShare(scanner, cmp)
+        // Only a real change earns a card (owner, 10 Dec): values that move by themselves, like free space or the
+        // last restart, are not news. The full "since last check" lives on the Score page.
+        scanner.comparison?.takeIf { it.current.score != it.previous.score }?.let { cmp ->
+            val up = cmp.current.score > cmp.previous.score
+            InfoCard("Since your last check", if (up) Tone.FIX else Tone.ALERT, Icons.Outlined.History) {
+                Text("Footprint ${cmp.previous.score} → ${cmp.current.score}", color = Brand.ink, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
+                Text(if (up) "Your fixes are working." else "Something new is worth a look. It's in the list above.",
+                    color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+                if (up) ProgressShare(scanner, cmp)
             }
         }
 
@@ -553,7 +555,7 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
             val left = overall.total - overall.doneCount
             Eyebrow(if (left == 0) "Your privacy score" else "Your privacy score so far")
             // The score first and largest, in its state's colour, icon and words (owner, 10 Dec).
-            ResultHero(
+            MainScore(
                 state = when (overall.level) { com.hyya.footprintinspector.model.OverallScore.Level.GOOD -> ResultState.GOOD
                     com.hyya.footprintinspector.model.OverallScore.Level.FAIR, null -> ResultState.FAIR
                     com.hyya.footprintinspector.model.OverallScore.Level.WEAK -> ResultState.LOW },
