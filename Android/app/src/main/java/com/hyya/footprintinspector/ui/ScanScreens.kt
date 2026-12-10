@@ -39,6 +39,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.material.icons.outlined.PanTool
 import androidx.compose.material.icons.outlined.History
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Build
 import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.ChatBubbleOutline
@@ -564,15 +565,34 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
                 value = value,
                 caption = "Higher is better.",
             )
-            // How old the score is, and one way to run every check again (owner, 2026-11-16).
+            // How fresh the score is, and a quiet nudge to come back after each update or weekly (owner, 10 Dec):
+            // gold and tappable only when an update arrived since the last check, or a week has passed.
+            var nudgeDue = false
             scanner.history.latest?.date?.let { last ->
                 val now = System.currentTimeMillis()
-                Text("Last checked " + (if (now - last < 60_000) "just now" else android.text.format.DateUtils.getRelativeTimeSpanString(last, now,
-                    android.text.format.DateUtils.MINUTE_IN_MILLIS).toString().replaceFirstChar { it.lowercase() }),
-                    color = Brand.textSubtle, fontSize = 13.sp)
+                val updated = runCatching { context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime }.getOrDefault(0L)
+                val ago = if (now - last < 60_000) "just now" else android.text.format.DateUtils.getRelativeTimeSpanString(last, now,
+                    android.text.format.DateUtils.MINUTE_IN_MILLIS).toString().replaceFirstChar { it.lowercase() }
+                val days = ((now - last) / 86_400_000L).toInt()
+                val (due, text) = when {
+                    updated > last -> true to "The app was updated since your last check. Check again to see what's new."
+                    days >= 7 -> true to "Last checked $ago. A weekly check catches new concerns."
+                    else -> false to "Checked $ago. Check again after each update, or weekly: new checks and alerts keep coming."
+                }
+                nudgeDue = due
+                Row(verticalAlignment = Alignment.Top, modifier = Modifier.fillMaxWidth()
+                    .then(if (due) Modifier.clickableNoRipple { if (scanner.sensitiveFound != null) confirmRound = true else { scanner.startNewRound(); go(Tab.SCAN) } }
+                        .semantics(mergeDescendants = true) { role = androidx.compose.ui.semantics.Role.Button } else Modifier.semantics(mergeDescendants = true) {})) {
+                    Icon(if (due) Icons.Outlined.NewReleases else Icons.Outlined.History, null,
+                        tint = if (due) Brand.sand else Brand.textSubtle, modifier = Modifier.size(16.dp).padding(top = 2.dp))
+                    Spacer(Modifier.width(8.dp))
+                    Text(text, color = if (due) Brand.sand else Brand.textSubtle, fontSize = if (due) 14.sp else 13.sp,
+                        fontWeight = if (due) FontWeight.SemiBold else FontWeight.Normal, lineHeight = 18.sp, modifier = Modifier.weight(1f))
+                }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(18.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (overall.doneCount > 0) Text("↻  Check everything again", color = Brand.sand, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
+                // While the gold line above shows, it is the way to check again; no second link.
+                if (overall.doneCount > 0 && !nudgeDue) Text("↻  Check everything again", color = Brand.sand, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.clickableNoRipple { if (scanner.sensitiveFound != null) confirmRound = true else { scanner.startNewRound(); go(Tab.SCAN) } }
                         .semantics { role = androidx.compose.ui.semantics.Role.Button; contentDescription = "Check everything again" }
                         .padding(vertical = 6.dp))
