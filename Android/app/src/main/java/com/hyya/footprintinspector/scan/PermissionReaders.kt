@@ -21,7 +21,8 @@ import kotlin.math.roundToInt
 
 /** A permission an app can ask for, the section it fills, and what we show once it's granted. */
 enum class PermissionKind(val section: Section, val permissions: List<String>) {
-    LOCATION(Section.LOCATION, listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)),
+    // Rough area only (owner, 4 Dec; Play's minimum-scope rule from 27 Jan 2027): this app never asks for precise location.
+    LOCATION(Section.LOCATION, listOf(Manifest.permission.ACCESS_COARSE_LOCATION)),
     NEARBY(Section.NEARBY, listOf(Manifest.permission.BLUETOOTH_CONNECT)),
     CONTACTS(Section.CONTACTS, listOf(Manifest.permission.READ_CONTACTS)),
     CALENDARS(Section.CALENDARS, listOf(Manifest.permission.READ_CALENDAR)),
@@ -46,15 +47,15 @@ object PermissionReaders {
     private suspend fun location(c: Context): List<Reading> {
         if (!PermissionKind.LOCATION.granted(c)) return emptyList()
         val lm = c.getSystemService(LocationManager::class.java)
-        val fine = ContextCompat.checkSelfPermission(c, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED
         val fix = listOf(LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER, LocationManager.FUSED_PROVIDER)
             .mapNotNull { runCatching { lm.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
         val out = mutableListOf(
-            Reading("loc-precise", if (fine) "On" else "Off: only a rough area",
-                severityOverride = if (fine) null else Severity.LOW),
+            // This app holds only a rough area, so this line is about the other apps: a guided step.
+            Reading("loc-precise", "This app asks only for a rough area",
+                note = "Other apps may have your exact spot. Check them in Settings."),
         )
         if (fix == null) {
-            out += Reading("loc-where", "No position yet", listOf("Open a map app once, then scan again."))
+            out += Reading("loc-where", "No position yet", listOf("Open a map app once, then check again."))
         } else {
             val where = if (Sample.on) "51.50, -0.12" else rough(fix.latitude, fix.longitude)
             out += Reading("loc-where", where, listOf("Accurate to within ${fix.accuracy.roundToInt()} m"))

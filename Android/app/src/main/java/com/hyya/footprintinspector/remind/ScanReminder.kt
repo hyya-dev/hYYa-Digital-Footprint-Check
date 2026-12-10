@@ -52,10 +52,12 @@ enum class ScanReminder(val title: String, val days: Long) {
         fun canNotify(c: Context) =
             c.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
 
+        // canNotify() checks POST_NOTIFICATIONS on the line below; lint can't follow the helper.
+        @android.annotation.SuppressLint("MissingPermission")
         fun post(c: Context) {
             if (!canNotify(c)) return
             val nm = c.getSystemService(NotificationManager::class.java)
-            nm.createNotificationChannel(NotificationChannel(CHANNEL, "Re-scan reminders", NotificationManager.IMPORTANCE_DEFAULT))
+            nm.createNotificationChannel(NotificationChannel(CHANNEL, "Check reminders", NotificationManager.IMPORTANCE_DEFAULT))
             val open = PendingIntent.getActivity(c, 0,
                 Intent(c, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
                 PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)

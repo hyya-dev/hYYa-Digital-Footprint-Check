@@ -78,6 +78,9 @@ class MainActivity : ComponentActivity() {
         }
         // Shows the re-scan reminder now, to check it without waiting a week.
         if (dev && intent.getBooleanExtra("testReminder", false)) com.hyya.footprintinspector.remind.ScanReminder.post(this)
+        // Renders for the owner's review (9 Dec): the update note now, and the What's new sheet again.
+        if (dev && intent.getBooleanExtra("testNewChecks", false)) { com.hyya.footprintinspector.remind.WhatsNew.setNotify(this, true); com.hyya.footprintinspector.remind.WhatsNew.postIfDue(this) }
+        if (dev && intent.getBooleanExtra("whatsNewAgain", false)) getSharedPreferences("app", MODE_PRIVATE).edit().remove("whatsNew.seen").apply()
         val openFinding = if (dev) intent.getStringExtra("openFinding") else null
         val openFix = dev && intent.getBooleanExtra("openFix", false)
         // Renders for the owner's review: note-paper strength, and an earlier, lower scan to show a rise.

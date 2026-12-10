@@ -127,7 +127,7 @@ data class Finding(val definition: Definition, val reading: Reading, val kept: B
 
 /** Same rules as iOS: start at 100; fixable high −10, fixable medium −2; unfixable not counted. */
 data class FootprintScore(val value: Int, val fixableCount: Int, val onlyMakerCount: Int) {
-    enum class Level(val title: String) { LIGHT("Light footprint"), MODERATE("Moderate footprint"), HEAVY("Heavy footprint") }
+    enum class Level(val title: String) { LIGHT("Well protected"), MODERATE("Partly protected"), HEAVY("Easy to track") }
 
     val level: Level
         get() = when {
@@ -143,7 +143,8 @@ data class FootprintScore(val value: Int, val fixableCount: Int, val onlyMakerCo
         /** Every 40 points lost halve the score, as on iOS: never zero, first fixes count most. */
         fun value(lost: Int): Int = Math.round(100.0 * Math.pow(0.5, lost / 40.0)).toInt()
 
-        fun points(f: Finding): Int = if (!f.definition.fix.fixable || f.advisory != null) 0 else when (f.severity) {
+        /** Special access (Group.WATCH) is scored once, in the Tracker part, not here as well (9 Dec). */
+        fun points(f: Finding): Int = if (!f.definition.fix.fixable || f.advisory != null || f.definition.section.group == Group.WATCH) 0 else when (f.severity) {
             Severity.HIGH -> HIGH_WEIGHT
             Severity.MEDIUM -> MEDIUM_WEIGHT
             Severity.LOW -> 0
@@ -163,7 +164,7 @@ data class FootprintScore(val value: Int, val fixableCount: Int, val onlyMakerCo
         val explanation = """
             Everyone starts at 100, and higher is better. Each detail worth a look that you can fix counts $HIGH_WEIGHT points against you, and each smaller one $MEDIUM_WEIGHT. Every 40 points against you halve the score, so the first fixes make the biggest difference, and the score never hits zero. Settings left at their ordinary default don't count.
 
-            What an app sees once you allow it isn't in the score: you decide what to allow, so it's shown as advice. Details you need, such as the languages you use, are shown just so you know. Anything you choose to keep stays listed but stops counting, and you can undo that at any time.
+            What an app sees once you allow it isn't in the score: you decide what to allow, so it's shown as advice. Details you need, such as the languages you use, are shown just so you know. Anything you choose to keep stays listed but stops counting, and you can undo that at any time. Apps with special access are scored once, in the Tracker part.
 
             Things only Google or your device's maker can fix aren't in the score, because nothing you do changes them. We list them separately.
 

@@ -43,7 +43,7 @@ import java.util.TimeZone
 object Readers {
     val all: List<Reader> = listOf(
         ::identity, ::system, ::storage, ::display, ::audio, ::language, ::accessibility, ::sensors,
-        ::network, ::security, ::apps, ::reinstall,
+        ::network, ::vpnReading, ::security, ::apps, ::reinstall,
     ).map { f -> Reader { f(it) } } + Reader { WatchReaders.read(it) } + PermissionReaders.all
 }
 
@@ -138,7 +138,7 @@ private fun display(c: Context): List<Reading> {
 
 private fun audio(c: Context): List<Reading> {
     val am = c.getSystemService(AudioManager::class.java)
-    val names = if (Sample.on) listOf("Alex's Buds") else am.getDevices(AudioManager.GET_DEVICES_ALL)
+    val names = if (Sample.on) listOf("Alex's Buds") else am.getDevices(AudioManager.GET_DEVICES_OUTPUTS or AudioManager.GET_DEVICES_INPUTS)
         .filter { it.type in setOf(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, AudioDeviceInfo.TYPE_BLUETOOTH_SCO, AudioDeviceInfo.TYPE_BLE_HEADSET,
             AudioDeviceInfo.TYPE_BLE_SPEAKER, AudioDeviceInfo.TYPE_USB_HEADSET, AudioDeviceInfo.TYPE_WIRED_HEADSET, AudioDeviceInfo.TYPE_HEARING_AID) }
         .map { it.productName.toString() }.filter { it.isNotBlank() }.distinct()
@@ -147,8 +147,30 @@ private fun audio(c: Context): List<Reading> {
         Reading("audio-route", if (names.isEmpty()) "Nothing connected" else names.joinToString(", "), names,
             severityOverride = when { first != null -> Severity.HIGH; names.isEmpty() -> Severity.LOW; else -> null },
             note = first?.let { "This name suggests the owner is called $it. Any app can read it." }),
+        sounds(c),
     )
 }
+
+/**
+ * Ringtone, alarm and notification sound names (CBC follow-up, owner 8 Dec). Measured 9 Dec on Android 16: with no
+ * permission at all, an app reads a custom ringtone's title ("Sarah calling"). Built-in sounds say little; a sound
+ * of your own can carry a name. A failure shows "Couldn't check", never a dropped line.
+ */
+private fun sounds(c: Context): Reading = runCatching {
+    val kinds = listOf("Ringtone" to android.media.RingtoneManager.TYPE_RINGTONE, "Alarm" to android.media.RingtoneManager.TYPE_ALARM,
+        "Notification" to android.media.RingtoneManager.TYPE_NOTIFICATION)
+    val read = kinds.mapNotNull { (label, type) ->
+        val uri = android.media.RingtoneManager.getActualDefaultRingtoneUri(c, type) ?: return@mapNotNull null
+        val title = if (Sample.on) (if (type == android.media.RingtoneManager.TYPE_RINGTONE) "Sam calling" else "Pixie Dust")
+            else runCatching { android.media.RingtoneManager.getRingtone(c, uri)?.getTitle(c) }.getOrNull()
+        title?.takeIf { it.isNotBlank() }?.let { Triple(label, it, Sample.on && type == android.media.RingtoneManager.TYPE_RINGTONE || uri.toString().contains("/external/")) }
+    }
+    val own = read.filter { it.third }
+    Reading("sound-names", if (read.isEmpty()) "Silent or none set" else read.joinToString(" · ") { "${it.first}: ${it.second}" },
+        read.map { "${it.first}: ${it.second}${if (it.third) " (your own sound)" else ""}" },
+        severityOverride = if (own.isEmpty()) Severity.LOW else null,
+        note = if (own.isEmpty()) null else "A sound of your own shows its name to any app. Names like \"${own.first().second}\" can say who matters to you.")
+}.getOrElse { Reading("sound-names", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
 
 // MARK: Language, region and time
 
@@ -206,28 +228,56 @@ private fun sensors(c: Context): List<Reading> {
 
 // MARK: Network and mobile
 
+/** A line that couldn't be read says so, instead of disappearing (owner's VPN report, 1 Dec). */
+internal const val COULD_NOT_CHECK = "Couldn't check"
+
 @SuppressLint("MissingPermission")
 private fun network(c: Context): List<Reading> {
     val cm = c.getSystemService(ConnectivityManager::class.java)
-    val caps = cm.getNetworkCapabilities(cm.activeNetwork)
-    val kind = when {
-        caps == null -> "Offline"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile data"
-        caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
-        else -> "Other"
-    }
-    val vpn = cm.allNetworks.any { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }
-    val tm = c.getSystemService(TelephonyManager::class.java)
-    val carrier = if (Sample.on) "Carrier" else tm.simOperatorName.orEmpty()
-    val country = tm.simCountryIso.orEmpty().uppercase()
-    return listOf(
-        Reading("connection", kind, listOf("Data saver treats it as costly: ${if (cm.isActiveNetworkMetered) "yes" else "no"}")),
-        Reading("vpn", if (vpn) "VPN detected" else "No VPN detected", severityOverride = if (!vpn) Severity.LOW else null),
-        Reading("carrier", if (carrier.isBlank()) "No SIM" else "$carrier${if (country.isNotBlank()) " · $country" else ""}",
-            severityOverride = if (carrier.isBlank()) Severity.LOW else null),
+    // Each line on its own: one failing (an odd device, say) must not take the others with it.
+    val connection = runCatching {
+        val caps = cm.getNetworkCapabilities(cm.activeNetwork)
+        val kind = when {
+            caps == null -> "Offline"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) -> "Wi-Fi"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) -> "Mobile data"
+            caps.hasTransport(NetworkCapabilities.TRANSPORT_ETHERNET) -> "Ethernet"
+            else -> "Other"
+        }
+        Reading("connection", kind, listOf("Data saver treats it as costly: ${if (cm.isActiveNetworkMetered) "yes" else "no"}"))
+    }.getOrElse { Reading("connection", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
+    val carrier = runCatching {
+        val tm = c.getSystemService(TelephonyManager::class.java)
+        val name = if (Sample.on) "Carrier" else tm.simOperatorName.orEmpty()
+        val country = tm.simCountryIso.orEmpty().uppercase()
+        Reading("carrier", if (name.isBlank()) "No SIM" else "$name${if (country.isNotBlank()) " · $country" else ""}",
+            severityOverride = if (name.isBlank()) Severity.LOW else null)
+    }.getOrElse { Reading("carrier", COULD_NOT_CHECK, severityOverride = Severity.LOW) }
+    return listOf(connection, carrier)
+}
+
+/** Whether a VPN is on, from what any app can read. Pure, so it can be tested without a device. */
+internal object VpnRule {
+    /** A VPN is on if any network is a VPN, or the active network lacks "not a VPN" (some makers' VPNs, 1 Dec). */
+    fun isOn(anyVpnTransport: Boolean, activeHasNotVpn: Boolean?): Boolean = anyVpnTransport || activeHasNotVpn == false
+
+    const val UNSEEN_LINE = "A VPN built into a browser, a proxy or Private DNS doesn't show up to apps, so it isn't counted here."
+
+    /** The reading, whatever happens while reading: a failure shows "Couldn't check", never "No VPN". */
+    fun reading(read: () -> Boolean): Reading = runCatching(read).fold(
+        onSuccess = { on -> if (on) Reading("vpn", "VPN detected") else Reading("vpn", "No VPN detected", severityOverride = Severity.LOW, note = UNSEEN_LINE) },
+        onFailure = { Reading("vpn", COULD_NOT_CHECK, severityOverride = Severity.LOW, note = UNSEEN_LINE) },
     )
 }
+
+/** The VPN line, read on its own so nothing else in the network reader can drop it (1 Dec). */
+@SuppressLint("MissingPermission")
+private fun vpnReading(c: Context): List<Reading> = listOf(VpnRule.reading {
+    val cm = c.getSystemService(ConnectivityManager::class.java)
+    val any = cm.allNetworks.any { runCatching { cm.getNetworkCapabilities(it)?.hasTransport(NetworkCapabilities.TRANSPORT_VPN) == true }.getOrDefault(false) }
+    val active = cm.activeNetwork?.let { cm.getNetworkCapabilities(it) }?.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_VPN)
+    VpnRule.isOn(any, active)
+})
 
 // MARK: Security set-up
 

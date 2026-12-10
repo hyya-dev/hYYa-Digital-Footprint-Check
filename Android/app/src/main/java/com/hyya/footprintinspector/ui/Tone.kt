@@ -194,6 +194,24 @@ fun NextStepCard(step: Tab) {
     }
 }
 
+/** U5 (9 Dec): after the last check, the way back to the score, in the same quiet card as "Next". */
+@Composable
+fun BackToScoreCard() {
+    val go = LocalGoTo.current
+    val shape = RoundedCornerShape(18.dp)
+    Row(
+        Modifier.fillMaxWidth().pressable { go(Tab.HOME) }.clip(shape).background(Brand.sand.copy(alpha = 0.06f))
+            .border(BorderStroke(1.dp, Brand.edge.copy(alpha = 0.45f)), shape).padding(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(Brand.upper("Back to your score"), color = Brand.sand, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.3.sp)
+            Text("See your privacy score and which checks are done.", color = Brand.ink, fontSize = 14.sp, lineHeight = 19.sp)
+        }
+        Icon(androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = Brand.sand)
+    }
+}
+
 /** A ring chart summing up a page, as on iOS: coral worth a look, amber worth knowing, green fine. */
 data class Slice(val label: String, val count: Int, val kind: SliceKind)
 
@@ -270,9 +288,9 @@ fun ChecksPanel(overall: com.hyya.footprintinspector.model.OverallScore, scanner
             val status = when (tab) {
                 Tab.SCAN -> value?.let { com.hyya.footprintinspector.model.FootprintScore(it, 0, 0).level.title } ?: "Not checked yet"
                 Tab.SENSITIVE -> scanner.sensitiveFound?.let { n -> if (n == 0) "No app can spot them" else if (n == 1) "1 app can be spotted" else "$n apps can be spotted" } ?: "Not checked yet"
-                Tab.TRACKER -> if (value == null) "Checked with the Footprint scan" else {
+                Tab.TRACKER -> if (value == null) "Checked together with check 1" else {
                     val n = scanner.findings(com.hyya.footprintinspector.model.Section.WATCH).count { it.isConcerning }
-                    if (n == 0) "Nothing worth a look" else if (n == 1) "1 power worth a look" else "$n powers worth a look"
+                    if (n == 0) "Nothing worth a look" else if (n == 1) "1 kind of special access worth a look" else "$n kinds of special access worth a look"
                 }
                 Tab.CHECKUP -> if (value != null) "Check-up done" else if (checkUpDone == 0) "Not started" else "$checkUpDone of ${com.hyya.footprintinspector.catalogue.CheckUp.essentialIds.size} essentials done"
                 Tab.HOME, Tab.SETTINGS -> ""
@@ -297,16 +315,7 @@ fun ChecksPanel(overall: com.hyya.footprintinspector.model.OverallScore, scanner
                         Text(tab.label, color = Brand.ink, fontSize = 16.sp, fontWeight = FontWeight.SemiBold)
                         Text(tab.pitch, color = Brand.textSubtle, fontSize = 12.sp, lineHeight = 16.sp)
                         Text(status, color = if (done) Tone.FIX.tint else Brand.sand, fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
-                        // A finished check can always be run again from here (owner, 2026-11-16).
-                        if (done) Text("Check again", color = Brand.sand, fontSize = 14.sp, fontWeight = FontWeight.SemiBold,
-                            modifier = Modifier.padding(top = 6.dp).clip(CircleShape)
-                                .border(1.dp, Color.White.copy(alpha = 0.16f), CircleShape)
-                                .pressable {
-                                    go(tab)
-                                    if (tab == Tab.SCAN || tab == Tab.TRACKER) scanner.scan()
-                                }
-                                .semantics { role = androidx.compose.ui.semantics.Role.Button; contentDescription = "Check ${tab.label} again" }
-                                .padding(horizontal = 14.dp, vertical = 6.dp))
+                        // U2 (9 Dec): the row opens its check, which has its own "Check again"; no pill per row.
                     }
                     if (value != null) Text("$value", color = Brand.ink, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)
                     Icon(androidx.compose.material.icons.Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = Brand.textSubtle)

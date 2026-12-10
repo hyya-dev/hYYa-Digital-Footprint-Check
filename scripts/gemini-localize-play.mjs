@@ -111,7 +111,7 @@ Rules:
 - fullDescription: at most 4000 characters, plain text. Keep the structure: paragraphs, the UPPERCASE section headings (translated, still uppercase where the script has case) and the • bullets. Keep "${BRAND}" and "hYYa" unchanged. "Settings" is the system's own localised name for the Settings app. Keep "Android" and "Google" where the English has them, but never name iPhone, iPad, iOS or Mac.
 - Stay device-neutral: the listing is for phones and tablets alike, so say "device" (the local neutral word) wherever the English says "device". Never write "phone", "mobile", "smartphone", "cell" or "tablet".
 - The app itself is in English, so when the release note names one of its pages (${PAGES.map((p) => `"${p}"`).join(", ")}), keep that name in English exactly as written; local quotation marks around it are fine.
-- releaseNotes: the release note. Keep every line in order: each "•" feature line, and on the last line a faithful translation of the fixed sentence "This release contains general bug fixes and stability improvements."
+- releaseNotes: the release note. Keep every line in order: each "•" feature line, and on the last line a faithful translation of the fixed sentence "This release contains general bug fixes and stability improvements." "Advice checked for each sensitive app" means the advice the app gives was reviewed for each kind of app; never translate it as the app scanning, checking or detecting installed apps (Committee M-49).
 - Never mention other apps or companies (other than Google and Android as in the English), viruses, malware or spyware, and make no ranking claims.
 ${feedback ? `\nYour previous attempt had these problems; fix all of them:\n- ${feedback.join("\n- ")}\n` : ""}
 English listing (JSON):
@@ -151,7 +151,7 @@ const SOURCE = new URL(".source-en-US.json", OUT);
 const saveSource = () => writeFileSync(SOURCE, JSON.stringify(en, null, 2) + "\n");
 
 const LINES_SCHEMA = { type: "OBJECT", required: ["lines"], properties: { lines: { type: "ARRAY", items: { type: "STRING" } } } };
-const linesPrompt = (language, lines, context) => `You localise a Google Play listing into ${language}. Translate ONLY the numbered English lines below, each into one line, keeping "${BRAND}" and "hYYa" unchanged, the same tone (calm, plain), and any leading "•" bullet. Follow the same rules as the existing translation; never name iPhone, iPad, iOS or Mac; say "device", never "phone" or "tablet".
+const linesPrompt = (language, lines, context) => `You localise a Google Play listing into ${language}. Translate ONLY the numbered English lines below, each into one line, keeping "${BRAND}" and "hYYa" unchanged, the same tone (calm, plain), and any leading "•" bullet. Follow the same rules as the existing translation; never name iPhone, iPad, iOS or Mac; say "device", never "phone" or "tablet". "Advice checked for each sensitive app" means the advice the app gives was reviewed for each kind of app; never translate it as the app scanning, checking or detecting installed apps (Committee M-49).
 Full English listing, for context only:
 ${context}
 

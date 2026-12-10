@@ -130,11 +130,19 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
     if (com.hyya.footprintinspector.scan.Sample.on && scanner.sensitiveFound == null) scanner.recordSensitive(0)
 
     BackHandler(enabled = nav.stack.isNotEmpty()) { nav.pop() }
+    // R4: what's new, once after an update, for people who have checked before.
+    val appContext = androidx.compose.ui.platform.LocalContext.current
+    var showWhatsNew by rememberSaveable { mutableStateOf(!com.hyya.footprintinspector.scan.Sample.on && com.hyya.footprintinspector.remind.WhatsNew.shouldShow(appContext)) }
+    WhatsNewHost.open = { showWhatsNew = true }
     // The rating prompt, after a saved scan, when RatingMoment says the moment is right.
-    val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+    val activity = androidx.activity.compose.LocalActivity.current
+    val ratingLifecycle = androidx.compose.ui.platform.LocalLifecycleOwner.current
     androidx.compose.runtime.LaunchedEffect(scanner.comparison) {
         val comparison = scanner.comparison ?: return@LaunchedEffect
         if (activity == null || com.hyya.footprintinspector.scan.Sample.on || !com.hyya.footprintinspector.rate.RatingPrompt.AVAILABLE) return@LaunchedEffect
+        // S25, 9 Dec: after an update the quiet launch re-read raised the score and the prompt covered What's new.
+        // Ask only after a check the person started, and never while What's new is open.
+        if (scanner.lastScanQuiet || showWhatsNew) return@LaunchedEffect
         val prefs = activity.getSharedPreferences("app", android.content.Context.MODE_PRIVATE)
         val version = com.hyya.footprintinspector.BuildConfig.VERSION_NAME
         if (!com.hyya.footprintinspector.rate.RatingMoment.shouldAsk(comparison.current.score - comparison.previous.score,
@@ -142,6 +150,8 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
         // Let the new score settle on screen first.
         kotlinx.coroutines.delay(2000)
         if (scanner.phase != com.hyya.footprintinspector.scan.Phase.DONE) return@LaunchedEffect
+        // W5 (9 Dec): never in the middle of something: a finding or the walk-through open, or the app not in front.
+        if (showWhatsNew || nav.stack.isNotEmpty() || !ratingLifecycle.lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) return@LaunchedEffect
         prefs.edit().putString(com.hyya.footprintinspector.rate.RatingMoment.ASKED_KEY, version)
             .putLong(com.hyya.footprintinspector.rate.RatingMoment.ASKED_SCAN_KEY, comparison.current.date).apply()
         com.hyya.footprintinspector.rate.RatingPrompt.ask(activity)
@@ -208,6 +218,7 @@ fun App(startTab: Tab = Tab.HOME, autoScan: Boolean = false, openFinding: String
         }
         Box(Modifier.weight(1f).fillMaxSize()) {
             androidx.compose.runtime.CompositionLocalProvider(LocalGoTo provides goTo) {
+                if (showWhatsNew) WhatsNewSheet(scanner) { showWhatsNew = false; com.hyya.footprintinspector.remind.WhatsNew.markSeen(appContext) }
                 // Pushing a page slides it in from the side; switching tabs cross-fades with a slight
                 // lift. Android scales both by the system's animation setting (off when Remove
                 // animations is on).

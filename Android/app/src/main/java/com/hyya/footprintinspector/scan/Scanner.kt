@@ -188,8 +188,13 @@ class Scanner(app: Application) : AndroidViewModel(app) {
      * screen and after the fix walk-through, so a fix shows in the score straight away. A quiet
      * scan is saved to history only when something changed.
      */
+    /** Whether the latest scan was a quiet re-read (launch, return, fix). The rating prompt never follows one. */
+    var lastScanQuiet = false
+        private set
+
     fun scan(quietly: Boolean = false) {
         if (phase == Phase.SCANNING) return
+        lastScanQuiet = quietly
         val run = generation
         val before = history.latest
         if (!quietly) phase = Phase.SCANNING
@@ -209,8 +214,11 @@ class Scanner(app: Application) : AndroidViewModel(app) {
             val snapshot = history.snapshot(findings, score)
             val unchanged = before != null && before.score == snapshot.score && before.concerningIds == snapshot.concerningIds
             if (!(quietly && unchanged)) {
-                comparison = (before ?: if (previewRise) Snapshot(snapshot.date - 3 * 86_400_000L, maxOf(0, snapshot.score - 12),
-                    snapshot.findingCount, snapshot.concerningIds, emptyMap()) else null)?.let { Comparison(it, snapshot) }
+                // Debug renders only: an earlier check 12 points lower, with one thing since fixed and one new.
+                val preview = if (previewRise) Snapshot(snapshot.date - 3 * 86_400_000L, maxOf(0, snapshot.score - 12), snapshot.findingCount,
+                    snapshot.concerningIds.drop(1) + listOfNotNull(Catalogue.list.firstOrNull { it.fix.fixable && it.section.group == Group.PASSIVE && it.id !in snapshot.concerningIds }?.id),
+                    emptyMap()) else null
+                comparison = (if (previewRise) preview else before)?.let { Comparison(it, snapshot) }
                 history.append(snapshot)
             }
             phase = Phase.DONE

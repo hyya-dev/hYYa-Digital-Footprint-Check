@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.border
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material.icons.outlined.VisibilityOff
+import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Checklist
 import androidx.compose.material.icons.outlined.Settings
@@ -126,15 +127,19 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
         results?.let { r ->
             val found = Sensitive.categories.flatMap { c -> (r[c.id] ?: emptyList()).map { c to it } }
             val checked = Sensitive.categories.filter { it.id in chosen }.sumOf { it.apps.size }
-            SummaryRing(listOf(Slice(if (found.size == 1) "app any app can spot" else "apps any app can spot", found.size, SliceKind.ALERT),
-                Slice("not on this device", (checked - found.size).coerceAtLeast(0), SliceKind.FINE)), "checked")
-            if (found.isEmpty()) {
-                MascotSays("None of these apps answered. Any app asking the same would find nothing.", tone = Tone.FIX)
-            } else {
-                Text(if (found.size == 1) "1 app could reveal you" else "${found.size} apps could reveal you",
-                    color = Brand.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            // The result first and largest (owner, 10 Dec): colour, icon and words.
+            ResultHero(
+                state = if (found.isEmpty()) ResultState.GOOD else ResultState.LOW,
+                title = when (found.size) { 0 -> "Nothing to spot"; 1 -> "1 app could reveal you"; else -> "${found.size} apps could reveal you" },
+                line = if (found.isEmpty()) "None of these apps answered. Any app asking the same would find nothing."
+                    else "Any app can spot ${if (found.size == 1) "it" else "them"}. See what that says about you, and what to do.",
+                caption = "$checked apps checked.",
+            )
+            if (found.isNotEmpty()) {
                 // The names stay hidden until asked for, but the way to see them is always in view.
-                if (revealed) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { found.forEach { (c, app) -> FoundAppCard(c, app) } }
+                if (revealed) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { found.forEach { (c, app) ->
+                    if (app.pkg in Sensitive.reported2020) ReportedAppCard(app)
+                    FoundAppCard(c, app) } }
                 else InfoCard("Hidden for your privacy", Tone.ALERT, Icons.Outlined.VisibilityOff) {
                     Text("The names stay hidden in case someone is looking over your shoulder. Show them when you're ready.",
                         color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
@@ -149,6 +154,15 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
             GhostButton("Check different kinds") { results = null; revealed = false }
             NextStepCard(Tab.TRACKER)
         } else {
+            // U4 (9 Dec): the names are never kept, but the person sees what the score is based on.
+            scanner.sensitiveFound?.let { n ->
+                InfoCard(if (n == 0) "Last check: no app could be spotted" else if (n == 1) "Last check: 1 app could reveal you" else "Last check: $n apps could reveal you",
+                    if (n == 0) Tone.FIX else Tone.ALERT, Icons.Outlined.History) {
+                    Text(if (n == 0) "That's what your score counts. Check again whenever you add apps."
+                         else "Which ones isn't kept, for your privacy. Check again to see them and what to do.",
+                        color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+                }
+            }
             SectionTitle("Kinds of apps", "${chosen.size} on")
             val all = chosen.size == allIds.size
             Text(if (all) "Clear all" else "Select all", color = Brand.sand, fontSize = 15.sp, fontWeight = FontWeight.SemiBold,
@@ -192,8 +206,36 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
     InfoCard("Any app can see you have ${app.name}", Tone.ALERT, Icons.Outlined.ErrorOutline) {
         Pill("Worth a look", Brand.concern, Brand.concernSoft)
         Text(listOfNotNull(c.tells, c.risk).joinToString(" "), color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        val context = LocalContext.current
+        val precise = remember(app.pkg) { !Sensitive.needsPrecise(c, app) && Sensitive.hasPreciseLocation(context, app.pkg) }
+        val beyond = remember(app.pkg) { Sensitive.beyondNeeds(context, c.id, app) }
+        val ads = remember(app.pkg) { Sensitive.readsAdsId(context, app.pkg) }
+        val flag: @Composable (String) -> Unit = { Text(it, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp) }
+        if (precise) flag(Sensitive.PRECISE_LINE)
+        if (beyond.isNotEmpty()) flag(Sensitive.beyondLine(beyond))
+        if (ads) flag(Sensitive.ADS_LINE)
+        app.notes.forEach { Text(it, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp) }
+        if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         Eyebrow("What to do")
-        StepList(c.steps + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+        StepList(listOfNotNull(
+            Sensitive.preciseStep(app.name).takeIf { precise },
+            Sensitive.beyondStep(app.name).takeIf { beyond.isNotEmpty() },
+            Sensitive.ADS_STEP.takeIf { ads },
+        ) + (app.steps ?: c.steps).filterNot { app.pkg in Sensitive.reported2020 && it == Sensitive.REPLACE_STEP } + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+    }
+}
+
+/**
+ * A concern about the app itself (owner, 9 Dec: its own alert, apart from "other apps can see it"). Only for apps
+ * named in a dated, sourced report; see Sensitive.reported2020.
+ */
+@Composable
+private fun ReportedAppCard(app: SensitiveApp) {
+    InfoCard("${app.name} was named in a news report", Tone.ALERT, Icons.Outlined.ErrorOutline) {
+        Pill("Worth a look", Brand.concern, Brand.concernSoft)
+        Text(Sensitive.REPORTED_LINE, color = Brand.concern, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, lineHeight = 19.sp)
+        Eyebrow("What to do")
+        StepList(listOf(Sensitive.REPORTED_STEP, Sensitive.REPORTED_STEP_2))
     }
 }
 
@@ -227,7 +269,7 @@ private fun ReminderRow() {
         pending = null
     }
     // Title and line on top, the choice centred underneath.
-    RowCard(Icons.Outlined.NotificationsNone, "Re-scan reminder",
+    RowCard(Icons.Outlined.NotificationsNone, "Check reminder",
         if (declined) "Notifications are off. Allow them for this app in Settings, then choose again." else "A reminder on this device to check again.",
         showDivider = false)
     Box(Modifier.fillMaxWidth().padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
@@ -260,16 +302,22 @@ fun TrackerScreen(scanner: com.hyya.footprintinspector.scan.Scanner, nav: Nav) {
         HeroCard("Tracker", "See what has special access",
             "Some apps hold access that lets them read your screen, every notification, or lock your device. Here's who, and Android's own record of what apps used.", 96)
         if (watch.isEmpty()) {
-            InfoCard("Run a scan first", Tone.EXPLAIN, Icons.Outlined.Search) {
-                Text("The Footprint scan checks who holds this access.", color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
-                PrimaryButton("Start scan") { scanner.scan() }
+            InfoCard("Not checked yet", Tone.EXPLAIN, Icons.Outlined.Search) {
+                Text("Check 1 also looks at who holds this access, so this fills in once it has run.", color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+                val scanning = scanner.phase == com.hyya.footprintinspector.scan.Phase.SCANNING
+                PrimaryButton(if (scanning) "Checking…" else "Check now") { scanner.scan() }
             }
         } else {
-            SummaryRing(listOf(
-                Slice("worth a look", watch.count { it.isConcerning }, SliceKind.ALERT),
-                Slice("worth knowing", watch.count { !it.isConcerning && it.severity != com.hyya.footprintinspector.model.Severity.LOW }, SliceKind.AMBER),
-                Slice("all clear", watch.count { it.severity == com.hyya.footprintinspector.model.Severity.LOW }, SliceKind.FINE),
-            ), "checks")
+            // The result first and largest (owner, 10 Dec): colour, icon and words.
+            val look = watch.count { it.isConcerning }
+            val knowing = watch.count { !it.isConcerning && it.severity != com.hyya.footprintinspector.model.Severity.LOW }
+            ResultHero(
+                state = if (look > 0) ResultState.LOW else ResultState.GOOD,
+                title = if (look > 0) "$look worth a look" else "Nothing worrying",
+                line = if (look > 0) "Something holds access that could read your screen, your notifications or lock your device. Check it below."
+                    else "No app holds this kind of access in a way that needs your attention.",
+                caption = "${watch.size} checks" + (if (knowing > 0) " · $knowing worth knowing" else "") + " · ${watch.size - look - knowing} all clear.",
+            )
             SectionTitle("What has special access", watch.count { it.isConcerning }.takeIf { it > 0 }?.toString())
             Panel { watch.forEachIndexed { i, f -> TrackerRow(f, nav, i < watch.lastIndex) } }
             Text("Apps built into your device, like Google's and the home screen, are listed but not counted. Parental-control and work apps hold this access too.",
@@ -315,13 +363,14 @@ fun CheckUpScreen(nav: Nav) {
     val total = essentials.size
     Page {
         HeroCard("Check-up", if (essentialsDone == total) "Essentials done!" else "$essentialsDone of $total essentials done",
-            "Start with five simple steps. Then, if you like, see which apps can reach your location, contacts or notifications.")
+            "Start with five simple steps. Once all five are done, Check-up counts in your privacy score. Then, if you like, see which apps can reach your location, contacts or notifications.")
         LinearProgressIndicator(progress = { essentialsDone.toFloat() / total }, color = Tone.FIX.tint, trackColor = Brand.tile,
             modifier = Modifier.fillMaxWidth())
         SectionTitle("The essentials", "$essentialsDone of $total")
         StepPanel(essentials, done, nav)
         FoldButton(if (showMore) "Hide the other areas" else "More areas (${others.size})", showMore) { showMore = !showMore }
         if (showMore) StepPanel(others, done, nav)
+        BackToScoreCard()
     }
 }
 
@@ -369,12 +418,17 @@ fun CheckUpStepScreen(index: Int, nav: Nav) {
             "google-account" -> GhostButton("Open Google Account") { openUrl(context, "https://myaccount.google.com/security") }
             else -> GhostButton("Open Settings") { openSettings(context, step.action) }
         }
-        PrimaryButton(if (done) "Checked ✓" else "I've checked this", fill = if (done) Brand.green else Brand.cta) {
-            done = !done
+        // W7 (9 Dec): ticking is one tap; unticking is a separate, quieter button, so it can't happen by accident.
+        fun save(on: Boolean) {
+            done = on
             val set = prefs(context).getStringSet("checkUpDone", emptySet())!!.toMutableSet()
-            if (done) set.add(step.id) else set.remove(step.id)
+            if (on) set.add(step.id) else set.remove(step.id)
             prefs(context).edit().putStringSet("checkUpDone", set).apply()
-            if (done) nav.pop()
+        }
+        if (!done) PrimaryButton("I've checked this") { save(true); nav.pop() }
+        else {
+            PrimaryButton("Checked ✓", fill = Brand.green) { nav.pop() }
+            GhostButton("Mark as not done") { save(false) }
         }
     }
 }
@@ -406,7 +460,7 @@ fun SettingsScreen(scanner: Scanner, nav: Nav) {
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
     if (confirmingClear) androidx.compose.material3.AlertDialog(
         onDismissRequest = { confirmingClear = false },
-        title = { Text("Clear all saved scans?") },
+        title = { Text("Clear all saved checks?") },
         text = { Text("Your score history, saved check results and before/after comparisons start over.") },
         confirmButton = {
             androidx.compose.material3.TextButton(onClick = {
@@ -421,10 +475,16 @@ fun SettingsScreen(scanner: Scanner, nav: Nav) {
     Page {
         if (nav.stack.isNotEmpty()) BackBar("Settings", nav)
         HeroCard("Settings", "hYYa Digital Footprint Check", "Everything here stays on this device.")
-        SectionTitle("Your scans")
+        SectionTitle("Your checks")
         Panel {
-            RowCard(Icons.Outlined.History, "Scan history") { Text("$count", color = Brand.textSubtle) }
+            RowCard(Icons.Outlined.History, "Check history") { Text("$count", color = Brand.textSubtle) }
             ReminderRow()
+            // R4 and R5 (owner, 9 Dec): what's new in this version, and the opt-in for a note after updates.
+            com.hyya.footprintinspector.remind.WhatsNew.current?.let {
+                RowCard(Icons.Outlined.NewReleases, "What's new in ${com.hyya.footprintinspector.remind.WhatsNew.version}",
+                    onClick = { WhatsNewHost.open() }) { Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, null, tint = Brand.textSubtle) }
+            }
+            Column(Modifier.padding(horizontal = 14.dp, vertical = 10.dp)) { NewChecksSwitch() }
             // As on iOS: ask first, then say it's done, and grey the row out while nothing is saved.
             val nothingSaved = count == 0 && scanner.sensitiveFound == null && checkUpDoneCount(context) == 0 && scanner.history.latest == null
             RowCard(Icons.Outlined.Delete, "Clear history", subtitle = if (cleared) "History cleared" else null,
