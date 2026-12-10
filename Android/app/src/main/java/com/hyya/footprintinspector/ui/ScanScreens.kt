@@ -164,12 +164,19 @@ private fun Results(scanner: Scanner, nav: Nav) {
         var showAll by rememberSaveable { mutableStateOf(false) }
         Spacer(Modifier.padding(top = 8.dp))
         Eyebrow("Check 1 · Footprint")
-        Text(when (fixes.size) { 0 -> "Nothing here for you to fix"; 1 -> "1 thing you can fix"; else -> "${fixes.size} things you can fix" },
-            color = Brand.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold, lineHeight = 31.sp)
-        Text("Footprint: ${score.value} out of 100 (${score.level.title.lowercase()}), one part of your privacy score." +
-             if (fixes.isEmpty()) "" else " Fixing ${if (fixes.size == 1) "it" else "these"} takes a few minutes.",
-            color = Brand.textMuted, fontSize = 15.sp, lineHeight = 21.sp)
+        // The result first and largest (owner, 10 Dec): celebrated when good, flagged when low.
+        ResultHero(
+            state = when (score.level) { com.hyya.footprintinspector.model.FootprintScore.Level.LIGHT -> ResultState.GOOD
+                com.hyya.footprintinspector.model.FootprintScore.Level.MODERATE -> ResultState.FAIR
+                com.hyya.footprintinspector.model.FootprintScore.Level.HEAVY -> ResultState.LOW },
+            title = score.level.title,
+            line = when (fixes.size) { 0 -> "Nothing here for you to fix."; 1 -> "1 thing you can fix, in a few minutes."
+                else -> "${fixes.size} things you can fix, in a few minutes." },
+            value = score.value,
+            caption = "Your Footprint score, one part of your privacy score.",
+        )
         if (fixes.isNotEmpty()) {
+            SectionTitle("What you can fix", "${fixes.size}")
             Panel {
                 fixes.forEachIndexed { i, f ->
                     RowCard(f.definition.section.icon(), PlainWords.text[f.id]?.action ?: f.definition.title, f.definition.headline,
@@ -544,17 +551,17 @@ fun HomeScreen(scanner: Scanner, nav: Nav) {
                 textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
         } else {
             val left = overall.total - overall.doneCount
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                ScoreOrb(value)
-                Spacer(Modifier.weight(1f))
-                Mascot(110)
-            }
             Eyebrow(if (left == 0) "Your privacy score" else "Your privacy score so far")
-            Text(overall.level?.title ?: "", color = Brand.ink, fontSize = 26.sp, fontWeight = FontWeight.Bold)
-            AccentRule()
-            Text(if (left == 0) "All ${overall.total} checks done. Higher is better."
-                else "${overall.doneCount} of ${overall.total} checks done. Higher is better.",
-                color = Brand.textMuted, fontSize = 15.sp, lineHeight = 21.sp)
+            // The score first and largest, in its state's colour, icon and words (owner, 10 Dec).
+            ResultHero(
+                state = when (overall.level) { com.hyya.footprintinspector.model.OverallScore.Level.GOOD -> ResultState.GOOD
+                    com.hyya.footprintinspector.model.OverallScore.Level.FAIR, null -> ResultState.FAIR
+                    com.hyya.footprintinspector.model.OverallScore.Level.WEAK -> ResultState.LOW },
+                title = overall.level?.title ?: "",
+                line = if (left == 0) "All ${overall.total} checks done." else "${overall.doneCount} of ${overall.total} checks done.",
+                value = value,
+                caption = "Higher is better.",
+            )
             // How old the score is, and one way to run every check again (owner, 2026-11-16).
             scanner.history.latest?.date?.let { last ->
                 val now = System.currentTimeMillis()

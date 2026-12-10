@@ -127,13 +127,16 @@ fun SensitiveScreen(scanner: com.hyya.footprintinspector.scan.Scanner) {
         results?.let { r ->
             val found = Sensitive.categories.flatMap { c -> (r[c.id] ?: emptyList()).map { c to it } }
             val checked = Sensitive.categories.filter { it.id in chosen }.sumOf { it.apps.size }
-            SummaryRing(listOf(Slice(if (found.size == 1) "app any app can spot" else "apps any app can spot", found.size, SliceKind.ALERT),
-                Slice("not on this device", (checked - found.size).coerceAtLeast(0), SliceKind.FINE)), "checked")
-            if (found.isEmpty()) {
-                MascotSays("None of these apps answered. Any app asking the same would find nothing.", tone = Tone.FIX)
-            } else {
-                Text(if (found.size == 1) "1 app could reveal you" else "${found.size} apps could reveal you",
-                    color = Brand.ink, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+            // The result first and largest (owner, 10 Dec): colour, icon and words.
+            ResultHero(
+                state = if (found.isEmpty()) ResultState.GOOD else ResultState.LOW,
+                title = when (found.size) { 0 -> "Nothing to spot"; 1 -> "1 app could reveal you"; else -> "${found.size} apps could reveal you" },
+                line = if (found.isEmpty()) "None of these apps answered. Any app asking the same would find nothing."
+                    else "Any app can spot ${if (found.size == 1) "it" else "them"}. See what that says about you, and what to do.",
+                caption = "$checked apps checked.",
+                mascot = false,
+            )
+            if (found.isNotEmpty()) {
                 // The names stay hidden until asked for, but the way to see them is always in view.
                 if (revealed) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { found.forEach { (c, app) ->
                     if (app.pkg in Sensitive.reported2020) ReportedAppCard(app)
@@ -306,11 +309,17 @@ fun TrackerScreen(scanner: com.hyya.footprintinspector.scan.Scanner, nav: Nav) {
                 PrimaryButton(if (scanning) "Checking…" else "Check now") { scanner.scan() }
             }
         } else {
-            SummaryRing(listOf(
-                Slice("worth a look", watch.count { it.isConcerning }, SliceKind.ALERT),
-                Slice("worth knowing", watch.count { !it.isConcerning && it.severity != com.hyya.footprintinspector.model.Severity.LOW }, SliceKind.AMBER),
-                Slice("all clear", watch.count { it.severity == com.hyya.footprintinspector.model.Severity.LOW }, SliceKind.FINE),
-            ), "checks")
+            // The result first and largest (owner, 10 Dec): colour, icon and words.
+            val look = watch.count { it.isConcerning }
+            val knowing = watch.count { !it.isConcerning && it.severity != com.hyya.footprintinspector.model.Severity.LOW }
+            ResultHero(
+                state = if (look > 0) ResultState.LOW else ResultState.GOOD,
+                title = if (look > 0) "$look worth a look" else "Nothing worrying",
+                line = if (look > 0) "Something holds access that could read your screen, your notifications or lock your device. Check it below."
+                    else "No app holds this kind of access in a way that needs your attention.",
+                caption = "${watch.size} checks" + (if (knowing > 0) " · $knowing worth knowing" else "") + " · ${watch.size - look - knowing} all clear.",
+                mascot = false,
+            )
             SectionTitle("What has special access", watch.count { it.isConcerning }.takeIf { it > 0 }?.toString())
             Panel { watch.forEachIndexed { i, f -> TrackerRow(f, nav, i < watch.lastIndex) } }
             Text("Apps built into your device, like Google's and the home screen, are listed but not counted. Parental-control and work apps hold this access too.",
