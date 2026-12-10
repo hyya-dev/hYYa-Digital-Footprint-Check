@@ -43,7 +43,7 @@ const E = `/edits/${edit.id}`;
 console.log(`edit ${edit.id}`);
 
 await api(token, `${E}/details`, { method: "PUT", body: {
-  defaultLanguage: "en-US", contactWebsite: "https://hyya.com/#contact", contactEmail: "h@hyya.com" } });
+  defaultLanguage: "en-US", contactWebsite: "https://hyya.com", contactEmail: "h@hyya.com" } });
 await api(token, `${E}/listings/en-US`, { method: "PUT", body: listing });
 console.log("• listing en-US");
 await pushGraphics(token, E, ["en-US"], graphics);
