@@ -130,6 +130,13 @@ struct PrivacyReport: Sendable {
             return Array(Set(names)).sorted()
         }
 
+        /// Tracking companies reached by content opened inside the app (an email's images, a page).
+        var contentCompanies: [String] {
+            let names = sites.values.filter { !$0.byApp && kind(of: $0).isOutsideTracking }
+                .map { SiteKind.company(for: $0.domain) ?? $0.owner ?? $0.domain }
+            return Array(Set(names)).sorted()
+        }
+
         var verdict: Verdict {
             if !outsideCompanies.isEmpty { return .sharesOutside }
             if sites.values.contains(where: { !$0.byApp && kind(of: $0).isOutsideTracking }) { return .contentTrackers }
