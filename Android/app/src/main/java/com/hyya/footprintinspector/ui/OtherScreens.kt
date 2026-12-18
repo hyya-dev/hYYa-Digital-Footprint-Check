@@ -221,8 +221,8 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
         if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         // Looked for only when the person taps, after saying what it reads (Play's User Data policy: disclosure, then a tap).
         var look by remember(app.pkg) { mutableStateOf(false) }
-        val code by produceState<Set<String>?>(null, app.pkg, look) {
-            value = if (!look) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TrackerCode.scan(context, app.pkg) ?: emptySet() }
+        val code by produceState<List<TrackerCode.Company>?>(null, app.pkg, look) {
+            value = if (!look) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TrackerCode.scan(context, app.pkg) ?: emptyList() }
         }
         TrackerCodeSection(app.name, look, code) { look = true }
         Eyebrow("What to do")
@@ -237,7 +237,7 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
 
 /** Which tracker companies' code is inside the app, and what each says its kit collects. Never "no trackers". */
 @Composable
-private fun TrackerCodeSection(name: String, asked: Boolean, code: Set<String>?, onLook: () -> Unit) {
+private fun TrackerCodeSection(name: String, asked: Boolean, code: List<TrackerCode.Company>?, onLook: () -> Unit) {
     var more by remember { mutableStateOf(false) }
     Eyebrow("Tracker code inside it")
     when {
@@ -247,30 +247,47 @@ private fun TrackerCodeSection(name: String, asked: Boolean, code: Set<String>?,
             GhostButton("Look inside $name") { onLook() }
         }
         code == null -> Text("Looking inside $name\u2026", color = Brand.textSubtle, fontSize = 14.sp, lineHeight = 19.sp)
-        code.isEmpty() -> Text("No known tracker code found. Some apps hide theirs, so this isn't proof there's none.",
-            color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        code.isEmpty() -> {
+            Text("No known tracker code found. Some apps hide theirs, so this isn't proof there's none.",
+                color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+            ExodusCredit()
+        }
         else -> {
-            val names = code.sorted()
+            // Companies whose own published list we checked come first; the rest show Exodus's category for them.
+            val shown = code.sortedWith(compareBy({ TrackerProfile.byCompany[it.name] == null }, { it.name.lowercase() }))
+            val names = shown.map { it.name }
             val joined = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " and " + names.last()
             Text("It contains code from $joined.", color = Brand.concern, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 20.sp)
-            (if (more) names else names.take(2)).forEach { CompanyGets(it) }
-            if (names.size > 2) Text(if (more) "Show fewer" else "Show ${names.size - 2} more", color = Brand.sand, fontSize = 14.sp,
+            (if (more) shown else shown.take(2)).forEach { CompanyGets(it) }
+            if (shown.size > 2) Text(if (more) "Show fewer" else "Show ${shown.size - 2} more", color = Brand.sand, fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold, modifier = Modifier.clickableNoRipple { more = !more }
                     .semantics { role = androidx.compose.ui.semantics.Role.Button }.padding(vertical = 4.dp))
             Text("With this code inside, the app can send these companies data. What it actually sends is encrypted, so no app on your device can see it.",
                 color = Brand.textSubtle, fontSize = 13.sp, lineHeight = 18.sp)
+            ExodusCredit()
         }
     }
 }
 
+/** The tracker list's licence (ODbL) asks for this credit wherever the list is used. */
+@Composable
+private fun ExodusCredit() {
+    Text("Tracker list: Exodus Privacy, under the Open Database License.", color = Brand.textSubtle, fontSize = 12.sp, lineHeight = 16.sp)
+}
+
 /** One company and what it says its own kit collects. A company that publishes nothing is named as such. */
 @Composable
-private fun CompanyGets(company: String) {
+private fun CompanyGets(c: TrackerCode.Company) {
+    val company = c.name
     val p = TrackerProfile.byCompany[company]
     Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.semantics(mergeDescendants = true) {}) {
-        Text("What $company says it collects".uppercase(), color = Brand.textSubtle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
-            letterSpacing = 1.sp, lineHeight = 16.sp)
-        if (p == null || p.gets.isEmpty()) Text("$company doesn't publish what its kit collects, so we can't list it.",
+        Text((if (p != null || company in TrackerProfile.publishesNothing) "What $company says it collects" else company).uppercase(),
+            color = Brand.textSubtle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.sp, lineHeight = 16.sp)
+        if (p == null && company in TrackerProfile.publishesNothing) Text("$company doesn't publish what its kit collects, so we can't list it.",
+            color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        else if (p == null) Text(TrackerCode.describe(c.categories).let { kind ->
+                (if (kind == "tracker") "Exodus Privacy lists it as a tracker." else "Exodus Privacy lists it as $kind code.") +
+                    " We haven't checked what $company says its code collects." },
             color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         else p.gets.forEach { item ->
             Row(verticalAlignment = Alignment.Top) {

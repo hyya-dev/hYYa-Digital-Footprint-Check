@@ -27,6 +27,9 @@ class TrackerProfile(val gets: List<Item>, val tracks: Boolean = false, val note
     companion object {
         private fun p(vararg items: Item, tracks: Boolean = false) = TrackerProfile(items.toList(), tracks)
 
+        /** Companies whose kit has no published list of what it collects (checked 19 Dec 2026; docs/TRACKER-PROFILES.md). */
+        val publishesNothing = setOf("AppLovin", "Vungle", "InMobi", "AppNexus", "PubMatic")
+
         val byCompany: Map<String, TrackerProfile> = mapOf(
             "Google Ads" to p(Item.DEVICE_ID, Item.AD_ID, Item.ADS_SEEN, Item.ROUGH_LOCATION, Item.USAGE, Item.CRASHES),
             "Meta Ads" to p(Item.DEVICE_ID, Item.DEVICE, Item.ADS_SEEN),

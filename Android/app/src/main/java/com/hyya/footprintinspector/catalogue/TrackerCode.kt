@@ -10,102 +10,129 @@ import java.io.InputStream
 import java.util.zip.ZipFile
 
 /**
- * Tracker code inside a found sensitive app (owner, 19 Dec: "design it", after the S25 measurement in
- * internal/docs/TRACKER-CODE-DETECTION-MEASURE-2026-12-19.md). The app's own installed files are read on the device
- * and searched for each company's code names (as Exodus Privacy does: web addresses gave false hits, 19 Dec); nothing is kept or sent. Only apps named in
- * `<queries>` are visible, so only the sensitive catalogue can be looked into.
+ * Tracker code inside a found sensitive app (owner, 19 Dec: "design it"; "why not have them [Exodus's trackers]
+ * unless some are just noise"). The app's own installed code is read on the device, as bytes, and searched for the
+ * code names in Exodus Privacy's tracker list (assets/exodus-trackers.tsv, ODbL, built by scripts/exodus-trackers.py:
+ * crash reporters and too-broad names left out). Nothing is kept or sent. Only apps named in `<queries>` are visible,
+ * so only the sensitive catalogue can be looked into.
  *
- * Finding code means the app CAN send that company data, not that it did. Apps that scramble their code can hide it,
- * so finding nothing is never called "no trackers". Signatures are our own, from each SDK's package name and the
- * addresses its own docs name.
+ * Finding code means the app CAN send that company data, not that it did. Apps that rename their code can hide it, so
+ * finding nothing is never called "no trackers". Code names only, as Exodus does: web addresses gave false hits.
+ * Code under the scanned app's own package name (WeChat's own location plugin) is the app itself and isn't counted;
+ * the first-two-parts rule tried first hid Firebase in Google Lens (19 Dec check against Exodus).
  */
 object TrackerCode {
-    private class Sig(val classes: List<String>)
+    /** One company as shown: its name, and Exodus's categories for it (e.g. Advertisement, Analytics). */
+    class Company(val name: String, val categories: Set<String>)
 
-    /** Company names match TrackerProfiles. Crash reporters are left out: they aren't tracking. */
-    private val sigs: Map<String, Sig> = linkedMapOf(
-        "Google Ads" to Sig(listOf("Lcom/google/android/gms/ads/MobileAds;", "Lcom/google/android/gms/ads/AdView;")),
-        "Google Analytics" to Sig(listOf("Lcom/google/firebase/analytics/FirebaseAnalytics;", "Lcom/google/android/gms/measurement/AppMeasurement")),
-        // Meta's SDK core, login and sharing log app events by default; apps that shrink their code keep these package
-        // names (found missing in an eSIM app, 19 Dec check against apkanalyzer). Not Fresco or React Native (com/facebook/react).
-        "Meta" to Sig(listOf("Lcom/facebook/appevents/", "Lcom/facebook/core/", "Lcom/facebook/login/", "Lcom/facebook/share/",
-            "Lcom/facebook/applinks/", "Lcom/facebook/gamingservices/")),
-        "Meta Ads" to Sig(listOf("Lcom/facebook/ads/")),
-        "AppsFlyer" to Sig(listOf("Lcom/appsflyer/")),
-        "Adjust" to Sig(listOf("Lcom/adjust/sdk/")),
-        "AppLovin" to Sig(listOf("Lcom/applovin/")),
-        "Unity Ads" to Sig(listOf("Lcom/unity3d/ads/")),
-        "ironSource" to Sig(listOf("Lcom/ironsource/")),
-        "Chartboost" to Sig(listOf("Lcom/chartboost/")),
-        "Vungle" to Sig(listOf("Lcom/vungle/")),
-        "InMobi" to Sig(listOf("Lcom/inmobi/")),
-        "TikTok Ads" to Sig(listOf("Lcom/bytedance/sdk/openadsdk/")),
-        "Branch" to Sig(listOf("Lio/branch/referral/")),
-        "Kochava" to Sig(listOf("Lcom/kochava/")),
-        "Singular" to Sig(listOf("Lcom/singular/sdk/")),
-        "OneSignal" to Sig(listOf("Lcom/onesignal/")),
-        "Amplitude" to Sig(listOf("Lcom/amplitude/")),
-        "Mixpanel" to Sig(listOf("Lcom/mixpanel/")),
-        "Segment" to Sig(listOf("Lcom/segment/analytics/")),
-        "Braze" to Sig(listOf("Lcom/braze/", "Lcom/appboy/")),
-        "Flurry" to Sig(listOf("Lcom/flurry/")),
-        "Comscore" to Sig(listOf("Lcom/comscore/")),
-        "Smaato" to Sig(listOf("Lcom/smaato/")),
-    )
+    internal class Pattern(val company: Int, val text: String)
 
-    private val patterns: List<Pair<String, ByteArray>> =
-        sigs.flatMap { (co, s) -> s.classes.map { co to it.toByteArray(Charsets.ISO_8859_1) } }
-    private val longest = patterns.maxOf { it.second.size }
+    /** All patterns at once (Aho-Corasick), so one pass reads each byte once however long the list is. */
+    internal class Matcher(val companies: List<Company>, patterns: List<Pair<String, Pattern>>) {
+        private val classOf = IntArray(256)
+        private val width: Int
+        private val next: IntArray
+        private val outputs: Array<IntArray>
+        private val info: List<Pattern> = patterns.map { it.second }
 
-    /** Companies whose code is in the app's files, or null if they couldn't be read. Slow for big apps: call off the main thread. */
-    fun scan(context: Context, pkg: String): Set<String>? = runCatching {
-        val ai = context.packageManager.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
-        val found = mutableSetOf<String>()
-        // Only the public copy of the app's code (Play policy check, 19 Dec); its code is read as bytes, never loaded or run.
-        for (path in listOfNotNull(ai.publicSourceDir) + ai.splitPublicSourceDirs.orEmpty()) {
-            ZipFile(path).use { z ->
-                for (e in z.entries()) {
-                    if (!DEX.matches(e.name)) continue
-                    z.getInputStream(e).use { search(it, found) }
-                    if (found.size == sigs.size) return@runCatching found
+        init {
+            var k = 1
+            for ((p, _) in patterns) for (ch in p) { val b = ch.code and 0xFF; if (classOf[b] == 0) classOf[b] = k++ }
+            width = k
+            val trie = mutableListOf(IntArray(width) { -1 })
+            val out = mutableListOf(mutableListOf<Int>())
+            patterns.forEachIndexed { id, (p, _) ->
+                var s = 0
+                for (ch in p) {
+                    val c = classOf[ch.code and 0xFF]
+                    if (trie[s][c] < 0) { trie[s][c] = trie.size; trie += IntArray(width) { -1 }; out += mutableListOf<Int>() }
+                    s = trie[s][c]
+                }
+                out[s] += id
+            }
+            val fail = IntArray(trie.size)
+            val queue = ArrayDeque<Int>()
+            for (c in 0 until width) { val t = trie[0][c]; if (t < 0) trie[0][c] = 0 else { fail[t] = 0; queue += t } }
+            while (queue.isNotEmpty()) {
+                val s = queue.removeFirst()
+                out[s].addAll(out[fail[s]])
+                for (c in 0 until width) {
+                    val t = trie[s][c]
+                    if (t < 0) trie[s][c] = trie[fail[s]][c] else { fail[t] = trie[fail[s]][c]; queue += t }
+                }
+            }
+            next = IntArray(trie.size * width).also { a -> trie.forEachIndexed { s, row -> row.copyInto(a, s * width) } }
+            outputs = Array(out.size) { out[it].toIntArray() }
+        }
+
+        /** Streams the input; [own] is the scanned app's package as a path ("com/tencent/mm/"), whose code isn't counted. */
+        fun search(input: InputStream, own: String?, found: MutableSet<Int>) {
+            val buf = ByteArray(1 shl 16)
+            var s = 0
+            while (true) {
+                val n = input.read(buf)
+                if (n <= 0) break
+                for (i in 0 until n) {
+                    s = next[s * width + classOf[buf[i].toInt() and 0xFF]]
+                    val o = outputs[s]
+                    if (o.isNotEmpty()) for (id in o) { val p = info[id]; if (own == null || !p.text.startsWith(own)) found += p.company }
                 }
             }
         }
-        found
+    }
+
+    /** Reads the tab-separated list: company shown, Exodus name, categories, patterns. Lines starting with # are notes. */
+    internal fun parse(text: String): Matcher {
+        val byName = LinkedHashMap<String, MutableSet<String>>()
+        val rows = text.lineSequence().filter { it.isNotBlank() && !it.startsWith("#") }.map { it.split('\t') }.toList()
+        for (r in rows) byName.getOrPut(r[0]) { mutableSetOf() } += r[2].split(',').filter { it.isNotBlank() }
+        val names = byName.keys.toList()
+        val index = names.withIndex().associate { it.value to it.index }
+        val companies = names.map { Company(it, byName.getValue(it)) }
+        val patterns = rows.flatMap { r ->
+            val id = index.getValue(r[0])
+            r[3].split('|').filter { it.isNotEmpty() }.map { p -> p to Pattern(id, p) }
+        }
+        return Matcher(companies, patterns)
+    }
+
+    /** "com.tencent.mm" → "com/tencent/mm/": code under the app's own package name. */
+    internal fun ownOf(pkg: String): String = pkg.replace('.', '/') + "/"
+
+    @Volatile private var matcher: Matcher? = null
+
+    private fun matcher(context: Context): Matcher = matcher ?: synchronized(this) {
+        matcher ?: parse(context.assets.open(LIST).bufferedReader().use { it.readText() }).also { matcher = it }
+    }
+
+    /** Companies whose code is in the app, or null if it couldn't be read. Slow for big apps: call off the main thread. */
+    fun scan(context: Context, pkg: String): List<Company>? = runCatching {
+        val m = matcher(context)
+        val ai = context.packageManager.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
+        val found = mutableSetOf<Int>()
+        // Only the public copy of the app's code (Play policy check, 19 Dec); read as bytes, never loaded or run.
+        for (path in listOfNotNull(ai.publicSourceDir) + ai.splitPublicSourceDirs.orEmpty()) {
+            ZipFile(path).use { z ->
+                for (e in z.entries()) if (DEX.matches(e.name)) z.getInputStream(e).use { m.search(it, ownOf(pkg), found) }
+            }
+        }
+        found.map { m.companies[it] }
     }.getOrNull()
 
-    /** Streams the file in 1 MB pieces (overlapping by the longest pattern), so memory stays small for any app. */
-    internal fun search(input: InputStream, found: MutableSet<String>) {
-        val chunk = ByteArray(CHUNK + longest)
-        var carry = 0
-        while (true) {
-            val n = input.read(chunk, carry, CHUNK)
-            if (n <= 0) break
-            val len = carry + n
-            for ((co, p) in patterns) if (co !in found && indexOf(chunk, len, p) >= 0) found += co
-            carry = minOf(longest - 1, len)
-            System.arraycopy(chunk, len - carry, chunk, 0, carry)
-        }
-    }
-
-    private fun indexOf(h: ByteArray, len: Int, p: ByteArray): Int {
-        val first = p[0]
-        var i = 0
-        val last = len - p.size
-        while (i <= last) {
-            if (h[i] == first) {
-                var j = 1
-                while (j < p.size && h[i + j] == p[j]) j++
-                if (j == p.size) return i
-            }
-            i++
-        }
-        return -1
-    }
-
+    const val LIST = "exodus-trackers.tsv"
     private val DEX = Regex("classes\\d*\\.dex")
-    private const val CHUNK = 1 shl 20
 
-    /** For tests: the companies a signature list covers. */
-    internal val companies: Set<String> get() = sigs.keys
+    /** Exodus's categories in plain words, for companies whose own list we haven't checked. */
+    fun describe(categories: Set<String>): String {
+        val words = listOfNotNull(
+            "advertising".takeIf { "Advertisement" in categories }, "analytics".takeIf { "Analytics" in categories },
+            "location".takeIf { "Location" in categories }, "profiling".takeIf { "Profiling" in categories },
+            "identification".takeIf { "Identification" in categories },
+        )
+        return when (words.size) {
+            0 -> "tracker"
+            1 -> words[0]
+            else -> words.dropLast(1).joinToString(", ") + " and " + words.last()
+        }
+    }
 }

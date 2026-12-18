@@ -143,6 +143,8 @@ Found a signal we miss, a wrong explanation or a better fix? See
 [Mozilla Public License 2.0](LICENSE).
 - You may use this code in your own projects, including closed-source ones.
 - Changes to *our* files must stay open under the same licence.
+- The Android app's tracker list comes from Exodus Privacy and stays under the Open Database License
+  (see [THIRD-PARTY-NOTICES](THIRD-PARTY-NOTICES.md)).
 - The hYYa name, the mascot and the app icon are not covered by the licence. See
   [TRADEMARKS.md](TRADEMARKS.md): forks must rebrand.
 

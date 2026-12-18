@@ -2,6 +2,15 @@
 
 The Apple builds (iPhone, iPad, Mac) contain no third-party code: only Apple's own frameworks.
 
+The Android build also bundles one data file, `Android/app/src/main/assets/exodus-trackers.tsv`: the list of tracker
+code names that the Sensitive apps "Look inside" feature searches for. It is derived from the
+[Exodus Privacy](https://exodus-privacy.eu.org) tracker database and is made available under the
+[Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/); its individual entries are under the
+[Database Contents License (DbCL) 1.0](https://opendatacommons.org/licenses/dbcl/1-0/). Our changes to it (crash
+reporters and too-broad names left out, a few names added, names grouped by company) are made by
+[`scripts/exodus-trackers.py`](scripts/exodus-trackers.py), so anyone can rebuild it from Exodus's own list. The file stays
+under the ODbL; the app's code stays under the MPL 2.0.
+
 The Android build bundles the open-source libraries below. All of them are licensed under the
 [Apache License, Version 2.0](LICENSES/Apache-2.0.txt). None of them is analytics, advertising,
 crash-reporting or networking code, and the Android app holds no internet permission.

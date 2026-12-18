@@ -1,0 +1,421 @@
+# Tracker list for hYYa Digital Footprint Check (Android), built by scripts/exodus-trackers.py.
+# Source: Exodus Privacy tracker database (https://exodus-privacy.eu.org), fetched 2026-12-19 (TrackerControl copy dated 2026-10-06).
+# Licence: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/ ;
+# contents: Database Contents License (DbCL) 1.0. Changed from the source as the script describes.
+# Columns (tab-separated): company shown, Exodus name, Exodus categories, byte patterns ('|'-separated).
+360Dialog	360Dialog	Analytics,Profiling,Identification,Advertisement,Location	com/threesixtydialog/sdk/
+Aarki	Aarki	Analytics,Profiling,Identification,Advertisement	com/aarki/
+ABTasty	ABTasty	Analytics	com/abtasty/
+AccountKit	AccountKit	Identification	com/facebook/accountkit/
+ACRCloud	ACRCloud	Analytics	com/acrcloud/
+Actv8me	Actv8me	Profiling,Identification,Advertisement,Location	me/actv8/
+Acuant	Acuant	Profiling	com/acuant/acuantcamera/
+Ad Generation	Ad Generation	Advertisement	com/socdm/d/adgeneration/
+AD(X)	AD(X)	Advertisement	com/adxcorp/ads/|com/adxcorp/nativead/
+Ad4Screen	Ad4Screen	Advertisement	com/ad4screen/sdk/
+AdAdapted	AdAdapted	Analytics,Advertisement	com/adadapted/android/sdk/
+Adbrix	Adbrix	Analytics,Profiling	com/igaworks/adbrix/
+AdBuddiz	AdBuddiz	Advertisement	com/purplebrain/adbuddiz/sdk/
+Adcash	Adcash	Advertisement	com/adcash/mobileads/
+Adcenix	Adcenix	Advertisement	com/adcenix/
+AdColony	AdColony	Advertisement	com/adcolony/|com/jirbo/adcolony/
+Add Apt Tr	Add Apt Tr		com/intentsoftware/addapptr/
+AdFalcon	AdFalcon	Advertisement	com/noqoush/adfalcon/android/sdk/
+AdFit (Daum)	AdFit (Daum)		com/kakao/adfit/
+Adform	Adform		com/adform/sdk/
+Adfurikun	Adfurikun	Advertisement	com/glossomads/sdk/|jp/tjkapp/adfurikunsdk/
+AdGateMedia	AdGateMedia	Advertisement	com/adgatemedia/
+AdGem	AdGem	Advertisement	com/adgem/android/
+Adincube	Adincube		com/adincube/sdk/
+Adjoe	Adjoe	Advertisement	io/adjoe/protection/|io/adjoe/sdk/
+Adjust	Adjust	Analytics	com/adjust/android/sdk/|com/adjust/sdk/
+Adjust Unbotify	Adjust Unbotify	Analytics	com/unbotify/mobile/sdk/
+ADLIB	ADLIB		com/mocoplex/adlib/
+AdLocus	AdLocus	Profiling,Identification,Advertisement,Location	com/adlocus/
+AdMarvel	AdMarvel	Advertisement	com/admarvel/
+Admitad	Admitad	Advertisement	ru/tachos/admitadstatisticsdk/
+Admixer	Admixer	Advertisement	com/admixer/|net/admixer/sdk/
+Admost	Admost	Advertisement	admost/adserver/|admost/sdk/
+AdMuing	AdMuing	Advertisement	com/admuing/danmaku/
+Adobe Experience Cloud	Adobe Experience Cloud		com/adobe/marketing/mobile/
+Adot	Adot		com/adotmob/
+adPOPcorn	adPOPcorn	Advertisement	com/igaworks/adpopcorn/|com/igaworks/ssp/
+AdsWizz	AdsWizz		/adswizz/
+AdTiming	AdTiming	Advertisement	com/adtiming/|com/aiming/mdt/
+AdTrial	AdTrial	Advertisement	com/adtrial/sdk/
+AerServ	AerServ	Advertisement	com/aerserv/sdk/
+Airpush	Airpush	Advertisement	com/airpush/
+Akamai MAP	Akamai MAP	Analytics	com/akamai/android/sdk/AkaMap
+Alimama (formerly AdsMogo)	Alimama (formerly AdsMogo)	Advertisement	com/adsmogo/|com/alimama/
+Alohalytics	Alohalytics	Analytics	org/alohalytics/
+Alooma	Alooma	Analytics	com/github/aloomaio/androidsdk/
+Alphonso	Alphonso	Analytics	tv/alphonso/service/
+Altamob	Altamob	Advertisement	com/altamob/sdk/
+AltBeacon	AltBeacon		com/altbeacon/beacon/|org/altbeacon/beacon/|org/altbeacon/bluetooth/
+Amazon Advertisement	Amazon Advertisement		com/amazon/device/ads/
+Amazon Analytics (Amazon insights)	Amazon Analytics (Amazon insights)	Analytics	com/amazon/insights/|com/amazonaws/mobileconnectors/amazonmobileanalytics/|com/amazonaws/mobileconnectors/pinpoint/analytics/
+Amazon Mobile Analytics (Amplify)	Amazon Mobile Analytics (Amplify)	Analytics	com/amplifyframework/analytics/
+Amazon Mobile Associates	Amazon Mobile Associates		com/amazon/device/associates/
+AMoAd	AMoAd		com/amoad/
+Amobee	Amobee		com/amobee/
+Amplitude	Amplitude	Analytics,Profiling	com/amplitude/
+Anagog	Anagog	Analytics,Location	com/anagog/jedai/
+Analytics by NPAW (Youbora Suite)	Analytics by NPAW (Youbora Suite)	Analytics,Profiling,Location	com/npaw/youbora/
+Anvato (A Google Company)	Anvato (A Google Company)	Analytics,Profiling,Identification,Advertisement,Location	com/anvato/androidsdk/
+AnySDK	AnySDK	Analytics,Advertisement	com/anysdk/framework/AdsWrapper|com/anysdk/framework/AnalyticsWrapper
+AppAnalytics	AppAnalytics	Analytics	io/appanalytics/sdk/
+AppBrain	AppBrain		com/appbrain/
+Appcelerator Analytics	Appcelerator Analytics	Analytics	com/appcelerator/aps/|org/appcelerator/titanium/analytics/
+Appdynamics	Appdynamics	Analytics,Profiling	com/appdynamics/
+Applause	Applause	Crash reporting,Analytics	com/applause/android/
+AppLovin	AppLovin (MAX and SparkLabs)	Analytics,Profiling,Identification,Advertisement	com/applovin/
+AppMetrica	AppMetrica		com/yandex/metrica/
+AppMonet	AppMonet		com/monet/
+Appnext	Appnext		com/appnext/sdk/
+AppNexus	AppNexus		com/appnexus/opensdk/
+Appodeal	Appodeal		com/appodeal/ads/|com/appodealx/
+Appodeal Stack	Appodeal Stack	Analytics,Advertisement	com/explorestack/
+AppSee	AppSee	Analytics,Profiling,Identification	com/appsee/
+AppsFlyer	AppsFlyer	Analytics	com/appsflyer/
+AppsGeyser	AppsGeyser	Advertisement	com/appsgeyser/multiTabApp/VideoPlayerActivity|com/appsgeyser/sdk/
+Apptentive	Apptentive	Analytics	com/apptentive/
+Apptimize	Apptimize	Analytics	com/apptimize/
+AppVador	AppVador	Advertisement	com/appvador/ads/
+Apsalar	Apsalar	Analytics,Profiling,Advertisement	com/apsalar/sdk/
+Apteligent by VMWare (formerly Crittercism)	Apteligent by VMWare (formerly Crittercism)		com/crittercism/app/Crittercism
+Areametrics	Areametrics	Analytics	com/areametrics/areametricssdk/|com/areametrics/nosdkandroid/
+ATInternet	ATInternet	Analytics	com/atinternet/
+Audience Studio (Krux)	Audience Studio (Krux)	Analytics,Profiling	com/krux/androidsdk/
+Auditude	Auditude		com/auditude/ads/
+AutoNavi / Amap	AutoNavi / Amap	Location	com/amap/api/
+Axonix	Axonix		com/axonix/android/sdk/|com/mobclix/android/sdk/
+Backelite	Backelite	Analytics	com/backelite/android/|com/backelite/bkdroid/
+Baidu APPX	Baidu APPX		com/baidu/appx/
+Baidu Location	Baidu Location		com/baidu/location/
+Baidu Map	Baidu Map		com/baidu/mapapi/
+Baidu Maps	Baidu Maps		com/baidu/BaiduMap
+Baidu Mobile Ads	Baidu Mobile Ads		com/baidu/mobads/
+Baidu Mobile Stat	Baidu Mobile Stat	Analytics	com/baidu/mobstat/
+Baidu Navigation	Baidu Navigation		com/baidu/navi/
+Batch	Batch	Analytics,Profiling	com/batch/android/
+Bazaarvoice	Bazaarvoice	Analytics,Location	com/bazaarvoice/bvandroidsdk/
+BeaconsInSpace (Fysical)	BeaconsInSpace (Fysical)	Location	com/beaconsinspace/android/beacon/detector/
+Beintoo	Beintoo	Analytics,Profiling,Advertisement,Location	com/beintoo/nucleon/
+BidMachine	BidMachine	Advertisement	io/bidmachine/
+Bitly	Bitly		com/bitly/Bitly
+Blesh	Blesh	Location	com/blesh/sdk/
+Bluecats	Bluecats	Location	com/bluecats/sdk/
+BlueConic	BlueConic	Analytics	com/blueconic/
+BlueKai (acquired by Oracle)	BlueKai (acquired by Oracle)	Analytics	com/bluekai/sdk/
+Bolts	Bolts	Analytics	com/parse/bolts/
+Branch	Branch	Analytics	io/branch/
+Braze	Braze (formerly Appboy)	Analytics,Advertisement,Location	com/appboy/|com/braze/
+Brightcove	Brightcove		com/brightcove/
+Bugfender	Bugfender	Crash reporting,Analytics	com/bugfender/sdk/
+Bugly	Bugly		com/tencent/bugly/
+Button	Button	Analytics,Profiling,Identification	com/usebutton/sdk/
+BuzzAd Benefit	BuzzAd Benefit	Advertisement	com/buzzvil/
+CallDorado	CallDorado	Advertisement	com/calldorado/android/
+Carnival	Carnival	Analytics	com/carnival/sdk/|com/carnivalmobile/
+Carto (formerly Nutiteq)	Carto (formerly Nutiteq)	Advertisement,Location	com/carto/|com/nutiteq/
+Cauly	Cauly	Advertisement	com/cauly/android/ad/|com/fsn/cauly/|com/trid/tridad/
+Cedexis Radar	Cedexis Radar	Location	com/cedexis/
+Chartbeat	Chartbeat	Analytics	com/chartbeat/androidsdk/
+Chartboost	ChartBoost		com/chartboost/sdk/
+Cheetah Ads	Cheetah Ads		com/cmcm/
+Cifrasoft	Cifrasoft	Identification,Advertisement,Location	com/cifrasoft/
+CleverTap	CleverTap	Analytics,Profiling,Location	com/clevertap/
+Cloudmobi	Cloudmobi		com/cloudtech/
+Colocator	Colocator	Analytics	net/crowdconnected/androidcolocator/
+Comscore	ComScore	Analytics,Advertisement	com/comscore/
+Conversant	Conversant		com/conversantmedia/|com/greystripe/android/
+Conviva	Conviva		com/conviva/
+CoolaData	CoolaData	Analytics,Profiling	com/cooladata/android/
+Coulus Coelib	Coulus Coelib	Advertisement	coelib/c/couluslibrary/
+Countly	Countly	Analytics,Profiling	ly/count/android/
+Criteo	Criteo		com/criteo/
+Cuebiq	Cuebiq	Analytics,Location	com/cuebiq/cuebiqsdk/model/Collector|com/cuebiq/cuebiqsdk/receiver/CoverageReceiver
+deltaDNA	deltaDNA	Analytics	com/deltadna/
+Demdex	Demdex	Analytics	com/adobe/mobile/Analytics|com/adobe/mobile/Config/
+Didomi	Didomi	Analytics	io/didomi/sdk/
+Display	Display		io/display/
+DOV-E	DOV-E	Advertisement	com/dv/DVSDK
+Duapps	Duapps		com/duapps/
+Dynamic Yield	Dynamic Yield	Analytics	com/dynamicyield/
+Dynatrace	Dynatrace	Analytics	com/dynatrace/agent/|com/dynatrace/android/app/|com/dynatrace/tools/
+Emarsys Predict	Emarsys Predict		com/emarsys/predict/
+Enhance	Enhance		co/enhance/Enhance
+Ensighten	Ensighten	Analytics	com/ensighten/
+Esri ArcGIS	Esri ArcGIS	Location	com/esri/arcgisruntime/
+Estimote	Estimote	Analytics,Location	com/estimote/
+Eulerian	Eulerian	Analytics	com/eulerian/android/sdk/
+ExactTarget	ExactTarget	Analytics	com/exacttarget/
+Exponea	Exponea	Analytics	com/exponea/sdk/|com/infinario/android/infinariosdk/|com/sygic/aura/
+Meta Ads	Facebook Ads	Advertisement	com/facebook/ads/
+Meta	Facebook Analytics	Analytics	com/facebook/CampaignTrackingReceiver|com/facebook/appevents/|com/facebook/core/|com/facebook/marketing/
+Meta Ads	Facebook Audience	Analytics	com/facebook/audiencenetwork/
+Meta	Facebook Login	Identification	com/facebook/login/
+Meta	Facebook Notifications		com/facebook/notifications/
+Meta	Facebook Places		com/facebook/places/
+Meta	Facebook Share		com/facebook/share/
+Factual	Factual		com/factual/Factual|com/factual/engine/
+FidZup	FidZup	Analytics	com/fidzup/
+Fiksu	Fiksu		com/fiksu/asotracking/
+fineboost	fineboost	Analytics,Advertisement	com/fineboost/
+Flowsense	Flowsense	Analytics,Profiling,Location	com/flowsense/flowsensesdk/
+Flurry	Flurry	Advertisement,Analytics	com/flurry/
+FLUZO	FLUZO	Analytics	com/fluzo/sdk/
+flymob	flymob		com/flymob/sdk/
+FollowAnalytics	FollowAnalytics		com/followanalytics/
+Footmarks	Footmarks	Location	com/footmarks/footmarkssdkm2/
+Foresee	Foresee	Analytics	com/foresee/sdk/ForeSee
+FreeWheel	FreeWheel	Advertisement	tv/freewheel/ad/
+fullstory	fullstory	Analytics	com/fullstory/FS|com/fullstory/FSSessionData|com/fullstory/instrumentation/|com/fullstory/jni/|com/fullstory/rust/|com/fullstory/util/
+Fyber	Fyber	Advertisement	com/fyber/
+Fyber SponsorPay	Fyber SponsorPay		com/sponsorpay/
+GameAnalytics	GameAnalytics	Analytics,Profiling	com/gameanalytics/sdk/
+Gemius HeatMap	Gemius HeatMap		com/gemius/sdk/
+Geniee	Geniee	Advertisement	jp/co/geniee/gnadsdk/
+Gimbal	Gimbal		com/gimbal/android/
+GIPHY Analytics	GIPHY Analytics	Analytics	com/giphy/sdk/analytics/|com/giphy/sdk/tracking/
+Glispa Connect (Formerly Avocarrot)	Glispa Connect (Formerly Avocarrot)		com/avocarrot/sdk/
+Glympse	Glympse	Location	com/glympse/android/
+GOM Factory AdPie	GOM Factory AdPie	Advertisement	com/gomfactory/adpie/
+Google Ads	Google AdMob	Advertisement	com/google/ads/|com/google/android/ads/|com/google/android/gms/admob/|com/google/android/gms/ads/AdActivity|com/google/android/gms/ads/AdRequest|com/google/android/gms/ads/AdView|com/google/android/gms/ads/doubleclick/|com/google/android/gms/ads/mediation/|com/google/firebase/firebase_ads/|com/google/unity/ads/
+Google Analytics	Google Analytics	Analytics	com/google/analytics/|com/google/android/apps/analytics/|com/google/android/gms/analytics/
+Google Analytics Plugin (Cordova)	Google Analytics Plugin (Cordova)	Analytics	com/danielcwilson/plugins/analytics/
+Google Analytics	Google Firebase Analytics	Analytics	com/google/android/gms/measurement/|com/google/firebase/analytics/FirebaseAnalytics|com/google/firebase/firebase_analytics/
+Google Tag Manager	Google Tag Manager	Analytics	com/google/android/gms/tagmanager/|com/google/tagmanager/
+GPShopper	GPShopper	Analytics	com/gpshopper/
+Heap	Heap	Analytics	com/heapanalytics/
+HelpShift	HelpShift		com/helpshift/
+Herow	Herow	Analytics,Profiling,Location	com/connecthings/herow/
+Heyzap (bought by Fyber)	Heyzap (bought by Fyber)		com/heyzap/mediation/|com/heyzap/sdk/ads/
+Houndify	Houndify	Identification,Location	com/hound/
+Huawei Mobile Services (HMS) Core	Huawei Mobile Services (HMS) Core	Analytics,Advertisement,Location	com/huawei/agconnect/|com/huawei/hms/analytics/|com/huawei/hms/flutter/analytics/|com/huawei/hms/location/|com/huawei/hms/plugin/ads/|com/huawei/hms/plugin/analytics/|com/huawei/hms/support/api/push/|com/huawei/updatesdk/
+Huq Sourcekit	Huq Sourcekit	Analytics,Location	io/huq/sourcekit/
+HyperTrack	HyperTrack	Location	com/hypertrack/|com/hypertracklive/|io/hypertrack/
+HyprMX	HyprMX	Advertisement	com/hyprmx/android/sdk/
+IAB Open Measurement	IAB Open Measurement	Identification,Advertisement	com/iab/omid/library/|com/prime31/IAB/|com/prime31/util/IabHelperImpl
+IBM Digital Analytics	IBM Digital Analytics	Analytics	com/digitalanalytics/
+IBM Mobile Marketing (Acoustic)	IBM Mobile Marketing (Acoustic)	Analytics,Advertisement	co/acoustic/mobile/push/sdk/|com/ibm/mce/sdk/|com/xtify/android/sdk/|com/xtify/mce/sdk/
+In Loco	In Loco		com/inlocomedia/android/
+IndoorAtlas	IndoorAtlas	Analytics,Location	com/indooratlas/android/sdk/
+INFOnline	INFOnline		de/infonline/
+InMarket	InMarket		com/inmarket/
+InMobi	Inmobi		com/inmobi/|in/inmobi/
+Inneractive	Inneractive	Advertisement	com/inneractive/api/ads/
+Inrix	Inrix		com/inrix/sdk/
+Insider	Insider	Analytics	com/useinsider/insider/
+Instreamatic (Adman)	Instreamatic (Adman)	Analytics,Advertisement	com/instreamatic/
+Integral Ad Science	Integral Ad Science		com/integralads/avid/library/
+IPQualityScore	IPQualityScore	Profiling,Location	com/ipqualityscore/
+IQzone	IQzone	Advertisement	com/iqzone/
+ironSource	ironSource	Analytics	com/ironsource/
+Janrain	Janrain	Identification	com/janrain/android/|com/janrain/android/capture/|com/janrain/android/engage/
+JiGuang Aurora Mobile JPush	JiGuang Aurora Mobile JPush	Analytics	cn/jpush/android/
+Jumio	Jumio	Identification	com/jumio/MobileSDK
+JumpTap	JumpTap	Advertisement	com/jumptap/adtag/
+JW Player	JW Player		com/longtailvideo/jwplayer/
+Keen	Keen	Analytics	io/keen/client/
+KIDOZ	KIDOZ	Advertisement	com/kidoz/sdk/
+Kiip	Kiip	Advertisement	me/kiip/sdk/
+Kissmetrics	Kissmetrics	Analytics	com/kissmetrics/
+Kochava	Kochava	Analytics,Profiling,Advertisement	/kochavaccpa/|com/kochava/android/tracker/|com/kochava/base/
+Kontakt	Kontakt	Analytics	com/kontakt/sdk/android/
+LeanPlum	LeanPlum	Analytics,Profiling,Location	com/leanplum/
+Lenddo	Lenddo	Analytics,Identification,Location	com/lenddo/mobile/
+Ligatus	Ligatus		/LigatusManager|/LigatusViewClient|com/ligatus/android/adframework/
+Lisnr	Lisnr	Analytics	com/lisnr/
+Localytics	Localytics	Analytics,Profiling	com/localytics/android/|com/localytics/androidx/|com/localytics/react/
+Locuslabs	Locuslabs		com/locuslabs/sdk/
+Loggly	Loggly	Analytics	com/github/tony19/loggly/|com/github/tony19/timber/loggly/|com/visiware/sync2ad/logger/loggly/
+LoopMe	LoopMe	Advertisement	com/loopme/
+LotaData	LotaData	Analytics,Profiling,Location	com/lotadata/moments/
+Lotame	Lotame		com/lotame/android/
+MAdvertise	MAdvertise		com/mngads/|com/mngads/sdk/|com/mngads/views/
+Mail.ru	Mail.ru		ru/mail/mrgservice/advertising/|ru/mail/mrgservice/analytics/
+maio by i-mobile	maio by i-mobile		jp/maio/sdk/
+Mapbox	Mapbox		com/mapbox/android/telemetry/|com/mapbox/mapboxsdk/maps/TelemetryDefinition|com/mapbox/mapboxsdk/module/telemetry/
+Marketo (an Adobe Company)	Marketo (an Adobe Company)	Analytics	com/marketo/
+Matomo (Piwik)	Matomo (Piwik)	Analytics	org/matomo/|org/piwik/|org/piwik/mobile/
+MDOTM	MDOTM	Advertisement	com/mdotm/android/
+mediba	mediba	Advertisement	com/mediba/jp/|mediba/ad/sdk/android/openx/
+Metaps	Metaps	Advertisement	com/metaps/
+Metrics	Metrics	Analytics	com/codahale/metrics/
+Microsoft Visual Studio App Center Analytics	Microsoft Visual Studio App Center Analytics	Analytics	com/microsoft/appcenter/analytics/|com/microsoft/azure/mobile/analytics/
+Millennial Media	Millennial Media		com/millennialmedia/
+Mintegral	Mintegral	Analytics,Advertisement	com/mbridge/msdk/|com/mintegral/
+Mixpanel	MixPanel	Analytics	com/mixpanel/
+Moat	Moat	Analytics,Advertisement	com/moat/analytics/mobile/
+MobFox	MobFox	Analytics,Profiling,Advertisement	com/adsdk/sdk/|com/mobfox/
+Mobile Engagement	Mobile Engagement	Analytics	com/microsoft/azure/engagement/|com/ubikod/capptain/
+MobPower	MobPower	Advertisement	com/mobpower/
+Mobvista	Mobvista	Analytics,Profiling	com/mobvista/
+MOCA	MOCA	Analytics,Profiling,Location	com/innoquant/moca/
+MoEngage	MoEngage	Analytics	com/moengage/
+Moodmedia	Moodmedia	Advertisement,Location	com/moodmedia/
+Mopinion	Mopinion	Analytics,Profiling	com/mopinion/mopinionsdk/
+Mozilla Telemetry	Mozilla Telemetry		mozilla/telemetry/glean/|org/mozilla/fenix/GleanMetrics|org/mozilla/fenix/components/metrics/|org/mozilla/gecko/telemetry/|org/mozilla/telemetry/
+mParticle	mParticle	Analytics	com/mparticle/
+myTarget	myTarget	Advertisement	com/my/target/
+myTracker	myTracker		com/my/tracker/
+NativeX	NativeX		com/nativex/
+nend	nend	Advertisement	net/nend/android/|net/nend/unity/
+New Relic	New Relic	Analytics	com/newrelic/agent/|com/newrelic/mobile/
+Nexage	Nexage		com/nexage/android/|org/nexage/
+Nielsen	Nielsen	Analytics	com/nielsen/app/
+OfferToro	OfferToro	Advertisement	com/offertoro/sdk/
+Ogury Presage	Ogury Presage		io/presage/
+Omniture	Omniture	Analytics,Profiling	com/adobe/adms/measurement/|com/omniture/
+OneAudience	OneAudience	Analytics,Profiling	com/oneaudience/sdk/
+OneSignal	OneSignal		com/onesignal/
+Ooyala	Ooyala	Advertisement	com/ooyala/
+OpenBack	OpenBack		com/openback/
+OpenLocate	OpenLocate	Location	com/openlocate/|com/safegraph/
+Opensignal	Opensignal	Analytics,Location	com/opensignal/datacollection/
+OpenTelemetry (OpenCensus, OpenTracing)	OpenTelemetry (OpenCensus, OpenTracing)	Analytics	io/opencensus/|io/opentelemetry/
+OpenX	OpenX	Analytics,Advertisement,Location	com/openx/android_sdk_openx/|com/openx/view/plugplay/
+Optimizely	Optimizely	Analytics	com/optimizely/
+OtherLevels	OtherLevels		com/otherlevels/
+OutBrain	OutBrain		com/outbrain/
+OzTAM	OzTAM	Analytics	au/com/oztam/
+TikTok Ads	Pangle	Advertisement	com/bytedance/sdk/openadsdk/|com/pangle/global/
+Parse.ly	Parse.ly	Analytics	com/parsely/parselyandroid/
+Pendo	Pendo	Analytics	sdk/insert/io/|sdk/pendo/io/
+Persona.ly	Persona.ly		ly/persona/sdk/
+Pilgrim by Foursquare	Pilgrim by Foursquare	Location	com/foursquare/pilgrim/|com/foursquare/pilgrimsdk/android/
+Pincrux	Pincrux	Advertisement	com/pincrux/
+PingStart	PingStart	Advertisement	com/pingstart/adsdk/
+Placed	Placed		com/placed/client/
+Placer	Placer	Analytics,Profiling,Location	com/placer/client/Placer
+PlaytestCloud Event Tracking	PlaytestCloud Event Tracking	Analytics	com/playtestcloud/Analytics
+Plexure	Plexure	Analytics	co/vmob/sdk/
+Point Inside	Point Inside	Analytics,Location	com/pointinside/
+POKKT	POKKT	Advertisement	com/pokkt/sdk/
+Pollfish	Pollfish	Profiling	com/pollfish/
+Prebid Mobile	Prebid Mobile	Advertisement	org/prebid/mobile/
+PredicIO	PredicIO	Identification,Location,Analytics,Advertisement	com/telescope/android/|io/predic/tracker/
+Proximi.io	Proximi.io	Analytics,Location	io/proximi/proximiiolibrary/
+PubMatic	PubMatic	Advertisement	com/pubmatic/sdk/
+PubNative	PubNative	Advertisement	net/pubnative/
+Pusher	Pusher		com/pusher/client/
+PushSpring	PushSpring		com/pushspring/sdk/PushSpring
+Pushwoosh	Pushwoosh		com/pushwoosh/
+Pyze	Pyze	Analytics	com/pyze/
+Qualtrics	Qualtrics		com/qualtrics/digital/
+Quantcast	Quantcast	Analytics,Profiling	com/quantcast/measurement/service/
+Radar	Radar		io/radar/sdk/Radar
+Radius Networks	Radius Networks	Analytics	com/radiusnetworks/
+Raygun	Raygun	Crash reporting,Analytics	com/mindscapehq/android/raygun4android/
+Receptiv (formerly Mediabrix)	Receptiv (formerly Mediabrix)	Advertisement	com/mediabrix/android/
+Repro	Repro	Analytics	io/repro/android/
+Retency	Retency	Analytics	com/retency/sdk/android/
+Reveal Mobile	Reveal Mobile	Analytics,Location	com/stepleaderdigital/reveal/
+Revmob	Revmob	Advertisement	com/revmob/ads/
+RjFun	RjFun	Advertisement	com/rjfun/cordova/ad/|com/rjfun/cordova/admob/
+Roximity	Roximity	Location	com/roximity/sdk/
+Rubicon Project	Rubicon Project	Analytics	com/rfm/sdk/
+S4M	S4M	Analytics	/S4MAnalytic|com/sam4mobile/
+Salesforce Marketing Cloud	Salesforce Marketing Cloud		com/salesforce/marketingcloud/
+SAP CDC (Gigya)	SAP CDC (Gigya)	Analytics	com/gigya/
+Scandit	Scandit	Analytics	com/scandit/
+Schibsted	Schibsted		/schibsted/
+ScoreLoop	ScoreLoop		com/scoreloop/client/android/
+Segment	Segment	Analytics,Profiling	com/segment/analytics/
+Sense360	Sense360	Analytics,Location	com/sense360/android/
+Sensoro	Sensoro		com/sensoro/beacon/kit/|com/sensoro/cloud/
+Sensors Analytics	Sensors Analytics	Analytics	com/sensorsdata/analytics/android/sdk/
+Sentiance	Sentiance		com/sentiance/sdk/
+ShallWeAD	ShallWeAD		com/co/shallwead/sdk/|com/jm/co/shallwead/sdk/
+Shopkick	Shopkick	Analytics	com/shopkick/fetchers/|com/shopkick/sdk/api/
+Signal360	Signal360	Analytics	com/rnsignal360/|com/signal360/sdk/core/|com/sonicnotify/sdk/core/
+SignalFrame	SignalFrame	Location	com/wirelessregistry/observersdk/
+SilverPush	SilverPush	Analytics	com/silverpush/
+Singlespot	Singlespot	Analytics	com/sptproximitykit/
+Singular	Singular	Analytics	com/singular/sdk/
+Sizmek	Sizmek	Analytics	/sizmek/
+SK planet Tad	SK planet Tad	Advertisement	com/skplanet/tad/
+Smaato	Smaato		com/smaato/
+Smart	Smart		com/smartadserver/
+SmartLook	SmartLook	Profiling,Location	com/smartlook/sdk/smartlook/
+Snap Ad Kit	Snap Ad Kit	Advertisement	com/snap/adkit/|com/snap/appadskit/
+Snapchat Login Kit	Snapchat Login Kit	Identification	com/snapchat/kit/sdk/SnapLogin
+Snowplow	Snowplow	Analytics	com/snowplowanalytics/
+Solar2D (Corona)	Solar2D (Corona)	Analytics,Advertisement	com/ansca/corona/
+Soomla	Soomla		com/soomla/
+Split	Split	Analytics	io/split/android/
+Splunk MINT	Splunk MINT	Analytics	com/splunk/mint/
+Square Metrics	Square Metrics		com/beaconinside/proximitysdk/ProximityService
+Startapp	Startapp	Analytics,Advertisement	com/startapp/
+SuperAwesome	SuperAwesome	Advertisement	tv/superawesome/lib/|tv/superawesome/sdk/
+Supersonic Ads	Supersonic Ads		com/supersonic/adapters/supersonicads/|com/supersonicads/sdk/
+Swirl	Swirl		com/swirl/
+Swrve	Swrve	Analytics,Profiling,Location	com/swrve/sdk/
+Sync2Ad	Sync2Ad	Analytics	com/visiware/sync2ad/dmp/
+Synerise	Synerise	Profiling,Identification,Advertisement	com/synerise/sdk/
+Taboola	Taboola		com/taboola/
+TagCommander (Commanders Act.)	TagCommander (Commanders Act.)	Analytics	com/tagcommander/
+TalkingData	TalkingData	Analytics,Advertisement	com/apptalkingdata/push/|com/gametalkingdata/push/|com/talkingdata/adtracking/|com/talkingdata/appanalytics/|com/talkingdata/sdk/|com/tendcloud/appcpa/|com/tendcloud/tenddata/
+Tamoco	Tamoco	Location,Analytics	com/tamoco/sdk/
+Tapdaq	Tapdaq	Advertisement	com/tapdaq/adapters/|com/tapdaq/sdk/
+Tapjoy	Tapjoy		com/tapjoy/
+Taplytics	Taplytics	Analytics,Advertisement	com/taplytics/sdk/
+Tappx	Tappx	Advertisement	com/tappx/sdk/android/
+TapResearch	TapResearch	Analytics,Profiling	com/tapr/helpers/|com/tapr/internal/|com/tapr/sdk/
+Tapstream	Tapstream	Analytics	com/tapstream/sdk/
+Teads	Teads	Advertisement	teads/tv/|tv/teads/
+Tealeaf	Tealeaf	Analytics	com/tl/uic/Tealeaf
+Tealium	Tealium	Analytics	/tealium/
+Teemo	Teemo	Analytics	com/databerries/|com/geolocstation/
+TeleQuid	TeleQuid		com/telequid/
+Tencent Map LBS	Tencent Map LBS		com/tencent/lbs/
+Tencent MobWin	Tencent MobWin		com/tencent/mobwin/
+Tencent MTA	Tencent MTA	Analytics	com/tencent/mta/
+Tencent Stats	Tencent Stats	Analytics	com/tencent/stat/|com/tencent/wxop/stat/
+Tencent Weiyun	Tencent Weiyun		com/tencent/weiyun/
+Tenjin	Tenjin	Analytics	com/tenjin/android/
+ThinkingData Analytics	ThinkingData Analytics	Analytics,Identification	cn/thinkingdata/
+Tinder Analytics	Tinder Analytics	Analytics	com/tinder/ads/|com/tinder/analytics/
+TNK Factory	TNK Factory	Advertisement	com/tnkfactory/ad/
+Treasure Data	Treasure Data	Analytics,Profiling	com/treasuredata/
+Tune	Tune	Analytics	com/mobileapptracker/|com/tune/
+Tutela	Tutela		com/tutelatechnologies/sdk/
+Tutucloud	Tutucloud		org/lasque/tusdk/core/|org/lasque/tusdkpulse/core/
+Twine Data	Twine Data		com/twine/sdk/
+Twitter MoPub	Twitter MoPub	Analytics,Advertisement	com/mopub/
+Uber Analytics	Uber Analytics	Analytics	com/ubercab/analytics/|com/ubercab/client/core/analytics/|com/ubercab/library/metrics/analytics/
+Umeng Analytics	Umeng Analytics		com/umeng/analytics/
+Umeng Feedback	Umeng Feedback		com/umeng/fb/
+Unacast Pure	Unacast Pure	Location	com/pure/internal/|com/pure/sdk/
+Unity Ads	Unity3d Ads	Advertisement	com/unity3d/ads/|com/unity3d/services/
+Upsight	Upsight	Analytics,Profiling,Advertisement	com/upsight/android/
+Urbanairship	Urbanairship		com/urbanairship/
+UserExperior	UserExperior	Crash reporting,Analytics,Profiling,Location	com/userexperior/
+UXCam	UXCam	Analytics,Profiling	com/uxcam/
+Vdopia	Vdopia	Advertisement	com/vdopia/ads/|com/vdopia/client/android/
+Vectaury	Vectaury	Analytics,Profiling,Location	io/vectaury/
+Veloxity	Veloxity	Advertisement	net/veloxity/
+Verizon Ads	Verizon Ads	Analytics,Profiling,Identification,Advertisement,Location	com/oath/mobile/|com/verizon/ads/|com/verizondigitalmedia/mobile/
+Verve	Verve	Advertisement	com/vervewireless/advert/
+Virgo Mobile	Virgo Mobile	Advertisement	com/virgo/ads/
+VKontakte SDK	VKontakte SDK	Identification	com/vk/api/sdk/|com/vk/sdk/
+Vpon	Vpon	Analytics,Profiling,Advertisement	com/vpadn/ads/|com/vpadn/analytics/|com/vpadn/widget/|com/vpon/ads/
+Vungle	Vungle	Advertisement	com/vungle/publisher/|com/vungle/warren/
+Weborama	Weborama	Analytics	com/weborama/
+Webtrekk	Webtrekk	Analytics	com/webtrekk/webtrekksdk/
+Webtrends	Webtrends	Analytics	com/webtrends/mobile/analytics/|com/webtrends/mobile/android/
+WeChat Location	WeChat Location		com/tencent/map/geolocation/|com/tencent/mm/plugin/location/|com/tencent/mm/plugin/location_google/|com/tencent/mm/plugin/location_soso/
+Widespace	Widespace		com/widespace/
+Wootric	Wootric	Analytics	com/wootric/androidsdk/
+X-Mode	X-Mode	Analytics,Location	io/mysdk/|io/xmode/BcnConfig|io/xmode/locationsdk/
+Yandex Ad	Yandex Ad	Advertisement	com/yandex/mobile/ads/
+Yinzcam Sobek	Yinzcam Sobek	Analytics,Advertisement,Location	com/yinzcam/sobek/
+Yoadx	Yoadx	Advertisement	com/yoadx/yoadx/
+YOC VIS.X	YOC VIS.X	Advertisement	com/yoc/visx/
+YouAppi	YouAppi		com/youappi/sdk/
+Yueying Crash SDK	Yueying Crash SDK	Crash reporting,Analytics	com/uc/crashsdk/|com/uc2/crashsdk/
+YuMe	YuMe	Advertisement	com/yume/android/
+Zapr	Zapr	Analytics,Advertisement,Location	com/redbricklane/zapr/
+Zendrive	Zendrive	Analytics,Profiling,Location	com/zendrive/sdk/
+Zoho Analytics	Zoho Analytics	Analytics	com/zoho/zanalytics/
