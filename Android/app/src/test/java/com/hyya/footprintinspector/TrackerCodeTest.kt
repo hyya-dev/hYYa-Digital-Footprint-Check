@@ -27,6 +27,12 @@ class TrackerCodeTest {
         assertEquals(setOf("Adjust"), scan(bytes))
     }
 
+    /** Meta's SDK in a shrunk app; React Native (also com/facebook) is not Meta tracking. */
+    @Test fun metaSdkButNotReactNative() {
+        assertEquals(setOf("Meta"), scan("Lcom/facebook/login/LoginManager;".toByteArray()))
+        assertTrue(scan("Lcom/facebook/react/ReactActivity; Lcom/facebook/imagepipeline/core/X;".toByteArray()).isEmpty())
+    }
+
     /** Google's ad-ID helper alone isn't AdMob. */
     @Test fun adIdHelperIsNotAds() {
         assertTrue(scan("Lcom/google/android/gms/ads/identifier/AdvertisingIdClient;".toByteArray()).isEmpty())

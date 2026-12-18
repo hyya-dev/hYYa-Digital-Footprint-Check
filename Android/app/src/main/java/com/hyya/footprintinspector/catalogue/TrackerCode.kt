@@ -26,7 +26,10 @@ object TrackerCode {
     private val sigs: Map<String, Sig> = linkedMapOf(
         "Google Ads" to Sig(listOf("Lcom/google/android/gms/ads/MobileAds;", "Lcom/google/android/gms/ads/AdView;"), listOf("googleads.g.doubleclick.net")),
         "Google Analytics" to Sig(listOf("Lcom/google/firebase/analytics/FirebaseAnalytics;", "Lcom/google/android/gms/measurement/AppMeasurement"), listOf("app-measurement.com")),
-        "Meta" to Sig(listOf("Lcom/facebook/appevents/")),
+        // Meta's SDK core, login and sharing log app events by default; apps that shrink their code keep these package
+        // names (found missing in an eSIM app, 19 Dec check against apkanalyzer). Not Fresco or React Native (com/facebook/react).
+        "Meta" to Sig(listOf("Lcom/facebook/appevents/", "Lcom/facebook/core/", "Lcom/facebook/login/", "Lcom/facebook/share/",
+            "Lcom/facebook/applinks/", "Lcom/facebook/gamingservices/")),
         "Meta Ads" to Sig(listOf("Lcom/facebook/ads/")),
         "AppsFlyer" to Sig(listOf("Lcom/appsflyer/"), listOf("appsflyer.com", "appsflyersdk.com")),
         "Adjust" to Sig(listOf("Lcom/adjust/sdk/"), listOf("app.adjust.com")),
