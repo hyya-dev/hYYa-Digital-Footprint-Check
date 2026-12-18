@@ -14,8 +14,8 @@ import java.io.ByteArrayInputStream
 class TrackerCodeTest {
     private fun scan(bytes: ByteArray) = mutableSetOf<String>().also { TrackerCode.search(ByteArrayInputStream(bytes), it) }
 
-    @Test fun findsClassNamesAndAddresses() {
-        val dex = "xx Lcom/appsflyer/AppsFlyerLib; yy https://app-measurement.com/a zz".toByteArray(Charsets.ISO_8859_1)
+    @Test fun findsClassNames() {
+        val dex = "xx Lcom/appsflyer/AppsFlyerLib; yy Lcom/google/firebase/analytics/FirebaseAnalytics; zz".toByteArray(Charsets.ISO_8859_1)
         assertEquals(setOf("AppsFlyer", "Google Analytics"), scan(dex))
     }
 
@@ -31,6 +31,11 @@ class TrackerCodeTest {
     @Test fun metaSdkButNotReactNative() {
         assertEquals(setOf("Meta"), scan("Lcom/facebook/login/LoginManager;".toByteArray()))
         assertTrue(scan("Lcom/facebook/react/ReactActivity; Lcom/facebook/imagepipeline/core/X;".toByteArray()).isEmpty())
+    }
+
+    /** Web addresses alone aren't code: Google's analytics carries the ad server's address (Galaxy Watch plugin, 19 Dec). */
+    @Test fun addressAloneIsNotAds() {
+        assertTrue(scan("https://googleads.g.doubleclick.net/x app-measurement.com".toByteArray()).isEmpty())
     }
 
     /** Google's ad-ID helper alone isn't AdMob. */

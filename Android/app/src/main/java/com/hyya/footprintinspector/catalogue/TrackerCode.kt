@@ -12,7 +12,7 @@ import java.util.zip.ZipFile
 /**
  * Tracker code inside a found sensitive app (owner, 19 Dec: "design it", after the S25 measurement in
  * internal/docs/TRACKER-CODE-DETECTION-MEASURE-2026-12-19.md). The app's own installed files are read on the device
- * and searched for each company's code names and its own web addresses; nothing is kept or sent. Only apps named in
+ * and searched for each company's code names (as Exodus Privacy does: web addresses gave false hits, 19 Dec); nothing is kept or sent. Only apps named in
  * `<queries>` are visible, so only the sensitive catalogue can be looked into.
  *
  * Finding code means the app CAN send that company data, not that it did. Apps that scramble their code can hide it,
@@ -20,41 +20,41 @@ import java.util.zip.ZipFile
  * addresses its own docs name.
  */
 object TrackerCode {
-    private class Sig(val classes: List<String>, val hosts: List<String> = emptyList())
+    private class Sig(val classes: List<String>)
 
     /** Company names match TrackerProfiles. Crash reporters are left out: they aren't tracking. */
     private val sigs: Map<String, Sig> = linkedMapOf(
-        "Google Ads" to Sig(listOf("Lcom/google/android/gms/ads/MobileAds;", "Lcom/google/android/gms/ads/AdView;"), listOf("googleads.g.doubleclick.net")),
-        "Google Analytics" to Sig(listOf("Lcom/google/firebase/analytics/FirebaseAnalytics;", "Lcom/google/android/gms/measurement/AppMeasurement"), listOf("app-measurement.com")),
+        "Google Ads" to Sig(listOf("Lcom/google/android/gms/ads/MobileAds;", "Lcom/google/android/gms/ads/AdView;")),
+        "Google Analytics" to Sig(listOf("Lcom/google/firebase/analytics/FirebaseAnalytics;", "Lcom/google/android/gms/measurement/AppMeasurement")),
         // Meta's SDK core, login and sharing log app events by default; apps that shrink their code keep these package
         // names (found missing in an eSIM app, 19 Dec check against apkanalyzer). Not Fresco or React Native (com/facebook/react).
         "Meta" to Sig(listOf("Lcom/facebook/appevents/", "Lcom/facebook/core/", "Lcom/facebook/login/", "Lcom/facebook/share/",
             "Lcom/facebook/applinks/", "Lcom/facebook/gamingservices/")),
         "Meta Ads" to Sig(listOf("Lcom/facebook/ads/")),
-        "AppsFlyer" to Sig(listOf("Lcom/appsflyer/"), listOf("appsflyer.com", "appsflyersdk.com")),
-        "Adjust" to Sig(listOf("Lcom/adjust/sdk/"), listOf("app.adjust.com")),
-        "AppLovin" to Sig(listOf("Lcom/applovin/"), listOf("applovin.com")),
-        "Unity Ads" to Sig(listOf("Lcom/unity3d/ads/"), listOf("unityads.unity3d.com")),
-        "ironSource" to Sig(listOf("Lcom/ironsource/"), listOf("ironsrc.mobi")),
+        "AppsFlyer" to Sig(listOf("Lcom/appsflyer/")),
+        "Adjust" to Sig(listOf("Lcom/adjust/sdk/")),
+        "AppLovin" to Sig(listOf("Lcom/applovin/")),
+        "Unity Ads" to Sig(listOf("Lcom/unity3d/ads/")),
+        "ironSource" to Sig(listOf("Lcom/ironsource/")),
         "Chartboost" to Sig(listOf("Lcom/chartboost/")),
         "Vungle" to Sig(listOf("Lcom/vungle/")),
         "InMobi" to Sig(listOf("Lcom/inmobi/")),
         "TikTok Ads" to Sig(listOf("Lcom/bytedance/sdk/openadsdk/")),
-        "Branch" to Sig(listOf("Lio/branch/referral/"), listOf("api2.branch.io")),
+        "Branch" to Sig(listOf("Lio/branch/referral/")),
         "Kochava" to Sig(listOf("Lcom/kochava/")),
         "Singular" to Sig(listOf("Lcom/singular/sdk/")),
         "OneSignal" to Sig(listOf("Lcom/onesignal/")),
-        "Amplitude" to Sig(listOf("Lcom/amplitude/"), listOf("api2.amplitude.com")),
-        "Mixpanel" to Sig(listOf("Lcom/mixpanel/"), listOf("api.mixpanel.com")),
-        "Segment" to Sig(listOf("Lcom/segment/analytics/"), listOf("api.segment.io")),
+        "Amplitude" to Sig(listOf("Lcom/amplitude/")),
+        "Mixpanel" to Sig(listOf("Lcom/mixpanel/")),
+        "Segment" to Sig(listOf("Lcom/segment/analytics/")),
         "Braze" to Sig(listOf("Lcom/braze/", "Lcom/appboy/")),
-        "Flurry" to Sig(listOf("Lcom/flurry/"), listOf("data.flurry.com")),
-        "Comscore" to Sig(listOf("Lcom/comscore/"), listOf("scorecardresearch.com")),
+        "Flurry" to Sig(listOf("Lcom/flurry/")),
+        "Comscore" to Sig(listOf("Lcom/comscore/")),
         "Smaato" to Sig(listOf("Lcom/smaato/")),
     )
 
     private val patterns: List<Pair<String, ByteArray>> =
-        sigs.flatMap { (co, s) -> (s.classes + s.hosts).map { co to it.toByteArray(Charsets.ISO_8859_1) } }
+        sigs.flatMap { (co, s) -> s.classes.map { co to it.toByteArray(Charsets.ISO_8859_1) } }
     private val longest = patterns.maxOf { it.second.size }
 
     /** Companies whose code is in the app's files, or null if they couldn't be read. Slow for big apps: call off the main thread. */
