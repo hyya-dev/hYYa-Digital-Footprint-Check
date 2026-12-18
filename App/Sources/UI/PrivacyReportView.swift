@@ -184,7 +184,7 @@ struct PrivacyReportView: View {
                 } else {
                     bullet("It covers only the last 7 days\(r.from.map { ", from \($0.formatted(date: .abbreviated, time: .omitted))" } ?? ""). Apps that send things when first installed, or only now and then, may not appear.")
                 }
-                bullet("It shows who an app talked to, not what it sent.")
+                bullet("It shows who an app talked to, not what it sent. Where a company publishes what its kit collects, each app below lists it.")
                 bullet("Sites are named by their address. We explain the ones we know; the rest are usually the app's own content.")
             }
         }
@@ -246,6 +246,41 @@ struct PrivacyReportView: View {
     }
 }
 
+/// One outside company and what it says its own kit collects, in plain words. A company that
+/// publishes nothing is named as such rather than guessed at.
+private struct CompanyGets: View {
+    let company: String
+    let tone: Tone
+
+    var body: some View {
+        let profile = TrackerProfile.of(company)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(Brand.brandUppercased("What \(company) says it collects"))
+                .font(.brand(.caption, .semibold)).tracking(1.1).foregroundStyle(Brand.textSubtle)
+                .fixedSize(horizontal: false, vertical: true)
+            if let profile, !profile.gets.isEmpty {
+                ForEach(profile.gets, id: \.self) { item in
+                    HStack(alignment: .firstTextBaseline, spacing: 8) {
+                        Circle().fill(tone.tint.opacity(0.8)).frame(width: 5, height: 5)
+                        Text(item.text).font(.brand(.subheadline)).foregroundStyle(Brand.ink).fixedSize(horizontal: false, vertical: true)
+                    }
+                }
+            }
+            if let note = profile?.note {
+                Text(note).font(.brand(.subheadline)).foregroundStyle(Brand.textMuted).fixedSize(horizontal: false, vertical: true)
+            } else if profile == nil || profile!.gets.isEmpty {
+                Text("\(company) doesn't publish what its kit collects, so we can't list it.")
+                    .font(.brand(.subheadline)).foregroundStyle(Brand.textMuted).fixedSize(horizontal: false, vertical: true)
+            }
+            if profile?.tracks == true {
+                Text("By its own account, this is used to track you across other companies' apps and websites.")
+                    .font(.brand(.footnote, .semibold)).foregroundStyle(Tone.alert.tint).fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .accessibilityElement(children: .combine)
+    }
+}
+
 /// One app, judged plainly: a verdict and why, what it used, and who it talked to, grouped by
 /// what each site is. Raw addresses sit behind a tap.
 private struct AppActivityCard: View {
@@ -255,7 +290,43 @@ private struct AppActivityCard: View {
     /// "Keep: I trust this" or Undo, for apps that shared with outside companies.
     var onKeep: ((Bool) -> Void)? = nil
     @State private var showSites = false
+    @State private var showAllCompanies = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    /// The companies to explain: the ones the app itself reached, or, for content, the trackers in it.
+    private var profiled: [String] {
+        switch app.verdict {
+        case .sharesOutside: app.outsideCompanies
+        case .contentTrackers: app.contentCompanies
+        default: []
+        }
+    }
+
+    /// The card's answer, first and largest.
+    private var headline: String {
+        let c = app.outsideCompanies
+        let who = c.count <= 2 ? c.joined(separator: " and ") : "\(c[0]), \(c[1]) and \(c.count - 2) more"
+        return "Sent data to \(who)"
+    }
+
+    /// Said once per card, where the question comes up: why the content itself can't be shown,
+    /// and where the exact answer lives.
+    private var cantSee: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Label {
+                Text("What was actually sent is encrypted. Apple's report records who an app contacted, never what it sent, so no app on your device can read it.")
+                    .fixedSize(horizontal: false, vertical: true)
+            } icon: { Image(systemName: "lock").foregroundStyle(Brand.textSubtle) }
+            if app.verdict == .sharesOutside {
+                Label {
+                    Text("To see what \(app.name) says it collects, open its App Store page and scroll to App Privacy. You can also ask the company for a copy of your data.")
+                        .fixedSize(horizontal: false, vertical: true)
+                } icon: { Image(systemName: "doc.text.magnifyingglass").foregroundStyle(Brand.textSubtle) }
+            }
+        }
+        .font(.brand(.footnote))
+        .foregroundStyle(Brand.textMuted)
+    }
 
     private var tone: Tone {
         if kept { return .context }
@@ -292,7 +363,26 @@ private struct AppActivityCard: View {
                 Text("Name worked out from the app's ID\(AppNames.maker(ofUnnamed: app.bundleID).map { ", made by \($0)" } ?? ""). It may look different on your Home Screen.")
                     .font(.brand(.footnote)).foregroundStyle(Brand.textSubtle).fixedSize(horizontal: false, vertical: true)
             }
-            Text(why).font(.brand(.subheadline)).foregroundStyle(Brand.textMuted).fixedSize(horizontal: false, vertical: true)
+            if app.verdict == .sharesOutside && !kept {
+                Text(headline)
+                    .font(.brand(.title3, .bold)).foregroundStyle(Tone.alert.tint)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityAddTraits(.isHeader)
+            } else {
+                Text(why).font(.brand(.subheadline)).foregroundStyle(Brand.textMuted).fixedSize(horizontal: false, vertical: true)
+            }
+            // What each outside company says it collects: the closest honest answer to "what did they get?".
+            ForEach(profiled.prefix(showAllCompanies ? profiled.count : 2), id: \.self) { company in
+                CompanyGets(company: company, tone: tone)
+            }
+            if profiled.count > 2 {
+                Button(showAllCompanies ? "Show fewer companies" : "Show \(profiled.count - 2) more \(profiled.count - 2 == 1 ? "company" : "companies")") {
+                    withAnimation(reduceMotion ? nil : .snappy) { showAllCompanies.toggle() }
+                    Haptics.selection()
+                }
+                .font(.brand(.footnote, .semibold)).foregroundStyle(Brand.sand)
+            }
+            if !profiled.isEmpty { cantSee }
             if app.verdict == .contentTrackers {
                 Text("Turn on Settings › Apps › Mail › Privacy Protection to block email trackers.")
                     .font(.brand(.footnote)).foregroundStyle(Tone.fix.tint).fixedSize(horizontal: false, vertical: true)
@@ -304,6 +394,10 @@ private struct AppActivityCard: View {
                     ForEach(app.sortedUses, id: \.0) { kind, count in
                         ToneBadge(text: count > 1 ? "\(kind.title) ×\(count)" : kind.title, symbol: kind.symbol, tone: .explain)
                     }
+                }
+                if app.verdict == .sharesOutside, let first = app.outsideCompanies.first {
+                    Text("The report can't show whether any of this went to \(app.outsideCompanies.count == 1 ? first : "these companies").")
+                        .font(.brand(.footnote)).foregroundStyle(Brand.textSubtle).fixedSize(horizontal: false, vertical: true)
                 }
             }
             if !app.sites.isEmpty {
