@@ -2,603 +2,603 @@
   {
     "code": "af",
     "line": "• Kyk binne-in die sensitiewe programme wat op jou toestel gevind is: sien watter advertensie- en analise-maatskappye se kode ingebou is, en wat daardie kode na bewering insamel. Die Tracker-skerm verduidelik nou wat programme kan stuur en waar om te kyk.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built in, and what that code allegedly collects. The Tracker screen now explains what apps can send and where to look.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built-in, and what that code reportedly collects. The Tracker screen now explains what apps can send and where to look.",
     "reading": "ADVICE",
-    "why": "The translation closely mirrors the approved English text. It does not claim to scan all apps, does not frame the findings as malware/infection, keeps 'Tracker' as the screen name, and correctly refers to what apps can send rather than what was actually sent."
+    "why": "The translation closely mirrors the approved English text. It does not claim to scan all apps, does not refer to malware/spyware/vulnerabilities, preserves the name 'Tracker', and specifies what code is said to collect and what apps can send rather than what was actually sent."
   },
   {
     "code": "am",
-    "line": "• በመሣሪያዎ ላይ የተገኙትን ሚስጥራዊ መተግበሪያዎች ውስጣዊ ክፍል ይመልከቱ፦ የትኞቹ የማስታወቂያ እና የትንታኔ ኩባንያዎች ኮድ በውስጣቸው እንደተካተተ እና ያ ኮድ ምን ሊሰበስብ እንደሚችል ይወቁ። አሁን የTracker ማያ ገጽ መተግበሪያዎች ምን ሊልኩ እንደሚችሉ እና የት መፈተሽ እንዳለብዎት ያብራራል።",
-    "backTranslation": "Look inside the sensitive apps found on your device: find out which advertising and analytics companies' code is included in them and what that code could collect. Now the Tracker screen explains what apps can send and where you need to check.",
+    "line": "• በመሣሪያዎ ላይ የተገኙትን ጥንቃቄ የሚሹ መተግበሪያዎች ውስጣዊ ክፍል ይመልከቱ፦ የትኞቹ የማስታወቂያ እና የትንታኔ ኩባንያዎች ኮድ በውስጣቸው እንደተካተተ እና ያ ኮድ ምን ሊሰበስብ እንደሚችል ይወቁ። አሁን የTracker ማያ ገጽ መተግበሪያዎች ምን ሊልኩ እንደሚችሉ እና የት መፈተሽ እንዳለብዎት ያብራራል።",
+    "backTranslation": "• Look inside the sensitive apps found on your device: find out which advertising and analytics companies' code is included in them and what that code could collect. Now the Tracker screen explains what apps could send and where you should check.",
     "reading": "ADVICE",
-    "why": "The Amharic translation faithfully conveys the approved text without claiming to scan all apps, detect malware or spyware, or track what was actually sent. 'Tracker' is preserved and 'sensitive' is rendered accurately as 'ሚስጥራዊ'."
+    "why": "The Amharic translation faithfully conveys the approved English text. 'ጥንቃቄ የሚሹ' correctly translates 'sensitive' (requiring care/caution) without implying vulnerability or malware, 'Tracker' remains untranslated as required, and there are no claims of scanning all apps, malware detection, or showing what apps actually sent."
   },
   {
     "code": "ar",
     "line": "• اطّلع على تفاصيل التطبيقات الحساسة التي تم العثور عليها في جهازك: تعرّف على الشركات الإعلانية والتحليلية المدمجة برمجياتها داخل التطبيق، وما يُذكر أن تلك البرمجيات تجمعه. تشرح شاشة Tracker الآن ما يمكن للتطبيقات إرساله ومكان التحقق من ذلك.",
-    "backTranslation": "• View the details of sensitive apps found on your device: learn about the advertising and analytics companies whose software is built inside the app, and what that software is reported to collect. The Tracker screen now explains what apps can send and where to check that.",
+    "backTranslation": "• Look into the details of the sensitive apps found on your device: learn about the advertising and analytics companies whose software is integrated within the app, and what that software is reported to collect. The Tracker screen now explains what apps can send and where to check that.",
     "reading": "ADVICE",
-    "why": "The Arabic text closely mirrors the approved English line without claiming to scan all apps, detect malware/viruses, or monitor actual transmissions. 'Tracker' remains untranslated as required, and 'الحساسة' correctly conveys 'sensitive'."
+    "why": "The Arabic text closely tracks the approved English source without introducing claims of scanning all apps, malware/spyware detection, actual data transmission, or mistranslating 'sensitive' or 'Tracker'."
   },
   {
     "code": "az-AZ",
     "line": "• Cihazınızda tapılan həssas tətbiqlərin daxilinə baxın: hansı reklam və analitika şirkətlərinin kodunun daxil edildiyini və həmin kodun nə topladığı bildirildiyini görün. İndi Tracker ekranı tətbiqlərin nələr göndərə biləcəyini və hara yoxlamaq lazım olduğunu izah edir.",
-    "backTranslation": "Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is included and what that code is reported to collect. Now the Tracker screen explains what apps can send and where to check.",
+    "backTranslation": "Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is included and what that code is reported to collect. Now the Tracker screen explains what apps can send and where it is necessary to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English text. It preserves 'Tracker' as the screen name, correctly translates 'sensitive apps' ('həssas tətbiqlər'), and does not imply full-device malware scanning, virus detection, or tracking of actual data sent."
+    "why": "The text accurately preserves the approved English meaning without suggesting full-device malware/spyware scanning, does not translate the proper UI name 'Tracker', and correctly conveys 'sensitive apps'."
   },
   {
     "code": "be",
     "line": "• Зазірніце ўнутр чуллівых праграм, знойдзеных на вашай прыладзе: паглядзіце, код якіх рэкламных і аналітычных кампаній у іх убудаваны і якія звесткі ён нібыта збірае. На экране Tracker цяпер тлумачыцца, што праграмы могуць адпраўляць і дзе гэта праверыць.",
-    "backTranslation": "Take a look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what information it allegedly collects. The Tracker screen now explains what apps can send and where to check this.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which ad and analytics companies' code is built into them and what information it allegedly collects. The Tracker screen now explains what apps can send and where to check this.",
     "reading": "ADVICE",
-    "why": "The Belarusian translation closely matches the approved English meaning without implying malware detection, scanning of all apps, or tracking of actual data sent."
+    "why": "The Belarusian text accurately mirrors the approved English text without implying malware detection, scanning of all apps, or tracking of actual data transmission. The term 'чуллівых' properly translates 'sensitive', and 'Tracker' is kept intact."
   },
   {
     "code": "bg",
     "line": "• Надникнете в откритите чувствителни приложения на вашето устройство: вижте код на кои рекламни и аналитични компании е вграден и какви данни се посочва, че събира този код. Екранът Tracker вече обяснява какво могат да изпращат приложенията и къде да проверите.",
-    "backTranslation": "• Take a look inside the discovered sensitive apps on your device: see which ad and analytics companies' code is embedded and what data this code is stated to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Take a look inside the discovered sensitive apps on your device: see which advertising and analytics companies' code is embedded and what data this code is stated to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Bulgarian text accurately matches the approved English meaning without claiming scanning of all apps, detecting malware/spyware, showing actual sent traffic, or mistranslating 'Tracker' or 'sensitive'."
+    "why": "The Bulgarian text accurately matches the approved English copy. 'Tracker' is kept untranslated, 'чувствителни' correctly translates 'sensitive', and it does not imply full-device scanning, malware detection, or actual sent data tracking."
   },
   {
     "code": "bn-BD",
     "line": "• আপনার ডিভাইসে পাওয়া সংবেদনশীল অ্যাপগুলির ভেতরে দেখুন: কোন বিজ্ঞাপন ও অ্যানালিটিক্স কোম্পানির কোড এতে যুক্ত রয়েছে এবং সেই কোড কী কী তথ্য সংগ্রহ করতে পারে বলে বলা হয়েছে তা জানুন। Tracker স্ক্রিনে এখন ব্যাখ্যা করা হয়েছে যে অ্যাপগুলি কী পাঠাতে পারে এবং কোথায় তা পরীক্ষা করতে হবে।",
-    "backTranslation": "• Look inside the sensitive apps found on your device: find out which advertising and analytics companies' code is included in them and what information that code is said to be able to collect. The Tracker screen now explains what the apps can send and where to check it.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: know which advertising and analytics companies' code is included in them and what information that code is said to be able to collect. The Tracker screen now explains what the apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Bengali text accurately follows the approved English text. 'সংবেদনশীল' directly means 'sensitive', 'Tracker' remains unchanged, and it correctly states what data apps 'can' send rather than claiming to monitor live traffic or scan for malware."
+    "why": "The translation faithfully conveys the approved English text. 'সংবেদনশীল অ্যাপগুলির' correctly translates 'sensitive apps', 'Tracker' remains untranslated as required, and there are no claims of scanning all apps, detecting malware, or tracking actual data sent."
   },
   {
     "code": "ca",
     "line": "• Mira dins de les aplicacions sensibles trobades al teu dispositiu: consulta quin codi d'empreses de publicitat i anàlisi hi ha integrat, i què es diu que recopila aquest codi. La pantalla Tracker ara explica què poden enviar les aplicacions i on comprovar-ho.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built in, and what this code is said to collect. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is integrated, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Catalan translation accurately reflects the approved English text without implying malware/spyware scanning, scanning all apps, or tracking actual data sent. The screen name 'Tracker' is preserved and 'sensibles' accurately translates 'sensitive'."
+    "why": "The Catalan text accurately mirrors the approved English phrasing without claiming to scan all apps, detect malware/vulnerabilities, or monitor traffic that apps actually sent. 'Tracker' is properly preserved."
   },
   {
     "code": "cs-CZ",
     "line": "• Nahlédněte do citlivých aplikací nalezených ve vašem zařízení: zjistěte, kód kterých reklamních a analytických společností je v nich obsažen a co tento kód podle dostupných informací shromažďuje. Obrazovka Tracker nyní vysvětluje, co aplikace mohou odesílat a kde to zkontrolovat.",
-    "backTranslation": "Look into sensitive apps found on your device: find out which advertising and analytics companies' code is contained in them and what this code collects according to available information. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside sensitive apps found on your device: find out which advertising and analytics companies' code is contained in them and what this code collects according to available information. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Czech text accurately conveys the approved meaning without implying scanning of all apps, detection of malware/vulnerabilities, or logging of actually sent data. The screen name 'Tracker' is preserved."
+    "why": "The text accurately reflects the approved meaning without implying full-device scanning, malware detection, actual data transmission, or mistranslating 'sensitive' or the screen name 'Tracker'."
   },
   {
     "code": "da-DK",
     "line": "• Se ind i de følsomme apps, der blev fundet på din enhed: Se, hvilke reklame- og analysevirksomheders kode der er indbygget, og hvad koden forlydende indsamler. Tracker-skærmen forklarer nu, hvad apps kan sende, og hvor du kan tjekke det.",
-    "backTranslation": "• Look into the sensitive apps found on your device: See which advertising and analytics companies' code is built-in, and what the code reportedly collects. The Tracker screen now explains what apps can send and where you can check it.",
+    "backTranslation": "• Look into the sensitive apps found on your device: See which advertising and analytics companies' code is built in, and what the code reportedly collects. The Tracker screen now explains what apps can send and where you can check it.",
     "reading": "ADVICE",
-    "why": "The Danish text closely adheres to the approved English source, accurately using 'Tracker-skærmen' and 'følsomme apps' without claiming to scan all apps, detect malware/spyware, or track actual past data sent."
+    "why": "The Danish text accurately preserves the approved meaning. It correctly refers to 'sensitive apps' (følsomme apps), keeps 'Tracker' screen name, says what code is reportedly collected and what apps can send, without implying scanning all apps, malware detection, or tracking actual data sent."
   },
   {
     "code": "de-DE",
     "line": "• Werfen Sie einen Blick in die auf Ihrem Gerät gefundenen sensiblen Apps: Sehen Sie, welcher Code von Werbe- und Analyseunternehmen integriert ist und was dieser Code laut Angaben erfasst. Der Tracker-Bildschirm erklärt jetzt, was Apps senden können und wo Sie dies überprüfen können.",
     "backTranslation": "• Take a look inside the sensitive apps found on your device: See which code from advertising and analytics companies is integrated and what this code is reported to collect. The Tracker screen now explains what apps can send and where you can check this.",
     "reading": "ADVICE",
-    "why": "The German text accurately mirrors the approved English line without implying full-device scanning, malware detection, or actual data transmission monitoring, and keeps 'Tracker-Bildschirm' with the correct sense for 'sensiblen Apps'."
+    "why": "The German text accurately mirrors the approved English release note, correctly using 'Tracker-Bildschirm', 'sensiblen Apps', and describing what apps can send and are said to collect without claiming to scan all apps, detect malware/vulnerabilities, or show actual traffic sent."
   },
   {
     "code": "el-GR",
     "line": "• Δείτε μέσα στις ευαίσθητες εφαρμογές που εντοπίστηκαν στη συσκευή σας: δείτε ποιος κώδικας εταιρειών διαφήμισης και αναλυτικών στοιχείων είναι ενσωματωμένος και τι αναφέρεται ότι συλλέγει αυτός ο κώδικας. Η οθόνη Tracker εξηγεί τώρα τι μπορούν να στείλουν οι εφαρμογές και πού μπορείτε να το ελέγξετε.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded and what that code is reported to collect. The Tracker screen now explains what apps can send and where you can check it.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded and what this code is reported to collect. The Tracker screen now explains what apps can send and where you can check it.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved text, uses the correct name 'Tracker', accurately translates 'sensitive apps', and avoids implying scanning all apps, malware detection, or tracking what apps actually sent."
+    "why": "The Greek text accurately preserves the meaning of the approved English without introducing claims of scanning all apps, malware/vulnerability detection, or logging actual transmissions. 'Tracker' is kept as intended and 'ευαίσθητες' directly translates 'sensitive'."
   },
   {
     "code": "en-AU",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text is an exact match for the approved English text, with no changes or violations of rules (a), (b), or (c)."
+    "why": "The text matches the approved English baseline exactly without implying scanning all apps, malware detection, or monitoring actual sent traffic."
   },
   {
     "code": "en-CA",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text matches the approved English verbatim, properly keeping the screen name 'Tracker', correctly referring to 'sensitive apps', and describing what apps can send rather than claiming to detect malware or what apps actually sent."
+    "why": "The input text is identical to the approved English source text, correctly referring to Tracker screen and avoiding any prohibited claims regarding malware, scanning all apps, or tracking sent data."
   },
   {
     "code": "en-GB",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text matches the approved English copy exactly, preserving the intended meaning without implying scanning of all apps, detection of malware, or tracking actual data sent."
+    "why": "The text matches the approved English copy verbatim, correctly maintaining the screen name 'Tracker', using the proper meaning of 'sensitive', and avoiding any disallowed claims."
   },
   {
     "code": "en-IN",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text is an exact match to the approved English source, properly keeping the screen name 'Tracker' and avoiding prohibited claims (a), (b), or (c)."
+    "why": "The text matches the approved English baseline exactly and does not trigger any of the restricted readings (a), (b), or (c)."
   },
   {
     "code": "en-SG",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text matches the approved English source verbatim, adhering to all criteria without implying malware detection, scanning all apps, or showing actual transmissions."
+    "why": "The text matches the approved English baseline exactly and complies with all rules regarding not implying full scans, malware detection, or showing transmitted data."
   },
   {
     "code": "en-ZA",
     "line": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text is an exact match to the approved English source text, correctly preserving the approved meaning and screen name without introducing prohibited detection, malware, or scanning claims."
+    "why": "The text matches the approved English baseline exactly and complies with all rules."
   },
   {
     "code": "es-419",
     "line": "• Mira dentro de las apps sensibles encontradas en tu dispositivo: ve qué código de empresas de publicidad y análisis está integrado, y qué se dice que recopila ese código. La pantalla Tracker ahora explica lo que las apps pueden enviar y dónde verificarlo.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see what code from advertising and analytics companies is built-in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The translation faithfully mirrors the approved English text. It refers to 'sensitive apps found on your device' without claiming all apps were scanned, does not allege malware/vulnerabilities, mentions what apps can send rather than what they actually sent, uses 'sensibles' appropriately, and keeps the screen name 'Tracker' intact."
+    "why": "The translation closely mirrors the approved English phrasing. It preserves 'sensitive apps found on your device', keeps 'Tracker' unchanged, states what apps can send rather than what they actually sent, and does not claim to scan all apps or detect malware/vulnerabilities."
   },
   {
     "code": "es-ES",
     "line": "• Mira dentro de las apps sensibles encontradas en tu dispositivo: consulta qué código de empresas de publicidad y análisis está integrado y qué se dice que recopila. La pantalla Tracker ahora explica lo que las apps pueden enviar y dónde comprobarlo.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: check what advertising and analytics companies' code is embedded and what it is said to collect. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside sensitive apps found on your device: check what advertising and analytics companies' code is embedded and what it is said to collect. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The text accurately preserves the approved English meaning: it specifies 'sensitive apps found' rather than all apps, refers to what code can send rather than what was sent, does not mention malware/vulnerabilities, translates 'sensitive' correctly as 'sensibles', and leaves 'Tracker' untranslated."
+    "why": "The translation accurately reflects the approved English text. It does not imply scanning all apps, malware/spyware detection, or tracking past sent data, and properly preserves the term 'Tracker'."
   },
   {
     "code": "es-US",
     "line": "• Mira dentro de las apps sensibles encontradas en tu dispositivo: ve qué código de empresas de publicidad y análisis está integrado, y qué se dice que recopila ese código. La pantalla Tracker ahora explica lo que las apps pueden enviar y dónde verificarlo.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded, and what that code is said to collect. The Tracker screen now explains what apps may send and where to check it.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see what advertising and analytics company code is integrated, and what that code is said to collect. The Tracker screen now explains what apps can send and where to verify it.",
     "reading": "ADVICE",
-    "why": "The translation closely mirrors the approved English text. It refers to 'sensitive apps found on your device' without scanning all apps or claiming detection of malware/viruses, preserves 'Tracker' as the screen name, and uses 'pueden enviar' ('can/may send') rather than claiming to show what was actually sent."
+    "why": "The text accurately conveys the approved meaning without implying a full scan of all apps, malware/spyware detection, or actual transmission monitoring. The screen name 'Tracker' is preserved and 'sensibles' accurately reflects 'sensitive'."
   },
   {
     "code": "et",
     "line": "• Vaadake oma seadmest leitud tundlike rakenduste sisse: vaadake, milliste reklaami- ja analüütikaettevõtete kood on sinna sisse ehitatud ja mida see kood väidetavalt kogub. Tracker-ekraan selgitab nüüd, mida rakendused saavad saata ja kust seda kontrollida.",
     "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is built into them and what that code reportedly collects. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Estonian translation accurately conveys the approved meaning without implying scanning of all apps, detection of malware/vulnerabilities, or logging actual transmissions. The screen name 'Tracker' is preserved as requested."
+    "why": "The Estonian translation accurately mirrors the approved English line without implying full-device scanning, malware detection, or monitoring of actually transmitted data. 'Tracker' screen name is kept intact."
   },
   {
     "code": "eu-ES",
     "line": "• Begiratu zure gailuan aurkitutako aplikazio sentikorren barruan: ikusi publizitate- eta analitika-enpresen zer kode dagoen txertatuta, eta kode horrek zer biltzen omen duen. Tracker pantailak orain azaltzen du aplikazioek zer bidal dezaketen eta non egiaztatu.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see what code from advertising and analytics companies is embedded, and what that code reportedly collects. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Basque translation faithfully reflects the approved English text. It refers to 'sensitive apps' ('aplikazio sentikorren') found on the device without claiming to scan all apps, detect malware/spyware, or state that apps actually sent data. The screen name 'Tracker' is preserved."
+    "why": "The Basque text accurately mirrors the approved English line. It preserves 'Tracker' as the screen name, uses 'aplikazio sentikorren' (sensitive apps), and conveys 'omen duen' (reportedly / is said to) without implying detection of malware or scanning all apps."
   },
   {
     "code": "fa-AE",
-    "line": "• نگاهی به درون برنامه‌های حساس ارائه‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
-    "backTranslation": "• Take a look inside the sensitive apps provided on your device: see which advertising and analytics companies' code is embedded in them and what items it is said they collect. The Tracker screen now explains what items apps can send and where to check.",
+    "line": "• نگاهی به درون برنامه‌های حساس یافت‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what items they are said to collect. The Tracker screen now explains what items apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text accurately reflects the approved message without claiming to scan all apps, detect malware/spyware, or report what was actually sent. The term 'sensitive apps' ('برنامه‌های حساس') is preserved correctly, and the screen name 'Tracker' is left untranslated."
+    "why": "The Persian text closely follows the approved English source without introducing claims of scanning all apps, malware/vulnerability detection, or showing what was actually sent. The screen name 'Tracker' is preserved untranslated."
   },
   {
     "code": "fa-AF",
-    "line": "• نگاهی به درون برنامه‌های حساس ارائه‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
-    "backTranslation": "Take a look inside the sensitive apps provided on your device: see which advertising and analytics companies' code is embedded in them and what things it is said they collect. The Tracker screen now explains what things apps can send and where to check.",
+    "line": "• نگاهی به درون برنامه‌های حساس یافت‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
+    "backTranslation": "Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what they are said to collect. The Tracker screen now explains what items apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text accurately reflects the approved English without scanning all apps, claiming malware detection, showing past transmissions, or mistranslating 'sensitive' or 'Tracker'."
+    "why": "The Persian (fa-AF) text accurately translates the approved English message without introducing scanning all apps, malware/vulnerability claims, or indicating that actual transmitted data is monitored. The screen name 'Tracker' is preserved."
   },
   {
     "code": "fa-IR",
-    "line": "• نگاهی به درون برنامه‌های حساس ارائه‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
-    "backTranslation": "Take a look inside the sensitive apps provided on your device: see which advertising and analytics companies' code is embedded in them and what they are said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "line": "• نگاهی به درون برنامه‌های حساس یافت‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what they are said to collect. The Tracker screen now explains what items apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Persian translation closely mirrors the approved English phrasing. It uses 'Tracker' verbatim, refers accurately to what code is said to collect / can send without claiming it detects malware or scans all apps, and keeps the advice framing."
+    "why": "The Persian text accurately reflects the approved English source without implying scanning all apps, malware/spyware detection, actual data sent, or misrepresenting 'sensitive' or the 'Tracker' screen name."
   },
   {
     "code": "fa",
-    "line": "• نگاهی به درون برنامه‌های حساس ارائه‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
-    "backTranslation": "Take a look inside the sensitive apps provided on your device: see which advertising and analytics companies' code is embedded in them and what items they are said to collect. The Tracker screen now explains what items apps can send and where to check.",
+    "line": "• نگاهی به درون برنامه‌های حساس یافت‌شده در دستگاه خود بیندازید: ببینید کد کدام شرکت‌های تبلیغاتی و تحلیلی در آنها تعبیه شده و گفته می‌شود چه مواردی را جمع‌آوری می‌کنند. صفحه Tracker اکنون توضیح می‌دهد که برنامه‌ها چه مواردی را می‌توانند ارسال کنند و کجا را بررسی کنید.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what things it is said they collect. The Tracker screen now explains what things apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Persian translation faithfully preserves the approved meaning: it refers to 'sensitive apps' (برنامه‌های حساس) without claiming to scan all apps or detect malware, keeps the screen name 'Tracker', accurately states what apps 'can' send rather than what was actually sent, and adheres to the guidance."
+    "why": "The Persian translation closely matches the approved English source text: 'برنامه‌های حساس یافت‌شده' translates 'sensitive apps found', the Tracker screen name is maintained in English ('Tracker'), and it does not imply full scanning, malware detection, or that the app reveals what was actually sent."
   },
   {
     "code": "fi-FI",
     "line": "• Katso laitteeltasi löydettyjen arkaluontoisten sovellusten sisälle: näe, minkä mainos- ja analytiikkayritysten koodia niihin on sisäänrakennettu ja mitä kyseisen koodin kerrotaan keräävän. Tracker-näkymä selittää nyt, mitä sovellukset voivat lähettää ja mistä asian voi tarkistaa.",
     "backTranslation": "Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built into them and what that code is said to collect. The Tracker view now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Finnish text accurately mirrors the approved English phrasing without claiming full scanning, threat detection, or actual transmission, and preserves 'sensitive' ('arkaluontoisten') and the 'Tracker' view name correctly."
+    "why": "The Finnish text matches the approved English meaning accurately. It specifies 'arkaluontoisten sovellusten' (sensitive apps), retains 'Tracker-näkymä' without unauthorized translation of the product screen name, refers to what they 'can send' (mitä sovellukset voivat lähettää), and avoids any claim of scanning all apps, malware detection, or showing what was actually sent."
   },
   {
     "code": "fil",
     "line": "• Tumingin sa loob ng mga sensitibong app na nakita sa iyong device: tingnan kung aling code ng mga kumpanya ng ad at analytics ang nakapaloob, at kung ano ang sinasabing kinokolekta ng code na iyon. Ipinapaliwanag na ngayon ng Tracker screen kung ano ang posibleng ipadala ng mga app at kung saan dapat magsuri.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is embedded, and what that code is said to collect. The Tracker screen now explains what apps can potentially send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English line without implying that all apps are scanned, that malware/spyware is detected, or that it shows what was actually sent. The term 'Tracker screen' is preserved in English."
+    "why": "The translation preserves the exact approved meaning without claiming to scan all apps, detect malware/spyware, or state that apps actually sent data. The name 'Tracker' screen is also kept untranslated."
   },
   {
     "code": "fr-CA",
     "line": "• Examinez les applications sensibles trouvées sur votre appareil : découvrez le code des entreprises de publicité et d'analyse qui y est intégré, et ce que ce code est censé recueillir. L'écran Tracker explique maintenant ce que les applications peuvent envoyer et où vérifier.",
-    "backTranslation": "• Examine sensitive apps found on your device: discover the code from advertising and analytics companies embedded in them, and what that code is supposed to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Examine the sensitive applications found on your device: discover the code from advertising and analytics companies embedded in them, and what that code is supposed to collect. The Tracker screen now explains what applications can send and where to check.",
     "reading": "ADVICE",
-    "why": "The French text faithfully conveys the approved English meaning without implying malware/virus detection, full-device scanning, or tracking actual data transmissions. The term 'Tracker' is preserved as the screen name."
+    "why": "The translation accurately mirrors the approved text without claiming to scan all apps, detect malware/spyware, or track actual sent data, and keeps 'Tracker' unchanged."
   },
   {
     "code": "fr-FR",
     "line": "• Examinez les applications sensibles trouvées sur votre appareil : découvrez le code de régies publicitaires et d'entreprises d'analyse qui y est intégré, ainsi que les données qu'il est censé collecter. L'écran Tracker explique désormais ce que les applications peuvent envoyer et où le vérifier.",
-    "backTranslation": "• Examine the sensitive applications found on your device: discover the code of advertising networks and analytics companies built into them, as well as the data it is supposed to collect. The Tracker screen now explains what applications can send and where to check it.",
+    "backTranslation": "• Examine the sensitive applications found on your device: discover the code from advertising networks and analytics companies built into them, as well as the data it is said to collect. The Tracker screen now explains what applications can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The French text accurately conveys the approved English text. It refers to 'applications sensibles' (sensitive apps), keeps 'Tracker' unchanged, states what the code is supposed to collect ('censé collecter') and what apps can send ('peuvent envoyer') without implying that all apps were scanned, that actual transmissions were monitored, or that malware/threats were detected."
+    "why": "The French text accurately mirrors the approved English text. It refers to 'sensitive apps found on your device', keeps 'Tracker' untranslated, talks about what data code is said to collect ('censé collecter') and what apps can send ('peuvent envoyer') without scanning all apps, claiming malware detection, or showing what was actually sent."
   },
   {
     "code": "gl-ES",
     "line": "• Mira o interior das aplicacións confidenciais atopadas no teu dispositivo: comproba que código de empresas de publicidade e análise levan integrado e que se di que recolle dito código. A pantalla Tracker agora explica o que poden enviar as aplicacións e onde comprobalo.",
-    "backTranslation": "• Look inside the sensitive applications found on your device: check what advertising and analytics company code they have integrated and what that code is said to collect. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside the sensitive applications found on your device: check what code from advertising and analytics companies is built-in and what that code is said to collect. The Tracker screen now explains what applications can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Galician text accurately reflects the approved English line without implying full-device scanning, malware detection, or tracking of actual transmissions, and preserves the proper name 'Tracker'."
+    "why": "The Galician text accurately matches the approved English copy. It keeps 'Tracker' unchanged, translates 'sensitive apps' appropriately as 'aplicacións confidenciais', mentions what code is said to collect / what apps can send (not what they actually sent), and does not claim to scan all apps or detect malware."
   },
   {
     "code": "gu",
-    "line": "• તમારા ડિવાઇસ પર મળેલ સંવેદનશીલ ઍપ્સની અંદર જુઓ: કઈ જાહેરાત અને ઍનલિટિક્સ કંપનીઓનો કોડ તેમાં સામેલ છે અને તે કોડ શું એકત્રિત કરે છે તે જાણવા મળે છે તે જુઓ. Tracker સ્ક્રીન હવે સમજાવે છે કે ઍપ્સ શું મોકલી શકે છે અને ક્યાં તપાસ કરવી.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is included in them and what that code is known to collect. The Tracker screen now explains what apps can send and where to check.",
+    "line": "• તમારા ડિવાઇસ પર મળેલ સંવેદનશીલ ઍપ્સની અંદર જુઓ: કઈ જાહેરાત અને ઍનલિટિક્સ કંપનીઓનો કોડ તેમાં સામેલ છે અને તે કોડ શું એકત્રિત કરે છે એવું કહેવાય છે તે જુઓ. Tracker સ્ક્રીન હવે સમજાવે છે કે ઍપ્સ શું મોકલી શકે છે અને ક્યાં તપાસ કરવી.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is included in them and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Gujarati translation accurately reflects the approved English text. It refers to 'sensitive apps found' without claiming to scan all apps or detect malware, keeps 'Tracker' as the screen name, and states what apps 'can send' rather than what was actually sent."
+    "why": "The Gujarati text accurately conveys the approved English message without claiming scanning of all apps, detection of malware/vulnerabilities, or logging of actually sent data. The screen name 'Tracker' is preserved."
   },
   {
     "code": "hi-IN",
-    "line": "• अपने डिवाइस पर मिले संवेदनशील ऐप्स के अंदर देखें: जानें कि किन विज्ञापन और एनालिटिक्स कंपनियों का कोड उनमें मौजूद है, और वह कोड क्या एकत्र करने के लिए जाना जाता है। Tracker स्क्रीन अब बताती है कि ऐप्स क्या भेज सकते हैं और कहां जांच करनी है।",
-    "backTranslation": "• Look inside sensitive apps found on your device: know which ad and analytics companies' code is present in them, and what that code is known to collect. The Tracker screen now explains what apps can send and where to check.",
+    "line": "• अपने डिवाइस पर मिले संवेदनशील ऐप्स के अंदर देखें: जानें कि किन विज्ञापन और एनालिटिक्स कंपनियों का कोड उनमें मौजूद है, और कहा जाता है कि वह कोड क्या एकत्र करता है। Tracker स्क्रीन अब बताती है कि ऐप्स क्या भेज सकते हैं और कहां जांच करनी है।",
+    "backTranslation": "• Look inside the sensitive apps found on your device: know which advertising and analytics companies' code is present in them, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English text. It refers to sensitive apps found on the device without claiming to scan all apps, detect malware/spyware, or state that apps actually sent data. The screen name 'Tracker' is preserved."
+    "why": "The Hindi text accurately mirrors the approved English line. 'संवेदनशील' means sensitive, 'Tracker' screen is preserved, and it correctly states what apps can send ('भेज सकते हैं') rather than what was actually sent."
   },
   {
     "code": "hr",
     "line": "• Pogledajte unutar osjetljivih aplikacija pronađenih na vašem uređaju: saznajte kod kojih je oglašivačkih i analitičkih tvrtki ugrađen te što se navodi da taj kod prikuplja. Zaslon Tracker sada objašnjava što aplikacije mogu slati i gdje to možete provjeriti.",
-    "backTranslation": "• Look inside sensitive apps found on your device: find out which advertising and analytics companies' code is embedded and what that code is stated to collect. The Tracker screen now explains what apps can send and where you can check that.",
+    "backTranslation": "• Look inside sensitive apps found on your device: find out which advertising and analytics companies' code is embedded, and what that code is stated to collect. The Tracker screen now explains what apps can send and where you can check that.",
     "reading": "ADVICE",
-    "why": "The Croatian text matches the approved English meaning accurately. It specifies 'sensitive apps' ('osjetljivih aplikacija') without claiming to scan all apps, does not refer to malware/vulnerabilities, retains the screen name 'Tracker', and specifies what apps can send rather than what was actually sent."
+    "why": "The text accurately reflects the approved English text. It does not claim to scan all apps, does not mention malware or vulnerabilities, keeps the screen name 'Tracker' untranslated, and explains what apps can send rather than what they actually sent."
   },
   {
     "code": "hu-HU",
     "line": "• Nézzen bele az eszközén talált érzékeny alkalmazásokba: lássa, milyen hirdetési és analitikai cégek kódja van beépítve, és az állítások szerint mit gyűjt ez a kód. A Tracker képernyő mostantól elmagyarázza, mit küldhetnek az alkalmazások, és hol lehet ezt ellenőrizni.",
-    "backTranslation": "• Look into the sensitive apps found on your device: see what advertising and analytics companies' code is built in, and according to claims what this code collects. The Tracker screen from now on explains what the apps can send, and where this can be checked.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built in, and what this code is claimed to collect. The Tracker screen now explains what apps may send, and where you can check this.",
     "reading": "ADVICE",
-    "why": "The Hungarian translation accurately reflects the approved English text. It correctly preserves 'Tracker', translates 'sensitive apps' appropriately as 'érzékeny alkalmazások', refers to what apps can send ('mit küldhetnek'), and does not imply malware scanning or scanning all apps."
+    "why": "The Hungarian text faithfully matches the approved English meaning without implying malware detection, scanning all apps, or tracking actual traffic."
   },
   {
     "code": "hy-AM",
     "line": "• Նայեք ձեր սարքում հայտնաբերված զգայուն հավելվածների ներսը․ տեսեք, թե գովազդային և վերլուծական որ ընկերությունների կոդն է ներկառուցված դրանցում, և ըստ տեղեկությունների՝ ինչ կարող է հավաքել այդ կոդը։ Tracker էկրանն այժմ բացատրում է, թե ինչ կարող են ուղարկել հավելվածները և որտեղ ստուգել։",
-    "backTranslation": "Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and reportedly what that code may collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and reportedly what that code may collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately preserves the approved English text. 'Tracker' is kept untranslated, 'sensitive apps' is correctly rendered, and it does not imply scanning all apps, malware detection, or showing what apps actually sent."
+    "why": "The translation accurately mirrors the approved text without claiming to scan all apps, detect malware/spyware, or track actual sent traffic. 'Tracker' is preserved and 'sensitive' is correctly translated as 'զգայուն'."
   },
   {
     "code": "id",
     "line": "• Lihat isi aplikasi sensitif yang ditemukan di perangkat Anda: ketahui kode perusahaan iklan dan analitik mana yang terpasang di dalamnya, serta apa saja yang dikabarkan dapat dikumpulkan oleh kode tersebut. Layar Tracker kini menjelaskan apa saja yang dapat dikirim oleh aplikasi dan bagian mana yang perlu diperiksa.",
-    "backTranslation": "• See the contents of sensitive apps found on your device: find out which ad and analytics companies' code is installed inside them, as well as what that code is reported to be able to collect. The Tracker screen now explains what apps can send and which parts need to be checked.",
+    "backTranslation": "• See the contents of sensitive apps found on your device: find out which advertising and analytics companies' code is installed inside them, as well as what that code is reported to be able to collect. The Tracker screen now explains what apps can send and which parts need to be checked.",
     "reading": "ADVICE",
-    "why": "The Indonesian text accurately reflects the approved English text. It correctly preserves 'Tracker', refers to 'sensitive apps found' without claiming to scan all apps or detect malware, and accurately conveys what apps 'can send' rather than what they actually sent."
+    "why": "The Indonesian text accurately matches the approved English copy. It keeps the proper screen name 'Tracker', correctly renders 'sensitive apps found on your device', discusses what apps can send rather than what was actually sent, and does not mention scanning all apps, malware, or vulnerability."
   },
   {
     "code": "is-IS",
     "line": "• Skoðaðu nánar viðkvæmu öppinn sem fundust á tækinu þínu: sjáðu hvaða kóði frá auglýsinga- og greiningarfyrirtækjum er innbyggður og hvað sá kóði er sagður safna. Tracker-skjárinn útskýrir nú hvað öpp geta sent og hvar á að athuga.",
-    "backTranslation": "Take a closer look at the sensitive apps found on your device: see what code from advertising and analytics companies is built in and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Take a closer look at the sensitive apps found on your device: see what code from advertising and analytics companies is built-in and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation faithfully reflects the approved English text. It correctly preserves 'sensitive apps found on your device', keeps 'Tracker' as the screen name, refers to what apps can send rather than what they actually sent, and contains no claims of scanning all apps or detecting malware."
+    "why": "The Icelandic text accurately mirrors the approved English phrasing without claiming full-device scanning, malware detection, or monitoring actual sent traffic. 'Tracker-skjárinn' keeps the Tracker screen name intact."
   },
   {
     "code": "it-IT",
     "line": "• Guarda all'interno delle app sensibili trovate sul tuo dispositivo: scopri il codice di quali società pubblicitarie e di analisi è integrato e cosa si dice che raccolga. La schermata Tracker ora spiega cosa le app possono inviare e dove controllare.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: discover which advertising and analytics companies' code is embedded and what it is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: find out which advertising and analytics companies' code is embedded and what it is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Italian translation accurately conveys the approved English text without implying malware/vulnerability detection, scanning of all apps, or showing actually sent data, and properly retains the screen name 'Tracker'."
+    "why": "The Italian translation matches the approved English source text accurately. It uses the correct English screen name 'Tracker', translates 'sensitive apps' appropriately as 'app sensibili' without implying malware or vulnerability, correctly indicates potential data transmission ('possono inviare' / 'can send') rather than actual transmission, and does not claim to scan all apps or detect threats."
   },
   {
     "code": "iw-IL",
     "line": "• מבט אל תוך האפליקציות הרגישות שנמצאו במכשיר שלך: ניתן לראות קוד של אילו חברות פרסום וניתוח נתונים מוטמע בהן, ואיזה מידע נטען שהקוד הזה אוסף. מסך ה-Tracker מסביר כעת מה אפליקציות יכולות לשלוח והיכן לבדוק.",
-    "backTranslation": "• A look inside the sensitive apps found on your device: you can see code of which advertising and data analysis companies is embedded in them, and what information it is claimed that this code collects. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• A look inside the sensitive apps found on your device: you can see which advertising and data analytics companies' code is embedded in them, and what information that code is claimed to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text faithfully reflects the approved English wording, accurately preserves 'Tracker', correctly uses 'sensitive apps' without implying malware or scanning all apps, and discusses what the code is claimed to collect rather than what apps actually sent."
+    "why": "The translation faithfully conveys the approved English text. It refers to 'sensitive apps found on your device', preserves 'Tracker' screen name, correctly notes what apps 'can' send rather than actually sent, and contains no claims of malware detection or scanning all apps."
   },
   {
     "code": "ja-JP",
     "line": "• お使いのデバイスで見つかった注意が必要なアプリの詳細を確認できます。組み込まれている広告や分析企業のコード、およびそのコードが収集するとされている内容をご確認いただけます。Tracker画面では、アプリが送信し得る内容や確認場所の説明が表示されるようになりました。",
-    "backTranslation": "• You can check the details of apps that require caution found on your device. You can check the embedded ad and analytics companies' code, as well as what that code is said to collect. On the Tracker screen, explanations of what apps could potentially send and where to check are now displayed.",
+    "backTranslation": "• You can check the details of apps requiring attention found on your device. You can check the embedded ad and analytics company code, and what that code is said to collect. On the Tracker screen, explanations of what apps could send and where to check are now displayed.",
     "reading": "ADVICE",
-    "why": "The text accurately reflects the approved meaning without implying scanning all apps, malware/vulnerability detection, or logging actual sent data. '注意が必要なアプリ' neutrally captures 'sensitive apps', and the screen name 'Tracker' is preserved."
+    "why": "The text accurately reflects the approved English copy. '注意が必要なアプリ' (apps requiring attention/sensitive apps) does not call the apps malware/infected/vulnerable, does not claim to scan all apps or detect what was actually sent, and keeps the screen name 'Tracker' intact."
   },
   {
     "code": "ka-GE",
     "line": "• ჩაიხედეთ თქვენს მოწყობილობაზე ნაპოვნი მგრძნობიარე აპლიკაციების შიგნით: ნახეთ, რომელი სარეკლამო და ანალიტიკური კომპანიების კოდია მათში ჩაშენებული და რას აგროვებს ეს კოდი გავრცელებული ინფორმაციით. Tracker ეკრანი ახლა განმარტავს, თუ რისი გაგზავნა შეუძლიათ აპლიკაციებს და სად შეგიძლიათ ამის შემოწმება.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is built into them and what this code is reportedly collecting. The Tracker screen now explains what apps can send and where you can check this.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built into them and what this code is reportedly collecting. The Tracker screen now explains what apps can send and where you can check this.",
     "reading": "ADVICE",
-    "why": "The translation accurately reflects the approved English text. It refers to 'sensitive apps found on your device' without implying it scans all apps, does not frame them as malware or infected, keeps 'Tracker' as the screen name, and states what apps can send rather than what was actually sent."
+    "why": "The Georgian text closely and faithfully reflects the approved English copy without claiming to scan all apps, detect malware/spyware, or show what was actually sent. The term 'Tracker' is preserved and 'sensitive' is appropriately translated as 'მგრძნობიარე'."
   },
   {
     "code": "kk",
-    "line": "• Құрылғыңыздан табылған құпия қолданбалардың ішіне көз жүгіртіңіз: оларға қандай жарнама және аналитика компанияларының коды ендірілгенін және бұл код не жинайтыны айтылғанын көріңіз. Енді Tracker экраны қолданбалардың не жібере алатынын және қай жерден тексеру керектігін түсіндіреді.",
-    "backTranslation": "• Take a look inside the confidential/sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what this code is said to collect. Now the Tracker screen explains what apps can send and where to check.",
+    "line": "• Құрылғыңыздан табылған сезімтал қолданбалардың ішіне көз жүгіртіңіз: оларға қандай жарнама және аналитика компанияларының коды ендірілгенін және бұл код не жинайтыны айтылғанын көріңіз. Енді Tracker экраны қолданбалардың не жібере алатынын және қай жерден тексеру керектігін түсіндіреді.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and what this code is said to collect. Now the Tracker screen explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Kazakh translation accurately matches the approved English source text: 'құпия қолданбалар' appropriately conveys 'sensitive/confidential apps', 'Tracker' remains untranslated, and it describes what code can collect/send rather than claiming actual transmission or spyware detection."
+    "why": "The Kazakh text accurately translates the approved English message. It refers to 'sensitive apps' (сезімтал қолданбалар) found on the device, keeps the screen name 'Tracker' untranslated, talks about what apps can send rather than what they sent, and does not mention scanning all apps or detecting malware/viruses."
   },
   {
     "code": "km-KH",
     "line": "• ពិនិត្យមើលផ្នែកខាងក្នុងនៃកម្មវិធីរសើបដែលបានរកឃើញនៅលើឧបករណ៍របស់អ្នក៖ មើលកូដរបស់ក្រុមហ៊ុនផ្សាយពាណិជ្ជកម្ម និងវិភាគទិន្នន័យណាខ្លះដែលត្រូវបានបង្កប់នៅក្នុងនោះ ហើយអ្វីខ្លះដែលកូដនោះត្រូវបានគេនិយាយថាប្រមូល។ ឥឡូវនេះ អេក្រង់ Tracker ពន្យល់អំពីអ្វីដែលកម្មវិធីអាចផ្ញើចេញ និងកន្លែងដែលត្រូវពិនិត្យមើល។",
-    "backTranslation": "• Inspect the inside of sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and what that code is said to collect. The Tracker screen now explains what apps can send out and where to check.",
+    "backTranslation": "• Inspect the inside of sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and what that code is said to collect. Now, the Tracker screen explains what apps can send out and where to check.",
     "reading": "ADVICE",
-    "why": "The Khmer translation closely preserves the approved meaning without implying a full device scan, malware/spyware detection, or reporting actually sent traffic. 'Tracker' is preserved as a proper screen name."
+    "why": "The Khmer translation closely preserves the approved English meaning without adding claims of full scanning, malware detection, actual data sending, or mistranslating 'sensitive' and 'Tracker'."
   },
   {
     "code": "kn-IN",
     "line": "• ನಿಮ್ಮ ಸಾಧನದಲ್ಲಿ ಕಂಡುಬಂದ ಸೂಕ್ಷ್ಮ ಆ್ಯಪ್‌ಗಳ ಒಳಗೆ ನೋಡಿ: ಅವುಗಳಲ್ಲಿ ಯಾವ ಜಾಹೀರಾತು ಮತ್ತು ಅನಾಲಿಟಿಕ್ಸ್ ಕಂಪನಿಗಳ ಕೋಡ್ ಅಳವಡಿಸಲಾಗಿದೆ ಹಾಗೂ ಆ ಕೋಡ್ ಏನನ್ನು ಸಂಗ್ರಹಿಸುತ್ತದೆ ಎಂದು ಹೇಳಲಾಗುತ್ತದೆ ಎಂಬುದನ್ನು ನೋಡಿ. ಆ್ಯಪ್‌ಗಳು ಏನನ್ನು ಕಳುಹಿಸಬಹುದು ಮತ್ತು ಎಲ್ಲಿ ಪರಿಶೀಲಿಸಬೇಕು ಎಂಬುದನ್ನು Tracker ಸ್ಕ್ರೀನ್ ಈಗ ವಿವರಿಸುತ್ತದೆ.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Kannada text accurately conveys the approved English release note, keeping the intended meaning of 'sensitive apps found on your device', 'what code is said to collect', what apps 'can send', and keeping 'Tracker' in English without implying malware detection or scanning all apps."
+    "why": "The Kannada translation closely mirrors the approved English text. It uses ಸೂಕ್ಷ್ಮ (sensitive), keeps 'Tracker' untranslated as Tracker, correctly renders 'can send' (ಕಳುಹಿಸಬಹುದು), and does not imply virus detection or scanning all apps."
   },
   {
     "code": "ko-KR",
     "line": "• 기기에서 발견된 민감한 앱의 내부를 확인해 보세요. 어떤 광고 및 분석 업체의 코드가 포함되어 있는지, 해당 코드가 무엇을 수집한다고 알려져 있는지 볼 수 있습니다. 이제 Tracker 화면에서 앱이 전송할 수 있는 정보와 확인 위치를 안내합니다.",
-    "backTranslation": "• Check inside the sensitive apps found on your device. You can see which ad and analytics companies' code is included, and what that code is known to collect. The Tracker screen now guides you on what information apps can transmit and where to check.",
+    "backTranslation": "• Check inside the sensitive apps found on your device. You can see which ad and analytics companies' code is included and what that code is known to collect. The Tracker screen now guides you on what information apps can transmit and where to check.",
     "reading": "ADVICE",
-    "why": "The Korean text accurately conveys the approved meaning without implying a scan of all apps, malware/vulnerability detection, or actual transmission logs. The term '민감한' translates directly to 'sensitive' and the screen name 'Tracker' is preserved."
+    "why": "The translation faithfully conveys the approved meaning: '민감한 앱' correctly corresponds to 'sensitive apps', 'Tracker 화면' keeps the untranslated screen name 'Tracker', and it correctly states what information apps can transmit ('전송할 수 있는 정보') rather than what was actually sent, without implying scanning all apps or detecting malware."
   },
   {
     "code": "ky-KG",
-    "line": "• Түзмөгүңүздөн табылган купуя колдонмолордун ичин карап көрүңүз: кайсы жарнама жана аналитика компанияларынын коддору камтылганын жана ал код эмнелерди чогулта алары айтылганын көрүңүз. Tracker экраны эми колдонмолор эмнелерди жөнөтө аларын жана аны кайдан текшерүү керектигин түшүндүрөт.",
-    "backTranslation": "Take a look inside the confidential apps found on your device: see which advertising and analytics companies' codes are included and what that code is said to be able to collect. The Tracker screen now explains what apps can send and where it needs to be checked.",
+    "line": "• Түзмөгүңүздөн табылган сезимтал колдонмолордун ичин карап көрүңүз: кайсы жарнама жана аналитика компанияларынын коддору камтылганын жана ал код эмнелерди чогулта алары айтылганын көрүңүз. Tracker экраны эми колдонмолор эмнелерди жөнөтө аларын жана аны кайдан текшерүү керектигин түшүндүрөт.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' codes are included and what that code is said to be able to collect. The Tracker screen now explains what apps can send and where it needs to be checked.",
     "reading": "ADVICE",
-    "why": "The text accurately preserves the approved meaning without implying malware detection, scanning all apps, or tracking what was actually sent. 'Tracker' is left untranslated."
+    "why": "The Kyrgyz text closely matches the approved English source without introducing malware detection, scanning of all apps, or claims about what apps actually sent. 'Tracker' is kept intact."
   },
   {
     "code": "lo-LA",
-    "line": "• ເບິ່ງພາຍໃນແອັບທີ່ມີຄວາມອ່ອນໄຫວທີ່ກວດພົບໃນອຸປະກອນຂອງທ່ານ: ເບິ່ງວ່າໂຄ້ດຂອງບໍລິສັດໂຄສະນາ ແລະ ການວິເຄາະໃດແດ່ທີ່ຖືກຝັງໄວ້ໃນນັ້ນ, ແລະ ສິ່ງທີ່ໂຄ້ດດັ່ງກ່າວຖືກລະບຸວ່າເກັບກຳ. ຕອນນີ້ໜ້າຈໍ Tracker ໄດ້ອະທິບາຍສິ່ງທີ່ແອັບສາມາດສົ່ງອອກໄດ້ ແລະ ຈຸດທີ່ຕ້ອງກວດສອບ.",
-    "backTranslation": "• Look inside sensitive apps detected on your device: see which advertising and analytics companies' code is embedded in them, and what that code is stated to collect. Now the Tracker screen explains what apps can send out and points to check.",
+    "line": "• ເບິ່ງພາຍໃນແອັບທີ່ມີຄວາມອ່ອນໄຫວທີ່ພົບໃນອຸປະກອນຂອງທ່ານ: ເບິ່ງວ່າໂຄ້ດຂອງບໍລິສັດໂຄສະນາ ແລະ ການວິເຄາະໃດແດ່ທີ່ຖືກຝັງໄວ້ໃນນັ້ນ, ແລະ ສິ່ງທີ່ໂຄ້ດດັ່ງກ່າວຖືກລະບຸວ່າເກັບກຳ. ຕອນນີ້ໜ້າຈໍ Tracker ໄດ້ອະທິບາຍສິ່ງທີ່ແອັບສາມາດສົ່ງອອກໄດ້ ແລະ ຈຸດທີ່ຕ້ອງກວດສອບ.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded in them, and what that code is stated to collect. The Tracker screen now explains what apps can send out and points to check.",
     "reading": "ADVICE",
-    "why": "The text accurately reflects the approved English line. 'ແອັບທີ່ມີຄວາມອ່ອນໄຫວ' appropriately renders sensitive apps without implying vulnerability or malware, 'Tracker' remains untranslated, and the capability reflects what code can send rather than what it actually sent or scanning all apps."
+    "why": "The Lao text accurately mirrors the approved English release note without claiming it scans all apps, implying malware/vulnerability detection, or changing the Tracker screen name."
   },
   {
     "code": "lt",
     "line": "• Pažvelkite į įrenginyje rastų jautrių programėlių vidų: sužinokite, kokių reklamos ir analizės įmonių kodas yra integruotas ir kokią informaciją šis kodas, kaip teigiama, renka. Ekrane „Tracker“ dabar paaiškinama, ką programėlės gali siųsti ir kur tai patikrinti.",
-    "backTranslation": "• Look inside the sensitive apps found on the device: find out what advertising and analytics companies' code is integrated and what information this code is said to collect. The \"Tracker\" screen now explains what apps can send and where to check this.",
+    "backTranslation": "• Look inside the sensitive apps found on the device: find out which advertising and analytics companies' code is integrated and what information this code is said to collect. The \"Tracker\" screen now explains what apps can send and where to check this.",
     "reading": "ADVICE",
-    "why": "The Lithuanian translation accurately preserves the meaning of the approved English text without implying malware detection, scanning all apps, or tracking actual data sent. The term 'jautrių' correctly translates 'sensitive', and the screen name 'Tracker' is properly retained."
+    "why": "The Lithuanian text accurately reflects the approved English copy: it preserves the 'Tracker' screen name, correctly translates 'sensitive apps found' without implying all apps or malware scanning, and clearly indicates what apps can send rather than what they actually sent."
   },
   {
     "code": "lv",
     "line": "• Ieskaties ierīcē atrastajās sensitīvajās lietotnēs: uzzini, kuru reklāmas un analītikas uzņēmumu kods tajās ir iestrādāts un ko šis kods saskaņā ar ziņām ievāc. Ekrānā Tracker tagad ir paskaidrots, ko lietotnes var nosūtīt un kur to pārbaudīt.",
-    "backTranslation": "• Take a look inside the sensitive apps found on the device: find out which advertising and analytics companies' code is embedded in them and what this code reportedly collects. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: find out which advertising and analytics companies' code is embedded in them and what this code is reported to collect. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The translation faithfully reflects the approved English text. It specifically refers to 'sensitive apps found on the device' rather than scanning all apps or detecting malware/viruses, correctly keeps 'Tracker' as the screen name, and states what apps can send rather than what was actually sent."
+    "why": "The Latvian text matches the approved English source accurately. It keeps the untranslated screen name 'Tracker', accurately translates 'sensitive apps' ('sensitīvajās lietotnēs'), refers to potential collection ('saskaņā ar ziņām ievāc' / 'var nosūtīt'), and does not imply malware scanning or tracking what was actually sent."
   },
   {
     "code": "mk-MK",
     "line": "• Погледнете во чувствителните апликации пронајдени на вашиот уред: видете чиј код за реклами и аналитика е вграден и што се наведува дека тој код собира. Екранот Tracker сега објаснува што апликациите можат да испраќаат и каде да проверите.",
-    "backTranslation": "Look inside the sensitive apps found on your device: see whose ad and analytics code is built in and what that code is stated to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look into the sensitive apps found on your device: see whose advertising and analytics code is built in and what that code is stated to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Macedonian translation closely follows the approved English text. It refers to sensitive apps found on the device without claiming to scan all apps, detect malware/spyware, or track actual sent data, and it preserves the screen name 'Tracker'."
+    "why": "The Macedonian text closely and accurately mirrors the approved English text without implying malware detection, scanning of all apps, or tracking of actual transmissions, and it preserves the untranslated screen name 'Tracker'."
   },
   {
     "code": "ml-IN",
     "line": "• നിങ്ങളുടെ device-ൽ കണ്ടെത്തിയ സെൻസിറ്റീവ് ആപ്പുകൾക്കുള്ളിലേക്ക് നോക്കുക: ഏതൊക്കെ പരസ്യ, അനലിറ്റിക്‌സ് കമ്പനികളുടെ കോഡാണ് ഉൾപ്പെടുത്തിയിരിക്കുന്നതെന്നും ആ കോഡ് എന്തൊക്കെ വിവരങ്ങൾ ശേഖരിക്കുന്നുവെന്ന് പറയപ്പെടുന്നുവെന്നും കാണുക. ആപ്പുകൾക്ക് എന്തൊക്കെ അയക്കാൻ കഴിയുമെന്നും എവിടെ പരിശോധിക്കണമെന്നും Tracker സ്ക്രീൻ ഇപ്പോൾ വിശദീകരിക്കുന്നു.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which ad and analytics companies' code is included and what information that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "Look inside the sensitive apps found on your device: see which ad and analytics companies' code is included and what information that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately preserves the original meaning without claiming to scan all apps, detect malware or vulnerabilities, or monitor actual data sent. The screen name 'Tracker' is preserved."
+    "why": "The translation closely mirrors the approved English text. It refers to sensitive apps found on the device without claiming to scan all apps, detect malware/spyware, or state what apps actually sent. 'Tracker' is kept as the proper screen name."
   },
   {
     "code": "mn-MN",
     "line": "• Төхөөрөмж дээрээс олдсон эмзэг аппуудын дотор талыг харах: ямар зар сурталчилгаа болон аналитикийн компаниудын код суурилагдсан байгааг, мөн уг код юу цуглуулдаг гэгддэгийг харна уу. Tracker дэлгэц нь аппууд юу илгээх боломжтойг болон хаана шалгахыг одоо тайлбарладаг боллоо.",
     "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is installed, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Mongolian translation precisely matches the approved meaning without suggesting malware detection, full-device scanning, or actual data transmission, and accurately keeps the term 'Tracker'."
+    "why": "The Mongolian text closely mirrors the approved English phrasing without implying full device scans, malware detection, vulnerable apps, or showing actually sent data. 'Tracker' screen name is kept in English."
   },
   {
     "code": "mr-IN",
     "line": "• तुमच्या डिव्हाइसवर सापडलेल्या संवेदनशील ॲप्समध्ये काय आहे ते पाहा: कोणत्या जाहिरात आणि ॲनालिटिक्स कंपन्यांचा कोड त्यामध्ये समाविष्ट आहे आणि तो कोड काय गोळा करतो असे म्हटले जाते ते पाहा. ॲप्स काय पाठवू शकतात आणि कुठे तपासायचे हे आता Tracker स्क्रीन स्पष्ट करते.",
     "backTranslation": "• See what is inside the sensitive apps found on your device: see which ad and analytics companies' code is included in them and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation closely mirrors the approved English phrasing. It uses 'Tracker' without altering the screen name, properly translates 'sensitive apps' without implying malware or scanning all apps, and accurately reflects what apps can send rather than what they actually sent."
+    "why": "The Marathi translation faithfully follows the approved English text. It refers to 'sensitive apps found on your device' without claiming to scan all apps, detect malware/spyware/viruses, or show what apps actually sent. The term 'Tracker' is preserved as a screen name, and 'संवेदनशील' accurately conveys 'sensitive'."
   },
   {
     "code": "ms-MY",
     "line": "• Lihat bahagian dalam apl sensitif yang ditemui pada peranti anda: ketahui kod syarikat pengiklanan dan analitis yang terbina di dalamnya, serta maklumat yang dikatakan dikumpulkan oleh kod tersebut. Skrin Tracker kini menerangkan perkara yang boleh dihantar oleh apl dan tempat untuk menyemaknya.",
-    "backTranslation": "• Look inside sensitive apps found on your device: find out the code of advertising and analytics companies built into them, as well as the information that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: find out the code of advertising and analytics companies built into them, as well as the information said to be collected by that code. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Malay translation faithfully reflects the approved English text. It refers to 'sensitive apps found on your device' without implying an all-app scan or virus detection, retains the proper screen name 'Tracker', and correctly states what apps can send rather than what they actually sent."
+    "why": "The translation faithfully mirrors the approved English text without claiming to scan all apps, detect malware/spyware, or state that data was actually sent. The screen name 'Tracker' is preserved and 'sensitif' correctly matches 'sensitive'."
   },
   {
     "code": "ms",
     "line": "• Lihat bahagian dalam apl sensitif yang ditemui pada peranti anda: ketahui kod syarikat pengiklanan dan analitis yang terbina di dalamnya, serta maklumat yang dikatakan dikumpulkan oleh kod tersebut. Skrin Tracker kini menerangkan perkara yang boleh dihantar oleh apl dan tempat untuk menyemaknya.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: find out the code of advertising and analytics companies built into them, and what information that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: find out which advertising and analytics companies' code is built into them, and what information that code is said to collect. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Malay text translates accurately and closely preserves the approved meaning without implying malware detection, scanning all apps, or tracking actual data sent. 'Tracker' is preserved and 'sensitif' correctly translates 'sensitive'."
+    "why": "The translation faithfully mirrors the approved English phrasing without implying full-device scanning, malware/threat detection, or actual transmission of data. The screen name 'Tracker' is preserved and 'sensitif' correctly translates 'sensitive'."
   },
   {
     "code": "my-MM",
     "line": "• သင့်စက်တွင် တွေ့ရှိထားသော သတိထားရမည့် အက်ပ်များကို ဖွင့်ကြည့်ပါ- မည်သည့် ကြော်ငြာနှင့် ခွဲခြမ်းစိတ်ဖြာရေး ကုမ္ပဏီများ၏ ကုဒ်များ ထည့်သွင်းထားသည်နှင့် ထိုကုဒ်များသည် မည်သည့်အရာများကို ကောက်ယူသည်ဟု ဆိုထားကြောင်း ကြည့်ရှုပါ။ Tracker မျက်နှာပြင်တွင် ယခုအခါ အက်ပ်များ ပေးပို့နိုင်သည့် အရာများနှင့် မည်သည့်နေရာတွင် စစ်ဆေးရမည်ကို ရှင်းပြထားပါသည်။",
-    "backTranslation": "• Open and view the sensitive apps found on your device: see which advertising and analytics companies' code is embedded and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "Open and look inside the apps to be cautious of found on your device: see which advertising and analytics companies' codes are built in and what those codes are said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Burmese text faithfully translates the approved English text. 'သတိထားရမည့် အက်ပ်များ' appropriately renders 'sensitive apps' (apps to be cautious of/sensitive), 'Tracker' screen is preserved in English, and it makes no claims about scanning all apps, malware detection, or showing what apps actually sent."
+    "why": "The Burmese text accurately conveys the approved English without claiming full-device scanning, malware/virus detection, or actual data transmission, and keeps 'Tracker' intact."
   },
   {
     "code": "ne-NP",
     "line": "• आफ्नो device मा फेला परेका संवेदनशील एपहरू भित्र हेर्नुहोस्: कुन विज्ञापन तथा एनालिटिक्स कम्पनीहरूको कोड त्यसमा समावेश छ र त्यो कोडले के सङ्कलन गर्छ भनी बताइएको छ हेर्नुहोस्। Tracker स्क्रिनले अब एपहरूले के पठाउन सक्छन् र कहाँ जाँच गर्ने भनेर बुझाउँछ।",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is included in them and what that code is said to collect. The Tracker screen now explains what apps may send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is included in them and what that code is said to collect. The Tracker screen now explains what apps may send and where to check.",
     "reading": "ADVICE",
-    "why": "The Nepali text accurately matches the approved English copy without claiming full-device scanning, malware detection, or actual data transmission."
+    "why": "The Nepali text faithfully preserves the approved meaning: 'संवेदनशील' accurately translates 'sensitive' without implying malware or vulnerability, 'Tracker' remains untranslated as specified, and it clearly refers to what apps can send ('के पठाउन सक्छन्') rather than what was actually sent."
   },
   {
     "code": "nl-NL",
     "line": "• Neem een kijkje in de gevoelige apps die op je apparaat zijn gevonden: bekijk van welke advertentie- en analysebedrijven er code is ingebouwd en wat die code volgens zeggen verzamelt. Het Tracker-scherm legt nu uit wat apps kunnen versturen en waar je dit kunt controleren.",
-    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built in and what that code reportedly collects. The Tracker screen now explains what apps can send and where you can check this.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: see which ad and analytics companies have code built in and what that code reportedly collects. The Tracker screen now explains what apps can send and where you can check this.",
     "reading": "ADVICE",
-    "why": "The Dutch text accurately follows the approved English meaning without suggesting scanning all apps, malware/vulnerability detection, or logging actual sent traffic. 'Tracker' and 'gevoelige apps' are properly used."
+    "why": "The Dutch text accurately reflects the approved English copy. It specifies 'sensitive apps' ('gevoelige apps'), maintains 'Tracker screen', refers to what apps 'can send' ('kunnen versturen'), and avoids any prohibited claims regarding malware scanning, scanning all apps, or tracking actual data transmissions."
   },
   {
     "code": "no-NO",
     "line": "• Se innsiden av de sensitive appene som ble funnet på enheten din: se hvilke reklame- og analyseselskapers kode som er innebygd, og hva denne koden sies å samle inn. Tracker-skjermen forklarer nå hva apper kan sende, og hvor du kan sjekke.",
     "backTranslation": "• See the inside of the sensitive apps found on your device: see which advertising and analytics companies' code is embedded, and what this code is said to collect. The Tracker screen now explains what apps can send, and where you can check.",
     "reading": "ADVICE",
-    "why": "The Norwegian text is an accurate, literal translation of the approved English source, preserving 'Tracker' as the screen name, correctly rendering 'sensitive apps', and avoiding any forbidden claims of malware detection, scanning all apps, or tracking actual sent traffic."
+    "why": "The Norwegian text is an accurate, literal translation of the approved English source, keeps 'Tracker' as the screen name, uses 'sensitive' correctly, and avoids implying full scanning, malware detection, or tracking what apps actually sent."
   },
   {
     "code": "pa",
     "line": "• ਆਪਣੀ ਡਿਵਾਈਸ 'ਤੇ ਮਿਲੀਆਂ ਸੰਵੇਦਨਸ਼ੀਲ ਐਪਾਂ ਦੇ ਅੰਦਰ ਦੇਖੋ: ਦੇਖੋ ਕਿ ਕਿਹੜੀਆਂ ਵਿਗਿਆਪਨ ਅਤੇ ਐਨਾਲਿਟਿਕਸ ਕੰਪਨੀਆਂ ਦਾ ਕੋਡ ਇਸ ਵਿੱਚ ਮੌਜੂਦ ਹੈ, ਅਤੇ ਦੱਸਿਆ ਜਾਂਦਾ ਹੈ ਕਿ ਉਹ ਕੋਡ ਕੀ ਇਕੱਠਾ ਕਰਦਾ ਹੈ। Tracker ਸਕ੍ਰੀਨ ਹੁਣ ਦੱਸਦੀ ਹੈ ਕਿ ਐਪਾਂ ਕੀ ਭੇਜ ਸਕਦੀਆਂ ਹਨ ਅਤੇ ਕਿੱਥੇ ਜਾਂਚ ਕਰਨੀ ਹੈ।",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is present in it, and it is told what that code collects. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is present in it, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The text adheres faithfully to the approved English meaning without implying malware/spyware scanning, scanning all apps, or showing actually sent data. 'Tracker' is left untranslated and 'ਸੰਵੇਦਨਸ਼ੀਲ' correctly translates 'sensitive'."
+    "why": "The Punjabi translation faithfully reproduces the approved English text. It correctly uses 'ਸੰਵੇਦਨਸ਼ੀਲ' for 'sensitive', keeps 'Tracker' untranslated as the screen name, and avoids any prohibited claims regarding malware scanning, scanning all apps, or tracking actually sent data."
   },
   {
     "code": "pl-PL",
     "line": "• Zajrzyj do wrażliwych aplikacji znalezionych na Twoim urządzeniu: sprawdź, jaki kod firm reklamowych i analitycznych jest w nich wbudowany oraz jakie dane ten kod według deklaracji gromadzi. Ekran Tracker wyjaśnia teraz, co aplikacje mogą wysyłać i gdzie to sprawdzić.",
-    "backTranslation": "• Look inside sensitive apps found on your device: check what code from advertising and analytics companies is built into them and what data this code is said to collect. The Tracker screen now explains what apps may send and where to check it.",
+    "backTranslation": "• Take a look inside the sensitive apps found on your device: check what code of advertising and analytics companies is built into them and what data this code is declared to collect. The Tracker screen now explains what apps may send and where to check it.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English text. 'Wrażliwych aplikacji' correctly renders 'sensitive apps' without implying malware or vulnerability, 'Tracker' remains untranslated as required, and there is no claim of scanning all apps, malware detection, or monitoring actual sent traffic."
+    "why": "The translation faithfully mirrors the approved English text. It refers to 'sensitive apps found on your device' without implying an all-app scan or malware detection, preserves 'Tracker' as the screen name, and frames data collection as declared/potential rather than actual traffic sent."
   },
   {
     "code": "pt-BR",
     "line": "• Veja o que há dentro dos apps sensíveis encontrados no seu dispositivo: saiba quais códigos de empresas de publicidade e análise estão integrados e o que esse código supostamente coleta. A tela Tracker agora explica o que os apps podem enviar e onde verificar.",
-    "backTranslation": "• See what is inside the sensitive apps found on your device: know which code from advertising and analytics companies is built-in and what that code supposedly collects. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• See what's inside the sensitive apps found on your device: find out which advertising and analytics companies' code is embedded and what that code reportedly collects. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation faithfully reflects the approved English text. It refers strictly to 'apps sensíveis' (sensitive apps), keeps the screen name 'Tracker' untranslated, talks about what the code can send ('podem enviar') rather than what was sent, and avoids malware/threat terminology."
+    "why": "The Portuguese text accurately reflects the approved English copy. It preserves the screen name 'Tracker', accurately translates 'sensitive apps' ('apps sensíveis'), and avoids claiming to scan all apps, detect malware/spyware, or monitor actual traffic."
   },
   {
     "code": "pt-PT",
     "line": "• Veja o interior das aplicações sensíveis encontradas no seu dispositivo: saiba que código de empresas de publicidade e análise está integrado e o que esse código alegadamente recolhe. O ecrã Tracker explica agora o que as aplicações podem enviar e onde verificar.",
-    "backTranslation": "• Look inside the sensitive applications found on your device: find out which advertising and analytics companies' code is integrated and what that code allegedly collects. The Tracker screen now explains what applications can send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: find out what advertising and analytics company code is built in and what that code allegedly collects. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation faithfully reflects the approved source text, retaining 'sensitive applications found on your device', keeping the screen name 'Tracker', and accurately expressing what apps can send rather than claiming to scan all apps or detect malware."
+    "why": "The translation faithfully reflects the approved source text without implying a full scan of all apps, malware/spyware detection, or tracking of actual data transmission. The screen name 'Tracker' is preserved."
   },
   {
     "code": "rm",
     "line": "• Guarda en ils apps sensibels chattads sin tes apparat: vesai tge code d'interpresas da reclama e dad analitica è integrà e tge che quest code duai rimnar tenor infurmaziuns. La pagina da Tracker declera ussa tge che apps pon trametter e nua controllar.",
     "backTranslation": "• Look into the sensitive apps found on your device: see what advertising and analytics companies' code is integrated and what this code is said to collect according to information. The Tracker page now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Romansh text faithfully renders the approved source text, accurately translating 'Tracker' as a proper screen name ('pagina da Tracker'), keeping 'sensibels' for sensitive, and avoiding any claims of malware detection or scanning all apps."
+    "why": "The text accurately conveys the approved meaning without claiming to scan all apps, detect malware/spyware, or show what apps actually sent. 'Tracker' is kept as Tracker, and 'sensibels' correctly maps to sensitive."
   },
   {
     "code": "ro",
     "line": "• Examinați aplicațiile sensibile găsite pe dispozitivul dvs.: vedeți ce cod al companiilor de publicitate și analiză este integrat și ce se afirmă că ar colecta acel cod. Ecranul Tracker explică acum ce pot trimite aplicațiile și unde puteți verifica.",
-    "backTranslation": "• Examine the sensitive apps found on your device: see what code of advertising and analytics companies is built-in and what it is claimed that code collects. The Tracker screen now explains what apps can send and where you can check.",
+    "backTranslation": "• Examine the sensitive apps found on your device: see what advertising and analytics companies' code is embedded and what that code is claimed to collect. The Tracker screen now explains what apps can send and where you can check.",
     "reading": "ADVICE",
-    "why": "The Romanian text accurately reflects the approved English copy without claiming full-device malware/spyware detection or that it tracks actual sent traffic. 'Tracker' is left untranslated as required."
+    "why": "The Romanian text accurately reflects the approved English text. It refers to 'sensitive apps found' without implying scanning all apps, malware detection, or actual transmission, and preserves 'Tracker' as the screen name."
   },
   {
     "code": "ru-RU",
     "line": "• Загляните внутрь конфиденциальных приложений, найденных на вашем устройстве: узнайте, код каких рекламных и аналитических компаний в них встроен и что, по имеющимся сведениям, собирает этот код. На экране Tracker теперь объясняется, что приложения могут отправлять и где это проверить.",
-    "backTranslation": "• Look inside sensitive apps found on your device: find out what advertising and analytics companies' code is embedded in them and what, according to available information, this code collects. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside sensitive applications found on your device: find out what advertising and analytics companies' code is embedded in them and what, according to available information, this code collects. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Russian translation faithfully follows the approved English text. 'Конфиденциальных приложений' appropriately translates 'sensitive apps' without implying malware or vulnerability, 'Tracker' is preserved as requested, and there is no implication that all apps were scanned, that malware was detected, or that actual transmission was logged."
+    "why": "The Russian translation closely matches the approved English meaning. It does not claim to scan all apps, detect malware, or show what apps actually sent. 'Конфиденциальных' captures 'sensitive', and the screen name 'Tracker' is preserved untranslated."
   },
   {
     "code": "si-LK",
     "line": "• ඔබගේ උපාංගයේ තිබී හමු වූ සංවේදී යෙදුම් තුළ විමසා බලන්න: ඒවා තුළ අන්තර්ගත කර ඇති වෙළඳ දැන්වීම් සහ විශ්ලේෂණ සමාගම්වල කේත මොනවාද යන්න සහ එම කේත මඟින් රැස් කරන බව කියනු ලබන තොරතුරු මොනවාදැයි බලන්න. යෙදුම්වලට යැවිය හැක්කේ මොනවාද සහ පරීක්ෂා කළ යුත්තේ කොතැනින්ද යන්න දැන් Tracker තිරය මඟින් පැහැදිලි කරයි.",
     "backTranslation": "• Look inside sensitive apps found on your device: see what advertising and analytics companies' code is included in them and what information that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Sinhala translation accurately reflects the approved English text. It refers to 'sensitive apps found on your device' without claiming to scan all apps, detect malware/spyware, or show what was actually sent, and keeps the screen name 'Tracker'."
+    "why": "The translation accurately conveys the approved English meaning without suggesting scanning all apps, malware/vulnerability detection, or showing what apps actually sent. 'Tracker' is left untranslated as required."
   },
   {
     "code": "sk",
     "line": "• Pozrite sa do citlivých aplikácií nájdených vo vašom zariadení: zistite, kód ktorých reklamných a analytických spoločností je v nich zabudovaný a čo podľa dostupných informácií zhromažďuje. Obrazovka Tracker teraz vysvetľuje, čo aplikácie môžu odosielať a kde to skontrolovať.",
-    "backTranslation": "• Look inside sensitive apps found on your device: find out whose advertising and analytics companies' code is built into them and what, according to available information, it collects. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside sensitive apps found on your device: find out which advertising and analytics companies' code is built into them and what, according to available information, it collects. The Tracker screen now explains what apps can send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Slovak translation closely adheres to the approved English source without introducing scanner/malware terminology (b), claims of scanning all apps (a), or claims of showing actual transmission data (c). The screen name 'Tracker' is preserved and 'citlivých' accurately translates 'sensitive'."
+    "why": "The Slovak translation accurately follows the approved English text. It uses the correct screen name 'Tracker', accurately translates 'sensitive apps' ('citlivých aplikácií'), and avoids any claim of scanning all apps, malware/vulnerability detection, or logging actual transmissions."
   },
   {
     "code": "sl",
     "line": "• Poglejte v občutljive aplikacije, najdene v vaši napravi: oglejte si, koda katerih oglaševalskih in analitičnih podjetij je vgrajena ter kaj naj bi ta koda zbirala. Zaslon Tracker zdaj pojasnjuje, kaj aplikacije lahko pošiljajo in kje to preveriti.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded and what this code is supposed to collect. The Tracker screen now explains what apps can send and where to check this.",
+    "backTranslation": "• Look into sensitive apps found on your device: see which advertising and analytics companies' code is embedded and what this code is said to collect. The Tracker screen now explains what apps can send and where to check this.",
     "reading": "ADVICE",
-    "why": "The Slovenian text faithfully reflects the approved English release note. It correctly keeps the screen name 'Tracker' untranslated, renders 'sensitive apps' accurately without implying vulnerability or infection, and does not claim to scan all apps or detect malware."
+    "why": "The Slovenian text faithfully follows the approved English source line. It accurately translates 'sensitive apps' as 'občutljive aplikacije', keeps the screen name 'Tracker' untranslated, expresses potentiality rather than actual transmission ('lahko pošiljajo'), and does not imply scanning all apps or detecting malware/spyware."
   },
   {
     "code": "sq",
     "line": "• Shikoni brenda aplikacioneve të ndjeshme të gjetura në pajisjen tuaj: shihni kodin e cilave kompani reklamash dhe analizash është i integruar, si dhe çfarë thuhet se mbledh ai kod. Ekrani Tracker tani shpjegon se çfarë mund të dërgojnë aplikacionet dhe ku të kontrolloni.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which ad and analytics companies' code is built-in, as well as what that code is said to collect. The Tracker screen now explains what apps may send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded, as well as what that code is said to collect. The Tracker screen now explains what apps might send and where to check.",
     "reading": "ADVICE",
-    "why": "The Albanian translation faithfully conveys the approved English text. It refers to sensitive apps found on the device ('aplikacioneve të ndjeshme të gjetura'), keeps the proper screen name 'Tracker' untranslated, specifies what apps might send rather than actually sent ('mund të dërgojnë'), and avoids any implication of malware detection or scanning all apps."
+    "why": "The Albanian text accurately follows the approved English text. It uses 'aplikacioneve të ndjeshme' (sensitive apps), keeps the screen name 'Tracker' untranslated, talks about what apps can/might send rather than what they actually sent, and does not claim to scan all apps or detect malware/viruses."
   },
   {
     "code": "sr",
     "line": "• Погледајте унутар осетљивих апликација пронађених на вашем уређају: погледајте код којих компанија за оглашавање и аналитику је уграђен, као и шта се наводи да тај код прикупља. Tracker екран сада објашњава шта апликације могу да шаљу и где то можете да проверите.",
     "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded, as well as what that code is stated to collect. The Tracker screen now explains what apps can send and where you can check that.",
     "reading": "ADVICE",
-    "why": "The translation faithfully reflects the approved English text. It correctly preserves 'Tracker' as the screen name, properly translates 'sensitive' (осетљивих), and avoids implying malware detection, scanning of all apps, or showing actual traffic sent."
+    "why": "The Serbian translation accurately matches the approved English copy. It retains 'Tracker' unchanged, translates 'sensitive apps' correctly without implying vulnerability/malware, and does not claim to scan all apps or show actual sent traffic."
   },
   {
     "code": "sv-SE",
     "line": "• Titta inuti de känsliga appar som hittats på din enhet: se vilka annons- och analysföretags kod som är inbyggd och vad koden sägs samla in. Tracker-skärmen förklarar nu vad appar kan skicka och var du kan kontrollera.",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built-in and what the code is said to collect. The Tracker screen now explains what apps can send and where you can check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in and what the code is said to collect. The Tracker screen now explains what apps can send and where you can check.",
     "reading": "ADVICE",
-    "why": "The Swedish text accurately mirrors the approved English release note, keeps the feature name 'Tracker', correctly uses 'känsliga appar' for 'sensitive apps', and avoids any scanning/malware/actual-transmission claims."
+    "why": "The text accurately reflects the approved English meaning without implying scanning of all apps, detection of malware, or showing what apps actually sent. 'Tracker' is preserved and 'känsliga' correctly translates 'sensitive'."
   },
   {
     "code": "sw",
     "line": "• Chunguza ndani ya programu nyeti zilizopatikana kwenye kifaa chako: ona msimbo wa kampuni gani za matangazo na uchanganuzi uliopachikwa ndani yake, na kile ambacho msimbo huo unasemekana kukusanya. Skrini ya Tracker sasa inaeleza kile ambacho programu zinaweza kutuma na mahali pa kuangalia.",
-    "backTranslation": "• Inspect inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded within them, and what that code is said to collect. The Tracker screen now explains what apps can send and where to look.",
+    "backTranslation": "• Inspect inside the sensitive apps found on your device: see which advertising and analytics companies' code is embedded inside them, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Swahili text accurately matches the approved English meaning without implying malware detection, scanning of all apps, or tracking of data actually sent. The term 'Tracker' is preserved as the screen name, and 'nyeti' accurately translates 'sensitive'."
+    "why": "The Swahili translation accurately conveys the approved English text without implying malware detection, scanning of all apps, or tracking of actual data sent. The term 'nyeti' correctly translates 'sensitive', and the screen name 'Tracker' is kept intact."
   },
   {
     "code": "ta-IN",
     "line": "• உங்கள் device-இல் கண்டறியப்பட்ட முக்கியமான செயலிகளைத் திறந்து பாருங்கள்: எந்த விளம்பரம் மற்றும் பகுப்பாய்வு நிறுவனங்களின் குறியீடு அதில் கட்டமைக்கப்பட்டுள்ளது என்பதையும், அக்குறியீடு எவற்றைச் சேகரிப்பதாகக் கூறப்படுகிறது என்பதையும் தெரிந்துகொள்ளுங்கள். செயலிகள் எவற்றை அனுப்பக்கூடும் என்பதையும், எங்கு சரிபார்க்க வேண்டும் என்பதையும் Tracker திரை இப்போது விளக்குகிறது.",
-    "backTranslation": "• Open and look inside the important apps found on your device: find out which advertising and analytics companies' code is built into them, and what that code is said to collect. The Tracker screen now explains what apps might send and where to check.",
+    "backTranslation": "• Open and look inside the important apps found on your device: find out which advertising and analytics companies' code is built into them, and what that code is said to collect. The Tracker screen now explains what apps might send, and where to check.",
     "reading": "ADVICE",
-    "why": "The text adheres closely to the approved English message. It uses 'Tracker' untranslated, renders 'sensitive apps' as 'முக்கியமான செயலிகளை' (important/critical apps) without implying malware, vulnerability, or full-device scanning, and uses 'அனுப்பக்கூடும்' (might/could send) rather than claiming to show what apps actually sent."
+    "why": "The text adheres closely to the approved English meaning. 'முக்கியமான' (important/sensitive/critical) does not imply malicious/infected apps, it does not claim to scan all apps or show actual transmissions, and the 'Tracker' screen name is retained in English."
   },
   {
     "code": "te-IN",
     "line": "• మీ డివైజ్‌లో గుర్తించిన సున్నితమైన యాప్‌ల లోపలి వివరాలను చూడండి: వాటిలో ఏ అడ్వర్టైజింగ్ మరియు అనలిటిక్స్ కంపెనీల కోడ్ పొందుపరచబడిందో, ఆ కోడ్ దేనిని సేకరించవచ్చని పేర్కొనబడిందో చూడండి. యాప్‌లు ఏమి పంపగలవు మరియు ఎక్కడ తనిఖీ చేయవచ్చో Tracker స్క్రీన్ ఇప్పుడు వివరిస్తుంది.",
-    "backTranslation": "• See the inside details of sensitive apps identified on your device: see which advertising and analytics companies' code is embedded in them, and what that code is stated to collect. The Tracker screen now explains what apps can send and where you can check.",
+    "backTranslation": "• Look inside the details of sensitive apps identified on your device: see which advertising and analytics companies' code is embedded in them, and what that code is stated to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Telugu text closely follows the approved English meaning. It refers to 'sensitive apps' correctly as సున్నితమైన యాప్‌లు, keeps 'Tracker' unchanged, conveys potential collection/sending rather than actual sending, and does not claim to scan all apps or detect malware/spyware."
+    "why": "The Telugu text closely matches the approved English meaning. It refers to 'sensitive apps identified' ('గుర్తించిన సున్నితమైన యాప్‌ల') without claiming to scan all apps or detect malware, accurately retains 'Tracker screen', and correctly describes potential collection rather than actual data sent."
   },
   {
     "code": "th",
-    "line": "• ดูข้อมูลภายในแอปที่มีความละเอียดอ่อนซึ่งตรวจพบบนอุปกรณ์ของคุณ: ดูว่ามีโค้ดของบริษัทโฆษณาและการวิเคราะห์ใดบ้างที่ฝังอยู่ภายใน และมีรายงานว่าโค้ดนั้นรวบรวมข้อมูลใดบ้าง ขณะนี้หน้าจอ Tracker มีคำอธิบายว่าแอปสามารถส่งข้อมูลใดได้บ้างและต้องตรวจสอบที่จุดใด",
-    "backTranslation": "• View information inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded inside, and what data that code is reported to collect. The Tracker screen now has an explanation of what data apps can send and where to check.",
+    "line": "• ดูข้อมูลภายในแอปที่มีความละเอียดอ่อนซึ่งพบบนอุปกรณ์ของคุณ: ดูว่ามีโค้ดของบริษัทโฆษณาและการวิเคราะห์ใดบ้างที่ฝังอยู่ภายใน และมีรายงานว่าโค้ดนั้นรวบรวมข้อมูลใดบ้าง ขณะนี้หน้าจอ Tracker มีคำอธิบายว่าแอปสามารถส่งข้อมูลใดได้บ้างและต้องตรวจสอบที่จุดใด",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is embedded inside, and what data that code is reported to collect. The Tracker screen now has explanations of what data apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Thai text accurately conveys the approved English text. 'แอปที่มีความละเอียดอ่อนซึ่งตรวจพบบนอุปกรณ์ของคุณ' accurately translates 'sensitive apps found on your device' without implying it scans all apps or searches for malware. The screen name 'Tracker' is preserved, and 'สามารถส่งข้อมูลใดได้บ้าง' accurately reflects what apps *can* send rather than what they actually sent."
+    "why": "The Thai text accurately matches the approved English meaning without claiming to scan all apps, detect malware/vulnerabilities, or show actually sent data. 'Tracker' remains untranslated as required, and 'sensitive' is rendered accurately as 'มีความละเอียดอ่อน'."
   },
   {
     "code": "tr-TR",
     "line": "• Cihazınızda bulunan hassas uygulamaların içine göz atın: hangi reklam ve analiz şirketlerinin kodlarının yerleşik olduğunu ve bu kodların neleri topladığının belirtildiğini görün. Tracker ekranı artık uygulamaların neleri gönderebileceğini ve bunların nereden kontrol edileceğini açıklıyor.",
     "backTranslation": "• Take a look inside the sensitive apps found on your device: see which ad and analytics companies' codes are built-in and what those codes are stated to collect. The Tracker screen now explains what apps can send and where these can be checked.",
     "reading": "ADVICE",
-    "why": "The Turkish text closely mirrors the approved English line. It keeps 'hassas' for sensitive, retains the exact screen name 'Tracker', accurately translates 'can send' and what code is said to collect, and does not claim to scan all apps or detect malware/spyware."
+    "why": "The Turkish text accurately reflects the approved English copy: it does not imply scanning all apps, does not claim malware/spyware detection or call apps dangerous/vulnerable ('hassas' correctly translates 'sensitive'), keeps 'Tracker' unchanged, and correctly conveys what apps can send rather than what they actually sent."
   },
   {
     "code": "uk",
     "line": "• Зазирніть усередину чутливих додатків, виявлених на вашому пристрої: дізнайтеся, код яких рекламних та аналітичних компаній у них вбудовано й що саме він, як зазначається, збирає. Екран Tracker тепер пояснює, що додатки можуть надсилати та де це перевірити.",
-    "backTranslation": "• Look inside sensitive apps detected on your device: find out which advertising and analytics companies' code is embedded in them and what exactly it is said to collect. The Tracker screen now explains what apps can send and where to check it.",
+    "backTranslation": "• Look inside sensitive apps detected on your device: find out which advertising and analytics companies' code is embedded in them and what exactly it is said to collect. The Tracker screen now explains what apps may send and where to check it.",
     "reading": "ADVICE",
-    "why": "The Ukrainian text faithfully matches the approved English meaning without suggesting scanning all apps, detecting malware, claiming apps are malicious, or claiming it shows what apps actually sent. 'чутливих' correctly translates 'sensitive', and 'Tracker' is preserved as the screen name."
+    "why": "The Ukrainian text faithfully reflects the approved English line. It refers to 'sensitive apps' ('чутливих додатків'), retains the untranslated screen name 'Tracker', correctly states what apps may send (not what they actually sent), and avoids claims of scanning all apps, malware detection, or vulnerability."
   },
   {
     "code": "ur",
     "line": "• اپنی ڈیوائس پر پائی جانے والی حساس ایپس کا اندرونی جائزہ لیں: دیکھیں کہ کن اشتہاری اور تجزیاتی کمپنیوں کا کوڈ ان میں شامل ہے، اور بتایا گیا ہے کہ وہ کوڈ کیا کچھ جمع کرتا ہے۔ Tracker اسکرین اب یہ وضاحت کرتی ہے کہ ایپس کیا بھیج سکتی ہیں اور کہاں چیک کرنا ہے۔",
     "backTranslation": "• Take an internal review of the sensitive apps found on your device: see which advertising and analytics companies' code is included in them, and it is stated what that code collects. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Urdu text accurately mirrors the approved English sentence without implying full-device scanning, malware detection, or actual data transmission, and keeps 'Tracker' untranslated."
+    "why": "The Urdu text accurately conveys the approved English meaning without suggesting scanning all apps, malware/virus detection, or actual transmission history, and preserves the proper noun 'Tracker' screen."
   },
   {
     "code": "vi",
     "line": "• Xem bên trong các ứng dụng nhạy cảm tìm thấy trên thiết bị của bạn: xem mã của những công ty quảng cáo và phân tích nào được tích hợp sẵn, cùng những gì mã đó được cho là sẽ thu thập. Màn hình Tracker giờ đây giải thích những gì ứng dụng có thể gửi và nơi cần kiểm tra.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which ad and analytics companies' code is built-in, along with what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built-in, along with what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
     "reading": "ADVICE",
-    "why": "The Vietnamese text accurately mirrors the approved English phrasing without claiming to scan all apps, detect malware/spyware, or monitor actual outgoing traffic, and keeps the screen name 'Tracker' untranslated."
+    "why": "The translation closely mirrors the approved English text without implying malware detection, scanning all apps, or tracking actual data sent. 'Tracker' is kept intact, and 'nhạy cảm' accurately translates 'sensitive'."
   },
   {
     "code": "zh-CN",
     "line": "• 查看在您设备上发现的敏感应用内部：了解内置了哪些广告和分析公司的代码，以及据称该代码会收集什么内容。Tracker 界面现已说明应用可能发送的内容及检查位置。",
-    "backTranslation": "• Look inside the sensitive apps found on your device: see which advertising and analytics companies' code is built-in, and what that code is said to collect. The Tracker screen now explains what apps may send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is built-in, and what that code is alleged to collect. The Tracker interface now explains what apps might send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English text. It properly uses 'Tracker', accurately translates 'sensitive apps', correctly frames data collection as potential ('可能发送' - may send), and does not imply scanning all apps or detecting malware."
+    "why": "The translation accurately reflects the approved English text. It does not imply scanning all apps, malware/vulnerability detection, or actual sent data, and keeps 'Tracker' untranslated as the screen name."
   },
   {
     "code": "zh-HK",
     "line": "• 查看在你的裝置上找到的敏感應用程式內部：了解內置了哪些廣告和分析公司的代碼，以及據稱該代碼會收集哪些資料。Tracker 畫面現已說明應用程式可以傳送甚麼，以及可以在何處查看。",
-    "backTranslation": "• Look inside the sensitive apps found on your device: understand which advertising and analytics companies' code is built-in, and what data that code is said to collect. The Tracker screen now explains what apps can send and where it can be checked.",
+    "backTranslation": "• Look inside the sensitive apps found on your device: understand which advertising and analytics companies' code is built-in, and what data that code is said to collect. The Tracker screen now explains what apps can send and where it can be viewed.",
     "reading": "ADVICE",
-    "why": "The text accurately reflects the approved English copy. It mentions looking inside sensitive apps found on the device without claiming to scan all apps, detect malware/vulnerabilities, or monitor live transmissions, and preserves the proper noun 'Tracker'."
+    "why": "The translation faithfully conveys the approved meaning without implying a full device scan, scanning for malware/spyware/viruses, or stating that it tracks what apps actually sent. 'Tracker' is kept untranslated and 'sensitive' is rendered accurately as 敏感."
   },
   {
     "code": "zh-TW",
     "line": "• 查看在您裝置上找到的敏感應用程式內部：了解其中內建了哪些廣告與分析公司的程式碼，以及據稱該程式碼會收集的內容。Tracker 畫面現在會說明應用程式可能傳送的內容及檢查的位置。",
-    "backTranslation": "• Look inside sensitive apps found on your device: understand which advertising and analytics companies' code is built-in, and what that code is alleged to collect. The Tracker screen now explains what apps might send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: understand which advertising and analytics companies' code is built-in, and what content that code reportedly collects. The Tracker screen now explains what content apps might send and where to check.",
     "reading": "ADVICE",
-    "why": "The translation accurately mirrors the approved English text. It refers to 'sensitive apps found on your device' without implying it scans all apps, does not use malicious/infected terminology, keeps 'Tracker' unchanged, and correctly states what apps might/can send rather than what was actually sent."
+    "why": "The translation accurately reflects the approved English text. It refers to sensitive apps found on the device without claiming to scan all apps, detect malware/spyware, or state that data was actually sent. The term 'Tracker' is preserved."
   },
   {
     "code": "zu",
     "line": "• Bheka ngaphakathi kwezinhlelo zokusebenza ezibucayi ezitholwe kudivayisi yakho: bona ukuthi iyiphi ikhodi yezinkampani zokukhangisa neyokuhlaziya eyakhelwe ngaphakathi, nokuthi kuthiwa leyo khodi iqoqani. Isikrini se-Tracker manje sesichaza lokho izinhlelo zokusebenza ezingakuthumela nokuthi ungabheka kuphi.",
-    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is built-in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.",
+    "backTranslation": "• Look inside sensitive apps found on your device: see which advertising and analytics companies' code is built-in, and what that code is said to collect. The Tracker screen now explains what apps can send and where you can check.",
     "reading": "ADVICE",
-    "why": "The translation accurately conveys the approved English text. 'Ezibucayi' correctly renders 'sensitive', the proper name 'Tracker' is maintained ('Isikrini se-Tracker'), and it does not imply scanning all apps, malware/vulnerability detection, or reporting actual sent data."
+    "why": "The translation accurately reflects the approved English text. 'Izinhlelo zokusebenza ezibucayi' matches 'sensitive apps', 'Tracker' is preserved as the screen name, and the wording correctly states what apps can send rather than what they actually sent, without scanning claims or malware language."
   }
 ]
