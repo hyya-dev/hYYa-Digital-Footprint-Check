@@ -65,19 +65,26 @@ object TrackerCode {
             outputs = Array(out.size) { out[it].toIntArray() }
         }
 
-        /** Streams the input; [own] is the scanned app's package as a path ("com/tencent/mm/"), whose code isn't counted. */
-        fun search(input: InputStream, own: String?, found: MutableSet<Int>) {
+        /**
+         * Streams the input; [own] is the scanned app's package as a path ("com/tencent/mm/"), whose code isn't counted.
+         * [keepGoing] is asked before each 64 KB piece, so leaving the page stops the read (security review, 19 Dec).
+         * Returns the bytes read.
+         */
+        fun search(input: InputStream, own: String?, found: MutableSet<Int>, keepGoing: () -> Boolean = { true }): Long {
             val buf = ByteArray(1 shl 16)
             var s = 0
-            while (true) {
+            var total = 0L
+            while (keepGoing()) {
                 val n = input.read(buf)
                 if (n <= 0) break
+                total += n
                 for (i in 0 until n) {
                     s = next[s * width + classOf[buf[i].toInt() and 0xFF]]
                     val o = outputs[s]
                     if (o.isNotEmpty()) for (id in o) { val p = info[id]; if (own == null || !p.text.startsWith(own)) found += p.company }
                 }
             }
+            return total
         }
     }
 
@@ -105,19 +112,28 @@ object TrackerCode {
         matcher ?: parse(context.assets.open(LIST).bufferedReader().use { it.readText() }).also { matcher = it }
     }
 
-    /** Companies whose code is in the app, or null if it couldn't be read. Slow for big apps: call off the main thread. */
-    fun scan(context: Context, pkg: String): List<Company>? = runCatching {
+    /**
+     * Companies whose code is in the app, or null if it couldn't be read (shown as "couldn't read", never as "nothing
+     * found"). Slow for big apps: call off the main thread. Stops when [keepGoing] turns false, and gives up past
+     * [MAX_BYTES] of code (the largest app measured, WhatsApp, has 114 MB), so a huge or broken app can't keep it busy.
+     */
+    fun scan(context: Context, pkg: String, keepGoing: () -> Boolean = { true }): List<Company>? = runCatching {
         val m = matcher(context)
         val ai = context.packageManager.getApplicationInfo(pkg, PackageManager.ApplicationInfoFlags.of(0))
         val found = mutableSetOf<Int>()
+        var total = 0L
+        val more = { keepGoing() && total <= MAX_BYTES }
         // Only the public copy of the app's code (Play policy check, 19 Dec); read as bytes, never loaded or run.
         for (path in listOfNotNull(ai.publicSourceDir) + ai.splitPublicSourceDirs.orEmpty()) {
             ZipFile(path).use { z ->
-                for (e in z.entries()) if (DEX.matches(e.name)) z.getInputStream(e).use { m.search(it, ownOf(pkg), found) }
+                for (e in z.entries()) if (DEX.matches(e.name)) z.getInputStream(e).use { total += m.search(it, ownOf(pkg), found, more) }
             }
         }
-        found.map { m.companies[it] }
+        if (!keepGoing() || total > MAX_BYTES) null else found.map { m.companies[it] }
     }.getOrNull()
+
+    /** 1 GB of code: about nine times the largest app measured. */
+    internal const val MAX_BYTES = 1L shl 30
 
     const val LIST = "exodus-trackers.tsv"
     private val DEX = Regex("classes\\d*\\.dex")

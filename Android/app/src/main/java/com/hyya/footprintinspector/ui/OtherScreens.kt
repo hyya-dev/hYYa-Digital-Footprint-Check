@@ -221,13 +221,18 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
         if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         // Looked for only when the person taps, after saying what it reads (Play's User Data policy: disclosure, then a tap).
         var look by remember(app.pkg) { mutableStateOf(false) }
-        val code by produceState<List<TrackerCode.Company>?>(null, app.pkg, look) {
-            value = if (!look) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TrackerCode.scan(context, app.pkg) ?: emptyList() }
+        // null while reading; Result.failure when the app's code couldn't be read (never shown as "nothing found").
+        val code by produceState<Result<List<TrackerCode.Company>>?>(null, app.pkg, look) {
+            value = if (!look) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                val job = coroutineContext[kotlinx.coroutines.Job]
+                TrackerCode.scan(context, app.pkg) { job?.isActive != false }?.let { Result.success(it) }
+                    ?: Result.failure(IllegalStateException("unreadable"))
+            }
         }
         TrackerCodeSection(app.name, look, code) { look = true }
         Eyebrow("What to do")
         StepList(listOfNotNull(
-            Sensitive.DATA_SAFETY_STEP.takeIf { !code.isNullOrEmpty() },
+            Sensitive.DATA_SAFETY_STEP.takeIf { !code?.getOrNull().isNullOrEmpty() },
             Sensitive.preciseStep(app.name).takeIf { precise },
             Sensitive.beyondStep(app.name).takeIf { beyond.isNotEmpty() },
             Sensitive.ADS_STEP.takeIf { ads },
@@ -237,7 +242,8 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
 
 /** Which tracker companies' code is inside the app, and what each says its kit collects. Never "no trackers". */
 @Composable
-private fun TrackerCodeSection(name: String, asked: Boolean, code: List<TrackerCode.Company>?, onLook: () -> Unit) {
+private fun TrackerCodeSection(name: String, asked: Boolean, result: Result<List<TrackerCode.Company>>?, onLook: () -> Unit) {
+    val code = result?.getOrNull()
     var more by remember { mutableStateOf(false) }
     Eyebrow("Tracker code inside it")
     when {
@@ -246,7 +252,9 @@ private fun TrackerCodeSection(name: String, asked: Boolean, code: List<TrackerC
                 color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
             GhostButton("Look inside $name") { onLook() }
         }
-        code == null -> Text("Looking inside $name\u2026", color = Brand.textSubtle, fontSize = 14.sp, lineHeight = 19.sp)
+        result == null -> Text("Looking inside $name\u2026", color = Brand.textSubtle, fontSize = 14.sp, lineHeight = 19.sp)
+        code == null -> Text("Couldn't read $name's code on this device, so we can't say which tracker code it has.",
+            color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
         code.isEmpty() -> {
             Text("No known tracker code found. Some apps hide theirs, so this isn't proof there's none.",
                 color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)

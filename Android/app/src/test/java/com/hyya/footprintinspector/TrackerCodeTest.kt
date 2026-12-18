@@ -59,6 +59,14 @@ class TrackerCodeTest {
         assertTrue(scan("Lcom/facebook/react/ReactActivity; Lcom/facebook/imagepipeline/core/X; Lcom/facebook/flipper/X;").isEmpty())
     }
 
+    /** Leaving the page stops the read at the next piece (security review, 19 Dec). */
+    @Test fun stopsWhenAskedTo() {
+        var pieces = 0
+        val bytes = ByteArray(10 shl 16)
+        val read = m.search(ByteArrayInputStream(bytes), null, mutableSetOf()) { pieces++ < 2 }
+        assertEquals(2L shl 16, read)
+    }
+
     /** Crash reporters are left out of the list on purpose. */
     @Test fun crashReportersLeftOut() = assertTrue(scan("Lio/sentry/Sentry; Lcom/bugsnag/android/Bugsnag;").isEmpty())
 
