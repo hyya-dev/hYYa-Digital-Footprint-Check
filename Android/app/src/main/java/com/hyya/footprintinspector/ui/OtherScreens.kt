@@ -332,6 +332,20 @@ fun TrackerScreen(scanner: com.hyya.footprintinspector.scan.Scanner, nav: Nav) {
                 openSettings(context, if (android.os.Build.VERSION.SDK_INT >= 31) "android.intent.action.REVIEW_PERMISSION_USAGE" else android.provider.Settings.ACTION_PRIVACY_SETTINGS)
             }
         }
+        // "What was sent?" (complaint relayed by the owner, 19 Dec): answered plainly, with where the exact answer
+        // lives and what to do. Android keeps no record of what apps send, and no app can read it.
+        InfoCard("What did they send?", Tone.CONTEXT, Icons.Outlined.Lock) {
+            Text("No app on your device can see what another app sends.", color = Brand.ink, fontSize = 17.sp,
+                fontWeight = FontWeight.SemiBold, lineHeight = 22.sp)
+            Text("Android's record shows when an app used your location, camera or microphone, not what it sent or who got it. What apps send over the internet is encrypted.",
+                color = Brand.textMuted, fontSize = 14.sp, lineHeight = 20.sp)
+            Text("To see what an app says it shares: open its Google Play page › Data safety. \"Data shared\" lists what the developer says it gives other companies, and why.",
+                color = Brand.textMuted, fontSize = 14.sp, lineHeight = 20.sp)
+            Text("To cut what any app can send about you: turn off access it doesn't need in Privacy dashboard, and delete your advertising ID, the code ad companies use to follow you from app to app.",
+                color = Brand.textMuted, fontSize = 14.sp, lineHeight = 20.sp)
+            val ads = com.hyya.footprintinspector.catalogue.CheckUp.steps.indexOfFirst { it.id == "ads" }
+            if (ads >= 0) GhostButton("Delete my advertising ID") { nav.push(Route.CheckUpRoute(ads)) }
+        }
         if (watch.isNotEmpty()) NextStepCard(Tab.CHECKUP)
     }
 }
