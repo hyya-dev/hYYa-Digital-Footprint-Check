@@ -204,6 +204,7 @@ object Sensitive {
     fun beyondStep(name: String) = "Open Settings › Apps › $name › Permissions, and turn off what it doesn't need."
     const val ADS_LINE = "It can read your advertising ID, a code ad companies use to follow you from app to app."
     const val ADS_STEP = "Delete your advertising ID: Check-up › Advertising ID shows where."
+    const val DATA_SAFETY_STEP = "See what it says it shares: its Google Play page › Data safety › Data shared."
 
     /**
      * Faith flags (owner, 8 Dec). Named only for an app the reports named: of our list, Muslim Pro (Vice/Motherboard,

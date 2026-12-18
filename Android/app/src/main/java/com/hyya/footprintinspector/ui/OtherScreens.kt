@@ -76,6 +76,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import com.hyya.footprintinspector.R
 import com.hyya.footprintinspector.remind.ScanReminder
 import com.hyya.footprintinspector.catalogue.CheckUp
+import com.hyya.footprintinspector.catalogue.TrackerProfile
+import com.hyya.footprintinspector.catalogue.TrackerCode
+import androidx.compose.runtime.produceState
 import com.hyya.footprintinspector.catalogue.Sensitive
 import com.hyya.footprintinspector.catalogue.SensitiveApp
 import com.hyya.footprintinspector.catalogue.SensitiveCategory
@@ -216,12 +219,67 @@ private fun FoundAppCard(c: SensitiveCategory, app: SensitiveApp) {
         if (ads) flag(Sensitive.ADS_LINE)
         app.notes.forEach { Text(it, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp) }
         if (c.id == "faith") Text(Sensitive.STREAMING_LINE, color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        // Looked for only when the person taps, after saying what it reads (Play's User Data policy: disclosure, then a tap).
+        var look by remember(app.pkg) { mutableStateOf(false) }
+        val code by produceState<Set<String>?>(null, app.pkg, look) {
+            value = if (!look) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { TrackerCode.scan(context, app.pkg) ?: emptySet() }
+        }
+        TrackerCodeSection(app.name, look, code) { look = true }
         Eyebrow("What to do")
         StepList(listOfNotNull(
+            Sensitive.DATA_SAFETY_STEP.takeIf { !code.isNullOrEmpty() },
             Sensitive.preciseStep(app.name).takeIf { precise },
             Sensitive.beyondStep(app.name).takeIf { beyond.isNotEmpty() },
             Sensitive.ADS_STEP.takeIf { ads },
         ) + (app.steps ?: c.steps).filterNot { app.pkg in Sensitive.reported2020 && it == Sensitive.REPLACE_STEP } + Sensitive.HIDE_STEP + Sensitive.DELETE_STEP)
+    }
+}
+
+/** Which tracker companies' code is inside the app, and what each says its kit collects. Never "no trackers". */
+@Composable
+private fun TrackerCodeSection(name: String, asked: Boolean, code: Set<String>?, onLook: () -> Unit) {
+    var more by remember { mutableStateOf(false) }
+    Eyebrow("Tracker code inside it")
+    when {
+        !asked -> {
+            Text("See which ad and analytics companies' code is built into $name. This reads its installed code on this device. Nothing is kept or sent.",
+                color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+            GhostButton("Look inside $name") { onLook() }
+        }
+        code == null -> Text("Looking inside $name\u2026", color = Brand.textSubtle, fontSize = 14.sp, lineHeight = 19.sp)
+        code.isEmpty() -> Text("No known tracker code found. Some apps hide theirs, so this isn't proof there's none.",
+            color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        else -> {
+            val names = code.sorted()
+            val joined = if (names.size == 1) names[0] else names.dropLast(1).joinToString(", ") + " and " + names.last()
+            Text("It contains code from $joined.", color = Brand.concern, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, lineHeight = 20.sp)
+            (if (more) names else names.take(2)).forEach { CompanyGets(it) }
+            if (names.size > 2) Text(if (more) "Show fewer" else "Show ${names.size - 2} more", color = Brand.sand, fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold, modifier = Modifier.clickableNoRipple { more = !more }
+                    .semantics { role = androidx.compose.ui.semantics.Role.Button }.padding(vertical = 4.dp))
+            Text("With this code inside, the app can send these companies data. What it actually sends is encrypted, so no app on your device can see it.",
+                color = Brand.textSubtle, fontSize = 13.sp, lineHeight = 18.sp)
+        }
+    }
+}
+
+/** One company and what it says its own kit collects. A company that publishes nothing is named as such. */
+@Composable
+private fun CompanyGets(company: String) {
+    val p = TrackerProfile.byCompany[company]
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.semantics(mergeDescendants = true) {}) {
+        Text("What $company says it collects".uppercase(), color = Brand.textSubtle, fontSize = 12.sp, fontWeight = FontWeight.SemiBold,
+            letterSpacing = 1.sp, lineHeight = 16.sp)
+        if (p == null || p.gets.isEmpty()) Text("$company doesn't publish what its kit collects, so we can't list it.",
+            color = Brand.textMuted, fontSize = 14.sp, lineHeight = 19.sp)
+        else p.gets.forEach { item ->
+            Row(verticalAlignment = Alignment.Top) {
+                Text("\u2022", color = Brand.concern, fontSize = 14.sp, modifier = Modifier.padding(end = 8.dp))
+                Text(item.text, color = Brand.ink, fontSize = 14.sp, lineHeight = 19.sp)
+            }
+        }
+        if (p?.tracks == true) Text("By its own account, this is used to track you across other companies' apps and websites.",
+            color = Brand.concern, fontSize = 13.sp, fontWeight = FontWeight.SemiBold, lineHeight = 18.sp)
     }
 }
 
