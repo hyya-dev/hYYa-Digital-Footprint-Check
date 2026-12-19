@@ -4,6 +4,26 @@ Each store release, with the store's What's New and the date it went live on eac
 Every release has a matching tag and a [GitHub Release](https://github.com/hyya-dev/hYYa-Digital-Footprint-Check/releases).
 Website: [hyya.com/hyya-digital-footprint-check.html](https://hyya.com/hyya-digital-footprint-check.html)
 
+## 1.1.6
+
+What's New (Google Play):
+> • Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.
+> This release contains general bug fixes and stability improvements.
+
+What's in it (Google Play edition and F-Droid edition):
+- Sensitive apps: "Look inside" an app the check finds. After you tap, the app reads that one app's installed code on
+  your device and names the ad and analytics companies whose code is built in, using Exodus Privacy's tracker list
+  (Open Database License). For each company it shows what that company says its code collects, where we have checked
+  its own documents. It never runs that app's code, can't see its data or what it sends, and keeps and sends nothing.
+  Finding no known tracker code isn't proof there's none.
+- Tracker: a new "What did they send?" card explains that no app on the device can see what another app sends, and
+  points to each app's Data safety section on Google Play.
+- "What's new in 1.1.6" in Settings.
+
+| Store | Version | Live | Source |
+|---|---|---|---|
+| Google Play | 1.1.6 (versionCode 36) | 2026-12-19 | tag `v1.1.6-android36` |
+
 ## 1.1.5
 
 What's New (Google Play):
