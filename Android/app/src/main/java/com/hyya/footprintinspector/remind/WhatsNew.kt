@@ -25,6 +25,11 @@ import java.io.File
 object WhatsNew {
     /** Per version, in plain words. A version with no entry shows nothing and sends nothing. */
     val notes: Map<String, List<String>> = mapOf(
+        "1.1.6" to listOf(
+            "Sensitive apps can now look inside an app it finds and name the ad and analytics companies whose code is built into it.",
+            "For each company, it shows what that company says its code collects.",
+            "Tracker now answers \"What did they send?\" and shows where each app says what it shares.",
+        ),
         "1.1.5" to listOf(
             "Sensitive apps now gives advice checked for each app it finds, including access it doesn't need and your precise location.",
             "Footprint now shows that apps can read your ringtone and alarm names.",
@@ -35,6 +40,7 @@ object WhatsNew {
     )
     /** The notification's one line, per version. */
     private val headline: Map<String, String> = mapOf(
+        "1.1.6" to "Sensitive apps can now look inside an app for ad and analytics code. Check again to see it.",
         "1.1.5" to "Sensitive apps now also checks for precise location. Check again to see what's changed.",
     )
 

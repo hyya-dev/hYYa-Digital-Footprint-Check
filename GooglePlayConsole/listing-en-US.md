@@ -49,7 +49,7 @@ Meet the detective: he's on every page and has a tip if you tap him.
 hYYa Digital Footprint Check is part of the hYYa family of privacy-first apps.
 
 ## Release notes (500)
-• Clearer scores, advice checked for each sensitive app, a new ringtone-name check, and a reminder to check again after each update.
+• Look inside the sensitive apps found on your device: see which ad and analytics companies' code is built in, and what that code is said to collect. The Tracker screen now explains what apps can send and where to check.
 This release contains general bug fixes and stability improvements.
 
 ## Category
